@@ -26,7 +26,12 @@ const BAUTEN = {
   wasserwerk: {name:'Wasserwerk',     kat:'technik', w:3,d:3, kosten:1800, ab:3, m3:40,  unterhalt:12, text:'Macht aus Meerwasser Trinkwasser und braucht dafür Strom.'},
   akku:       {name:'Batteriespeicher',kat:'technik',w:2,d:2, kosten:2200, ab:4, akku:80,unterhalt:5,  text:'Speichert Überschüsse und hilft, wenn Sonne oder Wind fehlen.'},
   recycling:  {name:'Recyclinghof',   kat:'technik', w:3,d:3, kosten:1400, ab:3, rein:45, unterhalt:9,  text:'Hält die ganze Insel sauber. Nicht direkt neben Hotels bauen, er ist laut.'},
-  rettung:    {name:'Rettungsturm',   kat:'technik', w:2,d:2, kosten:800,  ab:2, schutz:40,unterhalt:7, text:'Rettungsschwimmer passen auf. Gäste fühlen sich sicher.'},
+  rettung:    {name:'Rettungsturm',   kat:'technik', w:2,d:2, kosten:800,  ab:2, schutz:40,unterhalt:7, strand:1, text:'Rettungsschwimmer passen auf. Gäste fühlen sich sicher.'},
+  // Eigenes: Gebäude für euch selbst. nur = so viele darf es davon geben
+  zuhause:    {name:'Unser Zuhause',  kat:'technik', tab:'eigen', w:4,d:4, kosten:600,  ab:1, nur:2, unterhalt:2, raum:[8,6], mf:1, kurz:'Mehr Trinkgeld', text:'Hier wohnt ihr selbst. Richtet es ein, wie es euch gefällt.'},
+  verwaltung: {name:'Verwaltung',     kat:'technik', tab:'eigen', w:5,d:4, kosten:1500, ab:2, nur:1, unterhalt:6, kurz:'Spart Kosten',   text:'Euer Büro: Finanzen, Personal und Einkauf an einem Ort.'},
+  cartstation:{name:'Golfcart-Station',kat:'technik',tab:'eigen', w:4,d:3, kosten:900,  ab:2, nur:1, unterhalt:5, kurz:'Mehr Gäste',     text:'Carts zum Mitnehmen. Gäste kommen bequem zu ihrer Unterkunft.'},
+  klinik:     {name:'Inselklinik',    kat:'technik', tab:'eigen', w:4,d:4, kosten:2200, ab:3, nur:1, schutz:60, unterhalt:14, kurz:'Sicherheit', text:'Ärztinnen und Pfleger kümmern sich um Sonnenbrand und Seeigelstacheln.'},
   eimer:   {name:'Abfalleimer', tab:'wege', kat:'deko', w:1,d:1, kosten:50,  ab:1, deko:0.2, rein:5, max:1, text:'Je mehr Gäste, desto mehr Eimer braucht ihr.'},
   strasse: {name:'Straße',       kat:'deko', tab:'wege', w:2,d:2, kosten:25, ab:1, deko:0.2, max:1, text:'Verbindet sich von selbst. Gebäude direkt an der Straße verdienen 10 % mehr.'},
   weg:     {name:'Weg', tab:'wege',         kat:'deko', w:1,d:1, kosten:10,  ab:1, deko:0.2, max:1, frei:1, text:'Pflasterweg. Einfach auf die Felder tippen.'},
@@ -35,7 +40,7 @@ const BAUTEN = {
   baum:    {name:'Kirschbaum',   kat:'deko', w:1,d:1, kosten:70,  ab:2, deko:1.8, max:1, text:'Blüht das ganze Jahr.'},
   bank:    {name:'Parkbank', tab:'wege', kat:'deko', w:1,d:1, kosten:60,  ab:1, deko:1.4, max:1, text:'Für müde Füße.'},
   laterne: {name:'Laterne', tab:'wege', kat:'deko', w:1,d:1, kosten:80,  ab:2, deko:1.6, max:1, text:'Macht die Wege schöner.'},
-  liege:   {name:'Liege & Schirm',kat:'deko',w:1,d:1, kosten:120, ab:1, deko:2.4, max:1, text:'Sonnenbad mit Aussicht.'},
+  liege:   {name:'Liege & Schirm',kat:'deko',w:1,d:1, kosten:120, ab:1, deko:2.4, max:1, strand:1, text:'Sonnenbad mit Aussicht.'},
   brunnen: {name:'Brunnen',      kat:'deko', w:2,d:2, kosten:900, ab:3, deko:9,   max:1, text:'Der Mittelpunkt jedes Platzes.'}
 };
 const MOEBEL = {
@@ -75,7 +80,7 @@ const WETTER = {
 const ABSCHNITT = 600000, WINDRAD = {an:4, voll:13, aus:25}, RAD_WIND = 15;
 const KABEL_KW = 45, QUELLE_M3 = 16, ENTSALZEN_KWH = 4;   // Seekabel und Inselquelle reichen für den Anfang
 // Bedarf auf Stufe 1: Strom in kW, Wasser in m³ pro Tag
-const BEDARF = {huette:[2,.6],haus:[5,1.2],hotel:[16,4],anlage:[48,11],eis:[3,.4],bar:[4,.8],restaurant:[12,3],spielplatz:[0,0],minigolf:[1,.4],pool:[12,6],tennis:[3,.5],tauchen:[5,1],riesenrad:[24,0],recycling:[4,.5],brunnen:[1,.3],laterne:[.05,0]};
+const BEDARF = {huette:[2,.6],haus:[5,1.2],hotel:[16,4],anlage:[48,11],eis:[3,.4],bar:[4,.8],restaurant:[12,3],spielplatz:[0,0],minigolf:[1,.4],pool:[12,6],tennis:[3,.5],tauchen:[5,1],riesenrad:[24,0],recycling:[4,.5],zuhause:[2,.6],verwaltung:[4,.4],cartstation:[3,.1],klinik:[6,1.2],brunnen:[1,.3],laterne:[.05,0]};
 const DRAUSSEN = ['spielplatz','minigolf','pool','tennis','tauchen','riesenrad'];
 // Preise für die Gäste: f = Einnahmen je Gast
 const PREISE = [{name:'Günstig',f:.87},{name:'Normal',f:1},{name:'Teuer',f:1.15}];
@@ -91,6 +96,7 @@ const STILE = {
   tennis:['Sandplatz','Rasenplatz','Hartplatz','Beachvolleyball'], tauchen:['Tauchschule','Leuchtturm','Surfschule','U-Boot-Station'],
   riesenrad:['Klassisch','Glasgondeln','Nostalgie','Heißluftballons'],
   solar:['Solarfeld','Solar-Carport','Sonnenblume','Solarpavillon'], windrad:['Modern','Holländermühle','Senkrechtläufer','Bunt'], diesel:['Container','Maschinenhaus'], akku:['Container','Technikhaus'], wasserwerk:['Wasserwerk','Wasserturm'], recycling:['Recyclinghof','Grüner Hof'], rettung:['Rettungsturm','Strandwache','Pfahlhaus'], eimer:['Holz','Modern','Bunt','Trio'],
+  zuhause:['Strandvilla','Blockhaus','Weiße Villa'], verwaltung:['Rathaus','Glasbüro'], cartstation:['Holzgarage','Strohpavillon'], klinik:['Klinik','Tropenpraxis'],
   weg:['Pflaster','Holzsteg','Trittsteine','Terrakotta'], blumen:['Buntes Beet','Lavendel','Sonnenblumen','Steingarten'],
   palme:['Kokospalme','Zwillingspalme','Fächerpalme','Bananenstaude'], baum:['Kirschbaum','Laubbaum','Zypresse','Orangenbaum'],
   bank:['Holzbank','Weiße Bank','Steinbank','Hollywoodschaukel'], laterne:['Klassisch','Modern','Fackel','Lampions'],
@@ -174,6 +180,15 @@ const eigen = (o,k) => typeof k==='string' && Object.prototype.hasOwnProperty.ca
 const mass = (t,r) => { const b=BAUTEN[t]; return r%2 ? [b.d,b.w] : [b.w,b.d]; };
 const parzelle = (x,z) => Math.floor(x/PZ)+','+Math.floor(z/PZ);
 
+// Höchste Stufe eines Gebäudes, 0 = nicht vorhanden
+const stufeVon = (s,t) => alle(s).reduce((m,b)=>b.t===t?Math.max(m,b.s):m,0);
+// Strandfeld: Sand vor der Küste, ein bis drei Felder vom Land, nicht am Anleger und nicht auf einer Baustelle
+function strandfeld(s,x,z,m=stegReihe(s)) {
+  const p=parzelle(x,z); if (s.land[p]||(x>=-1&&x<=2&&z>=(m+1)*PZ-1)||stellen(s).some(q=>q.f.includes(p))) return false;
+  const X=x+.5, Y=z+.5, a0=Math.floor(x/PZ), b0=Math.floor(z/PZ); let d=9;
+  for (let a=a0-1;a<=a0+1;a++) for (let b=b0-1;b<=b0+1;b++) if (s.land[a+','+b]) { const u=Math.max(a*PZ-X,0,X-(a+1)*PZ), v=Math.max(b*PZ-Y,0,Y-(b+1)*PZ); d=Math.min(d,Math.hypot(u,v)+.45*Math.min(u,v)); } // Ecken sind rund, dort beginnt das Wasser früher
+  return d>1&&d<=3.55;
+}
 const flaeche = s => Object.keys(s.land).length*(PZ*ZELLE)**2;
 /* ----- Neuland: Fläche ziehen, Firmen anlocken, in drei Schritten zu Bauland machen ----- */
 const SCHRITTE = [
@@ -238,7 +253,7 @@ function neu(now, name) {
   setze('huette',-6,-4);
   for (let z=14;z>=-2;z-=2) setze('strasse',0,z);
   for (let x=-12;x<12;x+=2) if (x) setze('strasse',x,-2);
-  setze('palme',-8,-4); setze('palme',3,1); setze('palme',-2,9); setze('liege',6,13); setze('blumen',-3,-3); setze('laterne',2,6);
+  setze('palme',-8,-4); setze('palme',3,1); setze('palme',-2,9); setze('liege',5,17); setze('blumen',-3,-3); setze('laterne',2,6);
   return s;
 }
 // Werte eines Gebäudes auf seiner Stufe
@@ -300,7 +315,7 @@ function werte(s,wt) {
   kEss*=1+kraft(s,'koch');
   const teile = {komfort:betten?Math.min(2,kf/betten*(1+.06*hat(s,'wlan'))):0, essen:betten?Math.min(1,kEss/betten/1.2):0, spass:betten?Math.min(1.1,Math.min(1,kSpass/betten/1.3)*.5+Math.min(1,arten.size/5)*.6+(arten.size?kraft(s,'animation')+.077*hat(s,'musik'):0)):0, deko:Math.min(.9,Math.min(1,deko/(12+betten*.6))*.9+(deko?kraft(s,'gaertner'):0))};
   const P=s.preis===undefined?1:s.preis, rein=(s.sauber===undefined?100:s.sauber)/100, sicher=betten<=10?1:Math.min(1,schutz/betten);
-  const sterne=Math.max(0,Math.min(5,teile.komfort+teile.essen+teile.spass+teile.deko-(1-netz.strom)*.8-(1-netz.wasser)*.8-netz.diesel*.3-(1-rein)*.8-(1-sicher)*.3)), auslastung=Math.max(.2,Math.min(1,.4+.6*sterne/5+(P===0?.15-.02*sterne:P===2?-.2+.04*sterne:0)+kraft(s,'rezeption')+.03*hat(s,'shuttle'))), gaeste=Math.round(betten*auslastung);
+  const sterne=Math.max(0,Math.min(5,teile.komfort+teile.essen+teile.spass+teile.deko-(1-netz.strom)*.8-(1-netz.wasser)*.8-netz.diesel*.3-(1-rein)*.8-(1-sicher)*.3)), auslastung=Math.max(.2,Math.min(1,.4+.6*sterne/5+(P===0?.15-.02*sterne:P===2?-.2+.04*sterne:0)+kraft(s,'rezeption')+.03*hat(s,'shuttle')+.01*stufeVon(s,'cartstation'))), gaeste=Math.round(betten*auslastung);
   const f1=x=>Math.max(0,Math.min(1,x)), fak={zimmer:f1(teile.komfort/2),essen:f1(teile.essen),spass:f1(teile.spass/1.1),natur:f1(teile.deko/.9),sauber:rein,strom:netz.strom,wasser:netz.wasser,sicher,
     ruhe:betten?still/betten*(1-netz.diesel*.3):1, preis:f1([1,.7,.35][P]+(sterne-2.5)*.1), wetter:f1(LAUNE_WETTER[wt]+.2*teile.essen)};
   let zs=0, zg=0; for (const k in GEWICHT) { zs+=fak[k]*GEWICHT[k]; zg+=GEWICHT[k]; } const zuf=zs/zg, laune=(.75+.5*zuf)*PREISE[P].f*(1+.04*hat(s,'spa'));   // Zufriedene Gäste geben mehr aus
@@ -310,7 +325,7 @@ function werte(s,wt) {
     else if (k.kap) { const q=t.kat==='essen'?1+kraft(s,'koch'):1; e=Math.min(k.kap*q, gaeste*k.kap/kapT[b.t])*k.preis*q; }
     if (e&&anStrasse(b,ST)) e*=1.1; e*=wetterFaktor(b.t,wt)*(BEDARF[b.t]?knapp:1)*laune;
     ein+=e; if (t.kat==='technik') { technik+=k.unterhalt; rate[id]=0; } else { aus+=k.unterhalt; summe+=rate[id]=Math.max(0,e-k.unterhalt); } }
-  technik*=1-kraft(s,'technik'); const lo=loehne(s); technik+=lo;
+  technik*=1-kraft(s,'technik'); const lo=loehne(s); technik=(technik+lo)*(1-.04*stufeVon(s,'verwaltung'));
   aus+=technik; if (summe>0) { const f=Math.max(0,1-technik/summe); for (const id in rate) rate[id]*=f; }   // Technik und Löhne tragen alle gemeinsam
   return {betten,gaeste,sterne,teile,auslastung,ein,aus,gewinn:ein-aus,rate,netz,wetter:wt,fak,zuf,preis:P,lohn:lo};
 }
@@ -322,8 +337,8 @@ function belegung(s, ohne) { const m=new Map(); for (const id in s.bauten) { if 
 function platzFrei(s,t,x,z,r,ohne,bel) {
   if (!eigen(BAUTEN,t)||!ganz(x)||!ganz(z)||![0,1,2,3].includes(r)) return false;
   if (t==='strasse'&&(x%2||z%2)) return false;        // festes Raster, damit Straßen immer aneinander passen
-  bel=bel||belegung(s,ohne); const [w,d]=mass(t,r);
-  for (let i=0;i<w;i++) for (let j=0;j<d;j++) if (!s.land[parzelle(x+i,z+j)]||bel.has((x+i)+','+(z+j))) return false;
+  bel=bel||belegung(s,ohne); const [w,d]=mass(t,r), am=BAUTEN[t].strand, m=am?stegReihe(s):0;
+  for (let i=0;i<w;i++) for (let j=0;j<d;j++) if (!(am?strandfeld(s,x+i,z+j,m):s.land[parzelle(x+i,z+j)])||bel.has((x+i)+','+(z+j))) return false;
   return true;
 }
 function moebelFrei(b,t,x,z,r,ohne) {
@@ -361,11 +376,11 @@ function apply(s, a, now) {
   switch (a.a) {
   case 'bauen': {
     if (!eigen(BAUTEN,a.t)) return nein('Unbekanntes Gebäude'); const t=BAUTEN[a.t];
-    if (level(s)<t.ab) return nein('Erst ab Insellevel '+t.ab); const v=a.v||0,f=a.f||0; if (!stilOk(a.t,v,f)) return nein('Diese Bauart gibt es nicht'); if (!platzFrei(s,a.t,a.x,a.z,a.r)) return nein('Hier ist kein Platz');
+    if (level(s)<t.ab) return nein('Erst ab Insellevel '+t.ab); const v=a.v||0,f=a.f||0; if (!stilOk(a.t,v,f)) return nein('Diese Bauart gibt es nicht'); if (t.nur&&anzahl(s,a.t)>=t.nur) return nein(t.nur>1?'Mehr als '+t.nur+' davon gehen nicht':'Das habt ihr schon'); if (!platzFrei(s,a.t,a.x,a.z,a.r)) return nein(t.strand?'Das geht nur am Strand':'Hier ist kein Platz');
     if (s.geld<t.kosten) return arm(t.kosten); vor(); zahle(t.kosten);
     e.id='b'+s.nr++; s.bauten[e.id]={t:a.t,x:a.x,z:a.z,r:a.r,s:1,k:0,v,f,...(t.raum?{m:[],wand:0,boden:0,must:0}:{})}; e.text=t.name+' gebaut'; break; }
   case 'stil': if (!b) return nein('Gebäude nicht gefunden'); if (!stilOk(b.t,a.v,a.f)) return nein('Diese Bauart gibt es nicht'); b.v=a.v; b.f=a.f; e.id=a.id; break;
-  case 'versetzen': if (!b) return nein('Gebäude nicht gefunden'); if (!platzFrei(s,b.t,a.x,a.z,a.r,a.id)) return nein('Hier ist kein Platz'); b.x=a.x;b.z=a.z;b.r=a.r; break;
+  case 'versetzen': if (!b) return nein('Gebäude nicht gefunden'); if (!platzFrei(s,b.t,a.x,a.z,a.r,a.id)) return nein(T.strand?'Das geht nur am Strand':'Hier ist kein Platz'); b.x=a.x;b.z=a.z;b.r=a.r; break;
   case 'abreissen': if (!b) return nein('Gebäude nicht gefunden'); if (T.betten&&alle(s).filter(q=>BAUTEN[q.t].betten).length<2) return nein('Eine Unterkunft braucht ihr mindestens');
     vor(); { let w=T.kosten; for (let i=1;i<b.s;i++) w+=stufenpreis({t:b.t,s:i}); e.betrag=Math.floor(w/2)+Math.floor(b.k); s.geld+=e.betrag; } delete s.bauten[a.id]; e.text=T.name+' abgerissen'; break;
   case 'ausbauen': { if (!b) return nein('Gebäude nicht gefunden'); if (b.s>=maxStufe(b)) return nein('Schon auf der höchsten Stufe'); const k=stufenpreis(b); if (s.geld<k) return arm(k); vor(); zahle(k); b.s++; e.id=a.id; e.text=T.name+' ist jetzt Stufe '+b.s; break; }
@@ -393,7 +408,7 @@ function apply(s, a, now) {
   case 'aufheben': { vor(); const i=(s.muell||[]).indexOf(a.nr); if (i<0) return nein('Schon weggeräumt'); s.muell.splice(i,1); s.sauber=Math.min(100,s.sauber+5); s.stat.muell=(s.stat.muell||0)+1; e.betrag=10+level(s)*5; s.geld+=e.betrag; break; }
   case 'name': { const n=String(a.name||'').replace(/[<>&"]/g,'').trim().slice(0,28); if (!n) return nein('Bitte einen Namen eingeben'); s.name=n; break; }
   case 'wunschNeu': { if (s.wunsch&&now<s.wunsch.bis) return nein('Es gibt schon einen Wunsch'); const G=werte(s,wetter(s,now)).gaeste, w=[...new Set(alle(s).filter(q=>wetterFaktor(q.t,wetter(s,now))>0).map(q=>BAUTEN[q.t].ware).filter(Boolean))].sort(); if (!w.length||G<1) return nein('Noch keine Wünsche'); const z=(s.wnr*7919+s.rev*31)>>>0; s.wunsch={id:s.wnr++,gast:z%Math.min(G,SICHTBAR),ware:w[z%w.length],bis:now+150000}; break; }
-  case 'wunsch': { const q=s.wunsch; if (!q||q.id!==a.nr||now>q.bis) return nein('Der Wunsch ist vorbei'); if (a.ware!==q.ware) return nein('Das war nicht gewünscht'); e.betrag=(60+level(s)*45)*(a.zuzweit?2:1); s.geld+=e.betrag; s.umsatz+=e.betrag; s.stat.wuensche++; s.wunsch=null; e.text=a.zuzweit?'Zu zweit geschafft: doppeltes Trinkgeld!':'Gast glücklich gemacht'; break; }
+  case 'wunsch': { const q=s.wunsch; if (!q||q.id!==a.nr||now>q.bis) return nein('Der Wunsch ist vorbei'); if (a.ware!==q.ware) return nein('Das war nicht gewünscht'); e.betrag=Math.round((60+level(s)*45)*(a.zuzweit?2:1)*(1+.2*stufeVon(s,'zuhause'))); s.geld+=e.betrag; s.umsatz+=e.betrag; s.stat.wuensche++; s.wunsch=null; e.text=a.zuzweit?'Zu zweit geschafft: doppeltes Trinkgeld!':'Gast glücklich gemacht'; break; }
   default: return nein('Unbekannte Aktion'); }
   while (ZIELE[s.ziel]&&ZIELE[s.ziel].f(s)) { s.geld+=ZIELE[s.ziel].lohn; (e.ziele=e.ziele||[]).push(s.ziel); s.ziel++; }
   s.rev++; return e;
@@ -418,6 +433,6 @@ function gueltig(s) {
     werte(s); return true;
   } catch (e) { return false; }
 }
-const API={PERSONAL,EXTRAS,SCHULUNG_MAX,team,kraft,lohn,loehne,einstellpreis,schulpreis,kopfzahl,hat,kasseMin,ZELLE,PZ,PMAX,SICHTBAR,BAUTEN,MOEBEL,WAENDE,BOEDEN,BODENNAMEN,MUSTER,STILE,FARBEN,FARBIG,MSTILE,ZSTILE,paket,WETTER,ABSCHNITT,WINDRAD,RAD_WIND,BEDARF,KABEL_KW,QUELLE_M3,ENTSALZEN_KWH,wetter,wetterFaktor,windkraft,versorgung,kassen,PREISE,GEWICHT,LAERM,laut,sauberkeit,sauberZiel,LEVEL,ZIELE,WARE,neu,apply,werte,kenn,komfort,level,stufenpreis,maxStufe,landpreis,flaeche,SCHRITTE,GEWERK,FIRMEN,ANREIZE,PLAN_MIN,PLAN_MAX,STELLEN_MAX,standort,stegReihe,fahrrinne,stellen,planbar,planOrdnen,vermessung,schrittpreis,schrittdauer,beschaeftigt,sichtLand,wandle,moebelpreis,moebelFrei,platzFrei,belegung,mass,parzelle,kasse,gueltig,strassen,anStrasse,alle,eigen};
+const API={PERSONAL,EXTRAS,SCHULUNG_MAX,team,kraft,lohn,loehne,einstellpreis,schulpreis,kopfzahl,hat,kasseMin,ZELLE,PZ,PMAX,SICHTBAR,BAUTEN,MOEBEL,WAENDE,BOEDEN,BODENNAMEN,MUSTER,STILE,FARBEN,FARBIG,MSTILE,ZSTILE,paket,WETTER,ABSCHNITT,WINDRAD,RAD_WIND,BEDARF,KABEL_KW,QUELLE_M3,ENTSALZEN_KWH,wetter,wetterFaktor,windkraft,versorgung,kassen,PREISE,GEWICHT,LAERM,laut,sauberkeit,sauberZiel,LEVEL,ZIELE,WARE,neu,apply,werte,kenn,komfort,level,stufenpreis,maxStufe,landpreis,flaeche,SCHRITTE,GEWERK,FIRMEN,ANREIZE,PLAN_MIN,PLAN_MAX,STELLEN_MAX,standort,stegReihe,fahrrinne,stellen,planbar,planOrdnen,vermessung,schrittpreis,schrittdauer,beschaeftigt,sichtLand,wandle,moebelpreis,moebelFrei,platzFrei,strandfeld,stufeVon,belegung,mass,parzelle,kasse,gueltig,strassen,anStrasse,alle,eigen};
 if (typeof module!=='undefined'&&module.exports) module.exports=API; else w.REGELN=API;
 })(typeof window!=='undefined'?window:globalThis);

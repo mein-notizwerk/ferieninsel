@@ -1,0 +1,58 @@
+// Gebäude für euch selbst: Zuhause, Verwaltung, Golfcart-Station, Klinik
+/* ---------- Bauteile ---------- */
+const wagenTeil=(b,i,x,z,ry=0,y=0)=>{b.auf(x,y,z,ry);for(const c of wagen(i).children)b.g(c.material,c.geometry);b.zu()};
+const saeule=(b,x,z,h,y=0,m=M.weiss)=>{b.b(m,.56,.18,.56,x,y+.09,z);b.c(m,.17,.21,h-.36,x,y+h/2,z,18);b.b(m,.54,.18,.54,x,y+h-.09,z)};
+const kreuz=(b,x,y,z,g=.5,ry=0)=>{const m=mt('#3f9a5a',.5);b.auf(x,y,z,ry);b.b(M.weiss,g*1.7,g*1.7,.05);b.b(m,g*1.2,g*.38,.05,0,0,.03);b.b(m,g*.38,g*1.2,.05,0,0,.03);b.zu()};
+const ladesaeule=(b,x,z)=>{b.b(M.weiss,.24,1.15,.18,x,.68,z);b.b(M.eisen,.16,.2,.02,x,1.05,z+.1);b.b(M.licht,.16,.03,.02,x,.88,z+.1)};
+const uhrBlatt=(b,x,y,z,r,ry=0)=>{b.auf(x,y,z,ry);b.c(M.eisen,r*1.12,r*1.12,.06,0,0,0,28,PI/2);b.c(M.weiss,r,r,.08,0,0,0,28,PI/2);for(let i=0;i<12;i++)b.b(M.eisen,.025,r*.16,.02,Math.sin(i*PI/6)*r*.82,Math.cos(i*PI/6)*r*.82,.05,0,0,-i*PI/6);b.b(M.eisen,.035,r*.62,.02,r*.17,r*.24,.055,0,0,-.62);b.b(M.eisen,.03,r*.8,.02,-r*.2,r*.34,.06,0,0,.53);b.zu()};
+const beet=(b,x,z,w,y=.1)=>{b.b(M.erde,w,.14,.5,x,y+.05,z);pBlumen(b,x,y+.12,z,w-.1,Math.ceil(w*3))};
+
+Object.assign(MODELL,{
+ // Strandvilla: weißer Putz, Holzflügel, überdachte Veranda
+ zuhause(b,s){const st=s>=3,H=st?5.5:2.85,w=wandF('#f1e8d8'),hz=brettF('#b98d62'),d=dachF('#4a6076'),a=akz('#2f7480');sockel(b,7.7,7.7,tmat('beton','#dad2c2',1.6),.16);
+  b.auf(-1,.1,-1.3);b.b(w,5,H,4.2,0,H/2);for(const x of[-1,1])for(const z of[-1,1])b.b(M.weiss,.14,H,.14,x*2.5,H/2,z*2.1);satteldach(b,5,1.7,4.2,H,d,w);b.b(tmat('ziegelwand','#d8c4b8',1.5),.6,1.7,.6,-1.5,H+1.2,-.7);
+  tuer(b,0,.12,2.12,a,2.1);glasband(b,1.35,1.7,-1.55,1.35,2.11);glasband(b,1.35,1.7,1.55,1.35,2.11);for(const z of[-1,.9])fenster(b,-2.51,1.5,z,.9,1.1,-PI/2,a);for(const x of[-1.4,1.2])fenster(b,x,1.5,-2.11,1,1.1,PI,a);
+  if(st){for(const x of[-1.5,1.5])fenster(b,x,4.15,2.11,1,1.2,0,a,s>=4);glasband(b,1.1,1.9,0,3.95,2.11);for(const z of[-1,.9])fenster(b,-2.51,4.15,z,.9,1.1,-PI/2,a);fenster(b,2.51,4.15,0,1,1.1,PI/2,a);for(const x of[-1.4,1.2])fenster(b,x,4.15,-2.11,1,1.1,PI,a)}
+  b.b(M.deck,5,.14,1.7,0,.07,3);for(const x of[-2.35,-.8,.8,2.35])b.b(M.weiss,.13,2.6,.13,x,1.35,3.75);if(st){b.b(M.deck,5,.14,1.75,0,2.76,2.98);gelaender(b,-2.45,3.78,2.45,3.78,2.83);for(const k of[-1,1])gelaender(b,k*2.45,2.15,k*2.45,3.78,2.83)}else b.b(d,5.3,.1,1.95,0,2.72,2.98,.1);
+  gelaender(b,-2.35,3.75,-.8,3.75,.14);gelaender(b,.8,3.75,2.35,3.75,.14);b.zu();
+  b.auf(2.6,.1,-1.1);b.b(hz,2.2,2.6,3.6,0,1.3);flachdach(b,2.3,3.7,0,2.6,0);glasband(b,1.6,1.9,0,1.25,1.81);glasband(b,2.4,1.2,1.11,1.5,0,PI/2);b.zu();
+  beet(b,2.6,1.25,2);b.b(tmat('pflaster','#cfc6b6',1.6),1.3,.04,.9,-1,.12,3.35);pBusch(b,3.3,3.2,.8,.1);
+  if(s>=2){b.auf(2.4,.1,2.5);b.b(M.holzd,.5,.42,.4,0,.22);b.b(M.kissen,.5,.08,.4,0,.46);b.zu();schirm(b,1.5,2.5,'#2f7480',.1,.9)}
+  if(s>=4)lichterkette(b,-3.4,2.5,1.4,2.5,2.65);if(s>=5){pPalme(b,3.2,2.2,.85,.1);for(let i=0;i<3;i++)b.b(mt('#22364a',.2,.6),1.3,.06,1,.35,H+1.05,-2.5+i*1.15,0,0,-.597)}},
+ // Rathaus mit Säulen und Uhrturm
+ verwaltung(b,s){const w=wandF('#efe4cc'),d=dachF('#a8604a'),a=akz('#35566b'),st=s>=3?2:1,H=3.4*st;sockel(b,9.7,7.7,tmat('beton','#d8d0bf',1.6),.2);for(let i=0;i<3;i++)b.b(M.beton,5.4-i*.3,.16,.4,0,.2+i*.16,3.55-i*.36);
+  b.auf(0,.14,-.9);b.b(tmat('beton','#cfc5b1',1.6),9,.5,5,0,.25);b.b(w,8.6,H,4.6,0,.5+H/2);b.b(M.weiss,8.9,.22,4.9,0,.5+H);b.g(d,quaderDach(9.1,5.1,1.5),0,.6+H,0);
+  for(let f=0;f<st;f++)for(const x of[-3.5,-2.35,2.35,3.5]){bogen(b,x,1.1+f*3.4,2.31,.8,1.75);bogen(b,x,1.1+f*3.4,-2.31,.8,1.75,PI)}for(let f=0;f<st;f++)for(const k of[-1,1])for(const z of[-1.1,1.1])bogen(b,k*4.31,1.1+f*3.4,z,.8,1.75,k*PI/2);
+  b.b(M.beton,5,.5,1.5,0,.25,3);for(const x of[-2.1,-.8,.8,2.1])saeule(b,x,3.45,2.9,.5);b.auf(0,.5,3);satteldach(b,4.9,1,1.5,2.95,d,w,.25);b.b(M.weiss,5.1,.2,1.7,0,2.95);b.zu();
+  tuer(b,-.46,.5,2.31,a,2.3);tuer(b,.46,.5,2.31,a,2.3);b.auf(0,.5+H,0);b.b(w,2,2.8,2,0,1.9);b.b(M.weiss,2.2,.18,2.2,0,3.3);b.g(d,quaderDach(2.4,2.4,1.5),0,3.35,0);for(const r of[0,PI/2,PI,-PI/2])uhrBlatt(b,Math.sin(r)*1.01,2.35,Math.cos(r)*1.01,.62,r);b.c(M.gold,.03,.04,.9,0,5.2,0,8);b.zu();b.zu();
+  b.auf(0,2.95,2.98);b.g(schildM('Verwaltung','#fff','#35566b'),quader1(2.6,.42,.05),0,.1,.55);b.zu();
+  for(const k of[-1,1]){beet(b,k*3.7,2.6,1.9);if(s>=2)pBusch(b,k*4.3,3.3,.8,.1)}if(s>=4)for(const k of[-1,1]){b.c(M.chrom,.035,.045,4.6,k*3.1,2.3,3.4,8);b.b(k<0?M.blau:M.gelb,1.1,.65,.03,k*3.1+.58,4.2,3.4)}if(s>=5)for(const k of[-1,1])pPalme(b,k*4.2,2.2,.9,.1)},
+ // Offene Holzgarage mit Ladesäulen und zwei Carts
+ cartstation(b,s){const hz=tmat('altholz','#b08a62',1.4,.85),d=dachF('#4d6a5c');sockel(b,7.7,5.7,tmat('pflaster','#c9c1b2',1.8),.14);b.auf(0,.08,-.5);
+  for(const x of[-3.4,0,3.4])for(const z of[-1.9,1.9])b.b(hz,.2,2.7,.2,x,1.35,z);for(const z of[-1.9,1.9])b.b(hz,7.2,.22,.18,0,2.7,z);b.b(brettF('#d9c39c'),7,2.2,.12,0,1.1,-2);satteldachQuer(b,7,1.1,4,2.8,d,brettF('#d9c39c'));
+  wagenTeil(b,1,-1.7,-.2);wagenTeil(b,s>=3?4:2,1.7,-.2);if(s>=3)wagenTeil(b,3,0,-.2);for(const x of[-2.7,-.75,2.7])ladesaeule(b,x,-1.65);b.g(schildM('Golfcarts','#fff','#2f6a56'),quader1(2.6,.55,.06),0,3.05,2.35);b.zu();
+  b.b(M.weiss,.06,.02,2.4,-.85,.09,1);b.b(M.weiss,.06,.02,2.4,.85,.09,1);if(s>=2){pBusch(b,3.4,2.3,.7,.08);pBusch(b,-3.4,2.3,.7,.08)}if(s>=4)lichterkette(b,-3.3,1.5,3.3,1.5,2.7);if(s>=5)for(let i=0;i<5;i++)b.b(mt('#22364a',.2,.6),1.15,.05,1.5,-2.6+i*1.3,3.62,.55,.5)},
+ klinik(b,s){const w=wandF('#f3f3ef'),a=akz('#3f8f83'),st=s>=3?2:1,H=3*st+.3;sockel(b,7.7,7.7,tmat('beton','#d9d8d1',1.6),.16);b.auf(0,.1,-1);b.b(w,7,H,4.8,0,H/2);b.b(a,7.05,.4,4.85,0,.2);flachdach(b,7.1,4.9,0,H,0);
+  for(let f=0;f<st;f++){for(const x of[-2.3,2.3])glasband(b,1.9,1.4,x,1.75+f*3,2.41);for(const x of[-2.3,0,2.3])fenster(b,x,1.7+f*3,-2.41,1.2,1.2,PI);for(const k of[-1,1])for(const z of[-1.2,1.2])fenster(b,k*3.51,1.7+f*3,z,1.1,1.2,k*PI/2)}if(st>1)glasband(b,1.6,1.4,0,4.75,2.41);
+  b.b(M.eisen,2,2.4,.06,0,1.2,2.42);for(const k of[-1,1])b.b(fglas,.92,2.25,.05,k*.48,1.17,2.46);b.b(M.weiss,3.2,.16,2.2,0,2.75,3.4);for(const k of[-1,1])b.b(M.weiss,.14,2.7,.14,k*1.4,1.35,4.3);kreuz(b,0,H+.95,2.2,.75);for(const k of[-1,1])b.c(M.eisen,.03,.03,.6,k*.4,H+.25,2.15,8);b.zu();
+  for(const k of[-1,1]){beet(b,k*2.7,1.85,1.8);if(s>=2)pBusch(b,k*3.3,3.2,.8,.1)}b.auf(-2.6,.1,3);b.b(M.holzd,1.3,.07,.4,0,.45);for(const k of[-1,1])b.b(M.eisen,.06,.44,.36,k*.5,.22);b.zu();if(s>=4)b.b(mt('#22364a',.2,.6),4,.06,1.6,0,H+.75,-1.6,.35);if(s>=5)pPalme(b,3.1,2.6,.9,.1)}
+});
+Object.assign(MODELLV,{
+ zuhause:[null,
+  // Blockhaus mit Steinkamin
+  (b,s)=>{const w=tmat('altholz','#b9855a',1.1,.85),d=dachF('#5b6b52'),a=akz('#7d3f33'),H=s>=3?3.6:2.8,st=tmat('ziegelwand','#a9a39a',1.2);sockel(b,7.7,7.7,tmat('erde','#d8c7ae',1.8),.12);b.auf(0,.08,-1.2);b.b(st,6.4,.4,4.6,0,.2);b.auf(0,.4,0);b.b(w,6,H,4.2,0,H/2);for(let i=0;i<Math.floor(H/.3);i++)for(const k of[-1,1]){b.c(w,.15,.15,6.5,0,.17+i*.3,k*2.1,10,0,0,PI/2);b.c(w,.15,.15,4.7,k*3,.02+i*.3+.15,0,10,PI/2)}satteldachQuer(b,6.2,2,4.4,H,d,w);
+   tuer(b,-.2,0,2.27,a,2.05);fenster(b,-1.9,1.4,2.26,1.1,1.1,0,a,true);fenster(b,1.7,1.4,2.26,1.1,1.1,0,a,true);for(const k of[-1,1])fenster(b,k*3.16,1.4,0,1.1,1.1,k*PI/2,a);for(const x of[-1.5,1.5])fenster(b,x,1.4,-2.26,1.1,1.1,PI,a);if(s>=3)for(const k of[-1,1])fenster(b,k*3.12,H+.8,0,.8,.8,k*PI/2);b.b(st,1.1,H+3,.8,2.2,(H+3)/2-.4,-2.35);
+   b.b(M.deck,6,.14,1.8,0,-.07,3.1);for(const x of[-2.9,-1,1,2.9])b.c(w,.1,.12,2.5,x,1.2,3.9,10);b.b(d,6.4,.12,2.2,0,2.62,3.1,.16);gelaender(b,-2.9,3.9,-1,3.9,0,M.holz,.75);gelaender(b,1,3.9,2.9,3.9,0,M.holz,.75);b.zu();b.b(M.holz,1.6,.2,.4,0,.12,4.2);b.zu();
+   b.auf(2.9,.05,3.2);for(let i=0;i<5;i++)b.c(M.rinde,.12,.12,.9,-.4+(i%3)*.25,.14+(i>2?.22:0),0,9,PI/2);b.zu();pBusch(b,-3.3,3.1,.8);if(s>=2)for(const k of[-1,1])fackel(b,k*1.3,3.55,1.2);if(s>=4)lichterkette(b,-2.9,2.8,2.9,2.8,2.75);if(s>=5)pBaum(b,-3.2,-3.2,.8)},
+  // Weiße Villa: Würfel, viel Glas, Dachterrasse
+  (b,s)=>{const w=wandF('#f6f5f0'),hz=tmat('holz','#a97c50',1.1,.7),a=akz('#33424b');sockel(b,7.7,7.7,tmat('beton','#d3d0c8',1.6),.18);b.auf(0,.1,-1);b.b(w,7,2.9,4.4,0,1.45);glasband(b,3.6,2.4,-1.2,1.35,2.21);b.b(hz,1.6,2.9,.12,1.7,1.45,2.23);tuer(b,1.7,.05,2.31,a,2.2);glasband(b,2.8,1.4,-3.51,1.6,0,-PI/2);fenster(b,3.51,1.6,0,1.2,1.3,PI/2);glasband(b,4.6,1.2,0,1.7,-2.21,PI);flachdach(b,7.1,4.5,0,2.9,0);
+   if(s>=2){b.b(akz('#ded9cf'),4,2.7,4.4,1.3,4.4,.2);glasband(b,3.4,2,1.3,4.4,2.41);glasband(b,2,1.5,3.31,4.4,0,PI/2);glasband(b,2.6,1.2,1.3,4.5,-2.01,PI);flachdach(b,4.1,4.5,1.3,5.75,.2);gelaender(b,-3.4,2.1,-.8,2.1,3.05,M.chrom,.85);gelaender(b,-3.4,-2.1,-3.4,2.1,3.05,M.chrom,.85)}b.zu();
+   b.b(M.deck,4.4,.1,2.1,-1.3,.2,2.5);if(s>=3){b.b(tmat('beton','#e6e3da',1.6),2.6,.4,1.5,-1.9,.32,2.6);b.b(M.wasser,2.3,.04,1.2,-1.9,.515,2.6)}else liege(b,-2,2.5,0,M.kissen,.25);beet(b,3,2.7,1.2);b.b(tmat('pflaster','#cfcac0',1.6),1.3,.05,2.4,1.7,.14,2.5);if(s>=4){liege(b,-2.8,-1,PI,M.kissen,3.1);schirm(b,-1.9,-1.4,'#e9e3d4',3.1,.9)}if(s>=5)pPalme(b,3.2,3.2,.9,.1)}],
+ verwaltung:[null,
+  (b,s)=>{const n=1+Math.ceil(s/2),F=3,w=wandF('#efefea'),a=akz('#2f5f78'),hz=tmat('holz','#b08657',1.1,.7);sockel(b,9.7,7.7,tmat('beton','#cfccc4',1.6),.18);b.auf(0,.1,-.8);for(let f=0;f<n;f++){const W=8.8-f*.9,D=5.4-f*.4,y=f*F;b.b(w,W,.35,D+.5,0,y+F,0);b.b(a,W-.5,F-.2,D-.4,0,y+F/2);glasband(b,W-.5,F-.5,0,y+F/2,D/2-.19,0,Math.round(W/1.2));glasband(b,W-.5,F-.5,0,y+F/2,-D/2+.19,PI,Math.round(W/1.2));for(const k of[-1,1])glasband(b,D-.6,F-.5,k*(W/2-.24),y+F/2,0,k*PI/2)}flachdach(b,8.8-(n-1)*.9,5.8-(n-1)*.4,0,n*F+.15,0);
+   b.b(hz,1.4,n*F+.9,.7,-3,(n*F+.9)/2,2.65);b.b(M.weiss,3.4,.18,2.2,.6,2.75,3.4);for(const k of[-1,1])b.c(M.chrom,.06,.06,2.7,.6+k*1.4,1.35,4.2,10);tuer(b,.15,.05,2.56,M.eisen,2.3);tuer(b,1.1,.05,2.56,M.eisen,2.3);b.g(schildM('Inselverwaltung','#fff','#2f5f78'),quader1(2.9,.42,.05),.6,3.1,3.6);b.zu();for(const x of[-3.6,3.6])beet(b,x,2.9,1.7);if(s>=2)for(const k of[-1,1])pBusch(b,k*4.3,3.4,.8,.1);if(s>=4){b.c(M.chrom,.04,.05,4.6,-3.2,2.3,3.5,8);b.b(M.blau,1.1,.65,.03,-2.62,4.2,3.5)}if(s>=5)for(const k of[-1,1])pPalme(b,k*4.2,2.3,.9,.1)}],
+ cartstation:[null,
+  (b,s)=>{sockel(b,7.7,5.7,tmat('sand','#efe0bf',1.8,1),.12);b.b(M.deck,7.2,.1,4.4,0,.12,-.4);for(const x of[-3.3,0,3.3])for(const z of[-2.3,1.5])b.c(M.palmr,.12,.15,2.9,x,1.45,z,10);strohdach(b,7.8,5.4,1.9,2.8);wagenTeil(b,0,-1.7,-.4,0,.15);wagenTeil(b,s>=3?3:1,1.7,-.4,0,.15);if(s>=3)wagenTeil(b,4,0,-.6,0,.15);for(const x of[-2.7,2.7])ladesaeule(b,x,-1.9);b.g(schildM('Golfcarts','#fff3d6','#7a5636',1),quader1(2.4,.55,.06),0,2.6,2.2);for(const k of[-1,1])b.c(M.stroh,.02,.02,.4,k*1,2.95,2.2,6);if(s>=2)for(const k of[-1,1])fackel(b,k*3.5,2.5,1.4);if(s>=4)lichterkette(b,-3.3,1.6,3.3,1.6,2.7);if(s>=5)pPalme(b,3.4,2.3,.8)}],
+ klinik:[null,
+  (b,s)=>{const w=brettF('#e9efe9'),a=akz('#4a9486');sockel(b,7.7,7.7,tmat('sand','#efe0bf',2,1),.12);b.b(M.deck,7,.14,6.4,0,.4,-.2);for(const x of[-3.2,0,3.2])for(const z of[-3.1,2.7])b.c(M.holzd,.1,.11,.5,x,.12,z,8);b.b(M.holz,1.8,.16,.45,0,.18,3.3);b.auf(0,.47,-1);b.b(w,6,2.6,4,0,1.3);b.b(a,6.05,.25,4.05,0,.13);tuer(b,-.46,.02,2.02,a,2.1);tuer(b,.46,.02,2.02,a,2.1);for(const x of[-2,2])fenster(b,x,1.45,2.01,1.2,1.1,0,a,s>=2);for(const k of[-1,1])for(const z of[-1,1])fenster(b,k*3.01,1.45,z,.9,1.1,k*PI/2,a);for(const x of[-1.8,1.8])fenster(b,x,1.45,-2.01,1.1,1.1,PI,a);strohdach(b,7.4,6.4,s>=3?2.4:1.9,2.55);kreuz(b,0,2.75,3.1,.5);b.zu();for(const x of[-3,-1.2,1.2,3])b.c(M.weiss,.07,.08,2.5,x,1.7,2.7,10);gelaender(b,-3,2.7,-1.2,2.7,.47);gelaender(b,1.2,2.7,3,2.7,.47);for(const k of[-1,1])pBusch(b,k*3.3,3.4,.7);if(s>=4)lichterkette(b,-3,2.75,3,2.75,2.95);if(s>=5)pPalme(b,3.2,3.2,.9)}]
+});
