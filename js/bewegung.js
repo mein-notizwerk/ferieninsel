@@ -5,8 +5,9 @@ const formName=(t,s,v)=>t+(REGELN.BAUTEN[t].kat==='deko'?1:s)+'.'+(v||0);
 // Dreieck auf ein Rasterfeld zuschneiden, liefert die Höhen darin
 function schnittHoehe(T3,x0,z0){let p=T3;for(const[a,g,k]of[[0,x0,1],[0,x0+FZ,-1],[2,z0,1],[2,z0+FZ,-1]]){const n=[];for(let i=0;i<p.length;i++){const A=p[i],B=p[(i+1)%p.length],u=(A[a]-g)*k,v=(B[a]-g)*k;if(u>=0)n.push(A);if((u<0)!==(v<0)){const t=u/(u-v);n.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t])}}if(!(p=n).length)return null}let a=1e9,b=-1e9;for(const q of p){if(q[1]<a)a=q[1];if(q[1]>b)b=q[1]}return[a,b]}
 const schichten=(a,b)=>{const u=Math.max(0,Math.floor(a*10+1e-4)),o=Math.min(FH-1,Math.max(u,Math.ceil(b*10-1e-4)-1));return o<u?0:((o-u===31?-1:((1<<(o-u+1))-1))<<u)>>>0};
-function formVon(t,s,v,f){const k=formName(t,s,v);let F=formen.get(k);if(F)return F;const g=modell(t,REGELN.BAUTEN[t].kat==='deko'?1:s,v||0,f||0),[w,d]=REGELN.mass(t,0),nx=Math.ceil((w*Z+1)/FZ),nz=Math.ceil((d*Z+1)/FZ),x0=-nx*FZ/2,z0=-nz*FZ/2;
-  F={nx,nz,x0,z0,voll:new Uint32Array(nx*nz),boden:new Float32Array(nx*nz*3).fill(-1),nass:new Float32Array(nx*nz)};const L=g.children,ende=g.userData.dreh?L.length-1:L.length;
+function formVon(t,s,v,f){const k=formName(t,s,v);let F=formen.get(k);if(!F){const[w,d]=REGELN.mass(t,0);F=formAus(modell(t,REGELN.BAUTEN[t].kat==='deko'?1:s,v||0,f||0),w*Z+1,d*Z+1);formen.set(k,F)}return F}
+function formAus(g,w,d){const nx=Math.ceil(w/FZ),nz=Math.ceil(d/FZ),x0=-nx*FZ/2,z0=-nz*FZ/2;
+  const F={nx,nz,x0,z0,voll:new Uint32Array(nx*nz),boden:new Float32Array(nx*nz*3).fill(-1),nass:new Float32Array(nx*nz)};const L=g.children,ende=g.userData.dreh?L.length-1:L.length;
   for(let c=0;c<ende;c++){const o=L[c];if(!o.isMesh||o.customDepthMaterial)continue;const P=o.geometry.attributes.position,I=o.geometry.index.array,wasser=o.material===M.wasser;
     for(let i=0;i<I.length;i+=3){const T3=[0,1,2].map(j=>[P.getX(I[i+j]),P.getY(I[i+j]),P.getZ(I[i+j])]),[A,B,C]=T3,u=Math.min(A[1],B[1],C[1]),h=Math.max(A[1],B[1],C[1]);if(u>3.2||h<.03)continue;
       const X0=Math.min(A[0],B[0],C[0]),X1=Math.max(A[0],B[0],C[0]),Z0=Math.min(A[2],B[2],C[2]),Z1=Math.max(A[2],B[2],C[2]),a0=Math.max(0,Math.floor((X0-x0)/FZ)),a1=Math.min(nx-1,Math.floor((X1-x0)/FZ)),b0=Math.max(0,Math.floor((Z0-z0)/FZ)),b1=Math.min(nz-1,Math.floor((Z1-z0)/FZ)),eins=a0===a1&&b0===b1;
@@ -14,7 +15,7 @@ function formVon(t,s,v,f){const k=formName(t,s,v);let F=formen.get(k);if(F)retur
       for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++){const n=b*nx+a;if(!wasser){const r=eins?[u,h]:schnittHoehe(T3,x0+a*FZ,z0+b*FZ);if(!r)continue;F.voll[n]|=schichten(Math.max(0,r[0]),r[1])}
         if(oben){const x=x0+(a+.5)*FZ-A[0],z=z0+(b+.5)*FZ-A[2],det=e[0]*q[2]-e[2]*q[0],m=(x*q[2]-z*q[0])/det,l=(e[0]*z-e[2]*x)/det;if(m<-1e-6||l<-1e-6||m+l>1+1e-6)continue;const y=A[1]+m*e[1]+l*q[1];if(y>3.2||y<0)continue;if(wasser){F.nass[n]=Math.max(F.nass[n],y);continue}
           for(let j=0;j<3;j++){const w0=F.boden[n*3+j];if(w0<0||Math.abs(w0-y)<.06){F.boden[n*3+j]=Math.max(w0,y);break}}}}}}
-  formen.set(k,F);return F}
+  return F}
 const KREIS=Array.from({length:8},(_,i)=>[Math.cos(i*PI/4),Math.sin(i*PI/4)]);
 
 Object.assign(Welt,{
