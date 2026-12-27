@@ -110,11 +110,27 @@ function hautShader(s){menschVS(s,this);Object.assign(s.uniforms,{tD:{value:TN.f
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(roughness*(.86+.3*rB.r),.3,1.);')
    .replace('#include <normal_fragment_maps>','{vec2 dU=vec2(vO.x+vO.z,vO.y)*7.;vec4 rel=texture2D(tD,dU);normal=relief(-vViewPosition,normal,dU,(rel.xy*2.-1.)*.13);}')
    .replace('#include <lights_fragment_end>',HAUTLICHT)}
+// Bartflächen, einmal für den Shader und gleich noch einmal für die Härchen. art: 1 Dreitage, 2 Schnurrbart, 3 Kinnbart, 4 Vollbart
+const BART_FS=`float bartM(vec3 p,float art){float ax=abs(p.x),v=smoothstep(-.012,.012,p.z);
+ float sn=smoothstep(-.0445,-.0475,p.y+ax*.12)*smoothstep(-.0615,-.0585,p.y+ax*.32)*smoothstep(.033,.027,ax)*smoothstep(.0008,.0022,ax);
+ float ki=smoothstep(-.0795,-.083,p.y)*smoothstep(.027,.021,ax)*smoothstep(-.126,-.118,p.y);
+ float ri=smoothstep(.0255,.0275,ax)*smoothstep(.036,.0325,ax)*smoothstep(-.050,-.056,p.y)*smoothstep(-.105,-.095,p.y);
+ float li=mix(-.057,-.012,smoothstep(.03,.069,ax)),ba=smoothstep(li+.007,li-.009,p.y)*smoothstep(-.128,-.118,p.y);
+ float mu=smoothstep(.0305,.026,ax)*smoothstep(-.0805,-.0775,p.y);ba*=1.-mu;
+ return v*clamp(art<1.5?max(ba,sn):art<2.5?sn:art<3.5?max(max(ki,sn),ri):max(ba,sn),0.,1.);}\n`;
+function bartM(x,y,z,art){const g=(a,b,v)=>{const t=klemm((v-a)/(b-a),0,1);return t*t*(3-2*t)},ax=Math.abs(x),v=g(-.012,.012,z),sn=g(-.0445,-.0475,y+ax*.12)*g(-.0615,-.0585,y+ax*.32)*g(.033,.027,ax)*g(.0008,.0022,ax),ki=g(-.0795,-.083,y)*g(.027,.021,ax)*g(-.126,-.118,y),ri=g(.0255,.0275,ax)*g(.036,.0325,ax)*g(-.05,-.056,y)*g(-.105,-.095,y),li=-.057+.045*g(.03,.069,ax),ba=g(li+.007,li-.009,y)*g(-.128,-.118,y)*(1-g(.0305,.026,ax)*g(-.0805,-.0775,y));return v*(art===2?sn:art===3?Math.max(ki,sn,ri):Math.max(ba,sn))}
+// Härchen auf der Gesichtsfläche verteilen, nach unten gekämmt, Schnurrbart zur Seite
+function bartHaare(h,geo,art,farbe){if(art<2)return;const P=geo.attributes.position,I=geo.index?geo.index.array:null,n=I?I.length:P.count,D=[],a=V(0,0,0),b=V(0,0,0),c=V(0,0,0),pt=(v,i)=>v.set(P.getX(i)/KS,(P.getY(i)-KY)/KS,(P.getZ(i)-KZ)/KS);let sum=0;
+  for(let i=0;i<n;i+=3){const q=I?[I[i],I[i+1],I[i+2]]:[i,i+1,i+2];pt(a,q[0]);pt(b,q[1]);pt(c,q[2]);const y=(a.y+b.y+c.y)/3,z=(a.z+b.z+c.z)/3;if(y>.005||y<-.14||z<-.03)continue;const nn=b.clone().sub(a).cross(c.clone().sub(a)),f=nn.length();if(!f)continue;sum+=f;D.push([sum,a.clone(),b.clone(),c.clone(),nn.divideScalar(f)])}
+  if(!D.length)return;const sv=seed;seed=815;const L=[],soll={2:420,3:900,4:2300}[art];for(let k=0;k<60000&&L.length<soll;k++){const w=rnd()*sum;let u=0,o=D.length-1;while(u<o){const m=u+o>>1;D[m][0]<w?u=m+1:o=m}const[,A,B,C,N]=D[u];let r=rnd(),s=rnd();if(r+s>1){r=1-r;s=1-s}const p=A.clone().addScaledVector(B.clone().sub(A),r).addScaledVector(C.clone().sub(A),s);if(bartM(p.x,p.y,p.z,art)<rnd(.25,.9))continue;
+    const no=N.clone();if(no.dot(V(p.x,p.y+.02,p.z+.02))<0)no.negate();const si=p.x<0?-1:1,ob=p.y>-.063&&Math.abs(p.x)<.034,kinn=klemm((-.075-p.y)/.03,0,1)*klemm(1-Math.abs(p.x)/.05,0,1),d=(ob?V(si*.95,-.55-Math.abs(p.x)*12,.1):V(si*.12+rnd(-.2,.2),-1,.12+.25*kinn)).addScaledVector(no,.12);d.addScaledVector(no,-d.dot(no)*.75).normalize();
+    const l=(ob?.0085:art===4?.0085+.011*kinn:.008+.007*kinn)*rnd(.75,1.2),hh=ob?.0016:.0016+.002*kinn;L.push({p:[p.clone().addScaledVector(no,-.0005),p.clone().addScaledVector(no,hh).addScaledVector(d,l*.4),p.clone().addScaledVector(no,hh*.9).addScaledVector(d,l*.75),p.clone().addScaledVector(no,hh*.3).addScaledVector(d,l)],w:rnd(.0008,.0014),n:3,d:rnd(.72,1),no:()=>no})}
+  seed=sv;if(L.length)add(h,straehnen(L),menschMat('haar',farbe))}
 // Gesicht: alles je Bildpunkt gerechnet, Augen als echte Kugeln hinter den Lidern
-function kopfShader(s){const u=this.userData;menschVS(s,this);Object.assign(s.uniforms,{tD:{value:TN.fein},cHaar:{value:u.haar||new T.Color(0,0,0)},cIris:{value:u.iris||new T.Color(0,0,0)},fem:{value:u.fem?1:0},eigen:{value:u.haar?1:0},ze:LEBEN.ze});
+function kopfShader(s){const u=this.userData;menschVS(s,this);Object.assign(s.uniforms,{tD:{value:TN.fein},cHaar:{value:u.haar||new T.Color(0,0,0)},cIris:{value:u.iris||new T.Color(0,0,0)},fem:{value:u.fem?1:0},eigen:{value:u.haar?1:0},bart:{value:u.bart||0},ze:LEBEN.ze});
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 aX,aY;').replace('vec3 transformed=pP;','vec3 transformed=pP;{mat3 m=mat3(modelViewMatrix);\n#ifdef USE_INSTANCING\nm=m*mat3(instanceMatrix);\n#endif\naX=normalize(m[0]);aY=normalize(m[1]);}');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-uniform sampler2D tD;uniform vec3 cHaar,cIris;uniform float fem,eigen,ze;varying vec3 aX,aY;`+GEB_FS+MENSCH_FS+`float gA=0.,gL=0.;vec3 gN;`).replace('#include <color_fragment>',`#include <color_fragment>
+uniform sampler2D tD;uniform vec3 cHaar,cIris;uniform float fem,eigen,ze,bart;varying vec3 aX,aY;`+GEB_FS+MENSCH_FS+BART_FS+`float gA=0.,gL=0.;vec3 gN;`).replace('#include <color_fragment>',`#include <color_fragment>
  vec3 p=(vO-vec3(0.,${KY},${KZ}))/${KS};float ax=abs(p.x),si=p.x<0.?-1.:1.;vec3 hf=diffuseColor.rgb;float hell=dot(hf,vec3(.3,.6,.1));
  float aw=atan(p.x,p.z)*.085;vec4 rA=texture2D(tR,vec2(aw,p.y)*4.1),rB=texture2D(tR,vec2(aw,p.y)*17.);
  vec3 c=hf*mix(vec3(.93,.86,.83),vec3(1.05,1.03,1.02),rA.r)*(.95+.1*rB.g);
@@ -129,6 +145,8 @@ uniform sampler2D tD;uniform vec3 cHaar,cIris;uniform float fem,eigen,ze;varying
  c*=1.-vo*.16*exp(-pow((ax-.0205-(-.04-p.y)*.45)/.0016,2.)-pow((p.y+.05)/.009,2.));
  // Bartschatten
  float ba=(1.-fem)*vo*smoothstep(-.038,-.052,p.y)*smoothstep(.066,.05,ax);ba=max(ba,(1.-fem)*smoothstep(-.03,-.05,p.y)*smoothstep(-.02,.03,p.z)*.7);c*=mix(vec3(1.),vec3(.7,.71,.74),ba*(.35+.5*texture2D(tR,p.xy*62.).g)*.8);
+ // Bart: dunkler Grund unter den Härchen, bei Dreitagebart einzelne Stoppeln
+ {float art=eigen>.5?bart:(fem<.5&&fract(vArt.z*5.31)>.62?1.:0.);if(art>.5){float m=bartM(p,art),st=texture2D(tR,vec2(aw,p.y)*96.).g*.6+texture2D(tR,vec2(aw,p.y)*41.+.3).b*.4;vec3 bf=eigen>.5?cHaar*.5:hf*vec3(.2,.15,.12);c=mix(c,mix(hf*.62,bf,.72),m*(art<1.5?smoothstep(.3,.7,st)*.34+.3:.8));}}
  // Nasenlöcher
  c*=1.-.82*vo*exp(-pow((ax-.0068)/.0029,2.)-pow((p.y+.0418)/.0017,2.));
  // Lippen
@@ -257,12 +275,14 @@ const _ga=[];function gastArt(i){if(_ga[i])return _ga[i];const h=k=>{let v=(i*37
   return _ga[i]={fem,gr:(fem?.92:.985)+h(1)*.07,kurz:h(2)<.45?1:0,streif:h(3)<.25?1:0,saat:h(4),hut:h(5)<.27,frisur:h(6)<.4?1:0,f:{haut,kopf:haut,haar,haar2:haar,sohle:new T.Color(1,1,1),oben:col(w(['#8f4a3e','#3c566c','#b39a62','#4e6b5e','#cfc8b8','#6a5266','#3b444c','#a9797f','#dedad0','#7f8a91'],8)),unten:col(w(['#9c8d70','#343c47','#4a5f78','#b8b09f','#64503f','#2d3a4d'],9)),schuh:col(w(['#d8d3c6','#3a3230','#6b4a35','#4a5563'],10)),hut:col(w(['#d9c48f','#cdbb95','#bfa676'],11))}}}
 function avatar(p,o,x=0,z=0,ry=0,s=1,y=0){const g=grp(p,x,y,z,ry,s*.95),fem=!!o.fem,B=leib(fem,0),pose={value:new T.Vector4(0,0,0,0)},art={value:new T.Vector4(0,o.stripe?1:0,.5,0)},u={pose,art},M=(a,c,e)=>menschMat(a,c,{...u,...e});
   add(g,B.haut,M('haut',o.skin));add(g,B.oben,M('oben',o.top,{streif:o.stripe?col(o.stripe):null,latz:o.bib?col(o.bib):null}));add(g,B.unten,M('unten',o.legs));add(g,B.schuh,M('schuh',o.shoes));add(g,B.sohle,M('sohle','#d9d4c8'));
-  add(g,B.kopf,M('kopf',o.skin,{fem,haar:col(o.hair),iris:col(o.auge||'#6b4a2c')}));
-  const h=grp(g,0,KY,KZ,0,KS);haare(h,o);g.userData.pose=pose.value;g.traverse(q=>{if(q.isMesh)q.castShadow=false});return g}
+  add(g,B.kopf,M('kopf',o.skin,{fem,bart:o.bart||0,haar:col(o.hair),iris:col(o.auge||'#6b4a2c')}));
+  const h=grp(g,0,KY,KZ,0,KS);haare(h,o);bartHaare(h,B.kopf,o.bart||0,o.hair);g.userData.pose=pose.value;g.traverse(q=>{if(q.isMesh)q.castShadow=false});return g}
 
 const FRISUR=['lang','kurz','dutt','zopf','locken'];
 const FARBE={haar:['#4a3021','#7a4a2c','#a5633a','#cfa968','#c9c9cc','#a8506c','#4a6f96','#6b5590'],haut:['#f4d0b8','#efaf96','#dc9a7c','#b97b57','#8a5a3c','#5a3826'],auge:['#7a4f2a','#6f8a4a','#4f83a8','#5a5f66'],stoff:['#dcd5c6','#4a6b5e','#8d4439','#46617f','#b5924f','#5d5175','#a97a85','#343c46']};
-const VORGABE={style:0,hair:1,skin:1,auge:1,fem:1,top:0,streifen:1,latz:1,legs:3,shoes:4,reif:1};
+const VORGABE={style:0,hair:1,skin:1,auge:1,fem:1,top:0,streifen:1,latz:1,legs:3,shoes:4,reif:1,bart:0};
+// So startet ein Mann: kurze Haare, schlichte Kleidung, Dreitagebart
+const VORGABE_MANN={fem:0,style:1,top:3,streifen:0,latz:0,legs:7,shoes:4,reif:0,bart:1};
 const wahl=(l,i)=>l[Math.min(l.length-1,Math.max(0,i|0))];
 // Aus der gespeicherten Auswahl (nur Zahlen) eine Figur bauen
-function figurBauen(p,f){f={...VORGABE,...(f||{})};const legs=wahl(FARBE.stoff,f.legs);const g=avatar(p,{fem:f.fem?1:0,style:wahl(FRISUR,f.style),hair:wahl(FARBE.haar,f.hair),skin:wahl(FARBE.haut,f.skin),auge:wahl(FARBE.auge,f.auge),top:wahl(FARBE.stoff,f.top),stripe:f.streifen?(f.top===2?'#dcd5c6':'#8d4439'):null,bib:f.latz?legs:null,legs,shoes:wahl(FARBE.stoff,f.shoes),accent:f.reif?'#cfa650':null,armL:[0,.12],armR:[0,.12]});g.traverse(o=>{if(o.isMesh)o.frustumCulled=false});return g}
+function figurBauen(p,f){f={...VORGABE,...(f||{})};const legs=wahl(FARBE.stoff,f.legs);const g=avatar(p,{fem:f.fem?1:0,bart:f.fem?0:wahl([0,1,2,3,4],f.bart),style:wahl(FRISUR,f.style),hair:wahl(FARBE.haar,f.hair),skin:wahl(FARBE.haut,f.skin),auge:wahl(FARBE.auge,f.auge),top:wahl(FARBE.stoff,f.top),stripe:f.streifen?(f.top===2?'#dcd5c6':'#8d4439'):null,bib:f.latz?legs:null,legs,shoes:wahl(FARBE.stoff,f.shoes),accent:f.reif?'#cfa650':null,armL:[0,.12],armR:[0,.12]});g.traverse(o=>{if(o.isMesh)o.frustumCulled=false});return g}
