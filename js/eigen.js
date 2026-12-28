@@ -9,7 +9,7 @@ const beet=(b,x,z,w,y=.1)=>{b.b(M.erde,w,.14,.5,x,y+.05,z);pBlumen(b,x,y+.12,z,w
 
 Object.assign(MODELL,{
  // Strandvilla: weißer Putz, Holzflügel, überdachte Veranda
- zuhause(b,s){const st=s>=3,H=st?5.5:2.85,w=wandF('#f1e8d8'),hz=brettF('#b98d62'),d=dachF('#4a6076'),a=akz('#2f7480');sockel(b,7.7,7.7,tmat('beton','#dad2c2',1.6),.16);
+ zuhause(b,s){const st=s>=2,H=st?5.5:2.85,w=wandF('#f1e8d8'),hz=brettF('#b98d62'),d=dachF('#4a6076'),a=akz('#2f7480');sockel(b,7.7,7.7,tmat('beton','#dad2c2',1.6),.16);
   b.auf(-1,.1,-1.3);b.b(w,5,H,4.2,0,H/2);for(const x of[-1,1])for(const z of[-1,1])b.b(M.weiss,.14,H,.14,x*2.5,H/2,z*2.1);satteldach(b,5,1.7,4.2,H,d,w);b.b(tmat('ziegelwand','#d8c4b8',1.5),.6,1.7,.6,-1.5,H+1.2,-.7);
   tuer(b,0,.12,2.12,a,2.1);glasband(b,1.35,1.7,-1.55,1.35,2.11);glasband(b,1.35,1.7,1.55,1.35,2.11);for(const z of[-1,.9])fenster(b,-2.51,1.5,z,.9,1.1,-PI/2,a);for(const x of[-1.4,1.2])fenster(b,x,1.5,-2.11,1,1.1,PI,a);
   if(st){for(const x of[-1.5,1.5])fenster(b,x,4.15,2.11,1,1.2,0,a,s>=4);glasband(b,1.1,1.9,0,3.95,2.11);for(const z of[-1,.9])fenster(b,-2.51,4.15,z,.9,1.1,-PI/2,a);fenster(b,2.51,4.15,0,1,1.1,PI/2,a);for(const x of[-1.4,1.2])fenster(b,x,4.15,-2.11,1,1.1,PI,a)}

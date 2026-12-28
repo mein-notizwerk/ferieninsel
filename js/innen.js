@@ -12,19 +12,18 @@ Object.assign(MOEBELBAU,{
  untersuch(b,v,S,st){beine(b,M.chrom,.6,1.5,.55,.025);b.b(S.h,.72,.08,1.8,0,.56);b.b(st,.7,.1,1.3,0,.65,.24);b.b(st,.7,.1,.55,0,.75,-.64,.45);b.b(LAKEN,.5,.012,1.25,0,.705,.24);b.g(LAKEN,KISSENG,0,.86,-.66,.45,0,0,.24,.05,.14);b.c(M.chrom,.012,.012,1.6,.44,.8,-.7,8);b.c(M.licht,.1,.07,.06,.34,1.56,-.6,16)}
 });
 /* ---------- Räume bauen ---------- */
-function fensterMeer(q,x,y,z){for(const k of[-1,1]){q.b(M.weiss,.08,1.35,.08,x+k*.85,y,z);q.b(M.weiss,1.78,.08,.08,x,y+k*.65,z)}const m=fensterMeer.m||(fensterMeer.m=new T.ShaderMaterial({uniforms:{tH:{value:HDRI.tex}},vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',fragmentShader:'varying vec3 w;uniform sampler2D tH;'+RAUSCH+`void main(){vec3 d=normalize(w-cameraPosition);float y=(w.y-1.42)*.55,wx=w.x+w.z;vec3 c;if(y>0.)c=texture2D(tH,vec2(.3+wx*.055+(d.x+d.z)*.05,.5+y*.42)).rgb;else{float t=-y;vec2 p=vec2(wx*3./(t+.05),1.6/(t+.03));c=mix(vec3(.05,.24,.36),vec3(.1,.5,.5),smoothstep(.0,.2,t))*(.8+.4*fb(p*2.));c=mix(c,vec3(.72,.62,.44)*(.9+.2*fb(p*9.)),smoothstep(.27,.29,t+.02*sin(wx*4.)));c=mix(c,vec3(.95),smoothstep(.015,.0,abs(t-.275+.02*sin(wx*4.))));}
-  gl_FragColor=vec4(c*1.25,1.);
-#include <tonemapping_fragment>
-#include <encodings_fragment>
-}`}));q.g(m,ebene(1.65,1.25),x,y,z-.01);q.b(M.weiss,.05,1.25,.05,x,y,z)}
+// Fenster zeigen die echte Umgebung: Welt.ausblick malt sie einmal rundum vom Standort des Hauses aus in ein Würfelbild
+const AUSBLICK={tU:{value:null},uC:{value:1},uS:{value:0},oben:{value:0}};
+function fensterMeer(q,x,y,z){for(const k of[-1,1]){q.b(M.weiss,.08,1.35,.08,x+k*.85,y,z);q.b(M.weiss,1.78,.08,.08,x,y+k*.65,z)}if(!AUSBLICK.tU.value)Welt.ausblickZiel();const m=fensterMeer.m||(fensterMeer.m=new T.ShaderMaterial({uniforms:AUSBLICK,vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',fragmentShader:`varying vec3 w;uniform samplerCube tU;uniform float uC,uS,oben;void main(){vec3 d=oben>.5?(w-vec3(0.,1.28,0.)):(w-cameraPosition);if(oben>.5){vec3 b=w-cameraPosition;d.xz=normalize(d.xz)*3.2+b.xz*.05;d.y*=1.5;}d=normalize(d);d=vec3(d.x*uC+d.z*uS,d.y,-d.x*uS+d.z*uC);
+ vec3 c=textureCube(tU,d).rgb;float g=smoothstep(.0,.05,abs(fract((w.x+w.z+w.y*.8)*.42)-.5)-.36)*.05;gl_FragColor=vec4(c*1.06+g,1.);}`}));q.g(m,ebene(1.65,1.25),x,y,z-.01);q.b(M.weiss,.05,1.25,.05,x,y,z);q.b(M.weiss,1.9,.045,.16,x,y-.69,z+.05)}
 // Fläche mit Mustermaßen aus der Lage im Raum, damit Teilstücke nahtlos aneinanderpassen
 function tafelG(w,h,u0,v0){const g=new T.PlaneGeometry(w,h),u=g.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,u.getX(i)*w+u0,u.getY(i)*h+v0);return g}
 const stilWand=n=>wandMat(REGELN.WAENDE[Math.floor(n/100)],Math.floor(n/10)%10),WANDH=2.7;
 let _decke;const deckeMat=()=>_decke||(_decke=mt('#f4f1ea',.95));
 // q = REGELN.innen(b), oben = Blick von oben: niedrige Wände, keine Decke
-function raeumeBauen(q,oben){const R=REGELN,W=q.W,D=q.D,X=W/2,Y=D/2,b=new Bau(),kern=mt('#ddd6c9',.8),st=(x,z)=>R.zellStil(q,x,z),hoch=(o,x,z)=>oben?(o==='v'?x===0:z===0)?WANDH:.95:WANDH;
-  for(let z=0;z<D;z++)for(let x=0;x<W;){const s=st(x,z)%10;let n=1;while(x+n<W&&st(x+n,z)%10===s)n++;b.g(bodenMat(s),tafelG(n,1,x,-z),x+n/2-X,0,z+.5-Y,-PI/2);x+=n}
-  b.b(kern,W+.24,.12,D+.24,0,-.07,0);
+function raeumeBauen(q,oben,b0){AUSBLICK.oben.value=oben?1:0;if(q.garten)return gartenRaum(q,b0);const R=REGELN,W=q.W,D=q.D,X=W/2,Y=D/2,b=new Bau(),loch=q.ab,imLoch=(x,z)=>loch&&z===loch.z&&x>=loch.x&&x<loch.x+3,kern=mt('#ddd6c9',.8),st=(x,z)=>R.zellStil(q,x,z),hoch=(o,x,z)=>oben?(o==='v'?x===0:z===0)?WANDH:.95:WANDH;
+  for(let z=0;z<D;z++)for(let x=0;x<W;){if(imLoch(x,z)){x++;continue}const s=st(x,z)%10;let n=1;while(x+n<W&&st(x+n,z)%10===s&&!imLoch(x+n,z))n++;b.g(bodenMat(s),tafelG(n,1,x,-z),x+n/2-X,0,z+.5-Y,-PI/2);x+=n}
+  if(!loch)b.b(kern,W+.24,.12,D+.24,0,-.07,0);else{const p=(x0,z0,x1,z1)=>{if(x1-x0>.01&&z1-z0>.01)b.b(kern,x1-x0,.12,z1-z0,(x0+x1)/2-X,-.07,(z0+z1)/2-Y)};p(-.12,-.12,W+.12,loch.z);p(-.12,loch.z+1,W+.12,D+.12);p(-.12,loch.z,loch.x,loch.z+1);p(loch.x+3,loch.z,W+.12,loch.z+1);treppeBau(b,q,loch,-GESCHOSSH)}if(q.auf)treppeBau(b,q,q.auf,0);
   // Wandseite: Mitte, Richtung der Fläche, Stil, Unter- und Oberkante
   const seite=(cx,cz,ry,s,u,y0,y1)=>{b.g(stilWand(s),tafelG(1,y1-y0,u,y0),cx,(y0+y1)/2,cz,0,ry);if(y0===0)b.b(M.weiss,1,.08,.018,cx+Math.sin(ry)*.009,.04,cz+Math.cos(ry)*.009,0,ry)};
   const stueck=(o,x,z,art)=>{const v=o==='v',cx=v?x-X:x+.5-X,cz=v?z+.5-Y:z-Y,H=hoch(o,v?x:x,z),y0=art===2?2.1:0,ry=v?PI/2:0;
@@ -45,16 +44,32 @@ function raeumeBauen(q,oben){const R=REGELN,W=q.W,D=q.D,X=W/2,Y=D/2,b=new Bau(),
   fensterReihe(W,i=>q.w['v,'+i+',0'],u=>{b.auf(u-X,0,-Y,0);fensterMeer(b,0,1.5,.03);b.zu()});fensterReihe(D,i=>q.w['h,0,'+i],u=>{b.auf(-X,0,u-Y,PI/2);fensterMeer(b,0,1.5,.03);b.zu()});
   if(!oben){fensterReihe(W,i=>q.w['v,'+i+','+(D-1)],u=>{if(Math.abs(u-q.tuer-.5)<1.5)return;b.auf(u-X,0,Y,PI);fensterMeer(b,0,1.5,.03);b.zu()});fensterReihe(D,i=>q.w['h,'+(W-1)+','+i],u=>{b.auf(X,0,u-Y,-PI/2);fensterMeer(b,0,1.5,.03);b.zu()})}
   const g=b.fertig();
-  if(!oben){const d=new Bau();d.g(deckeMat(),new T.PlaneGeometry(W,D),0,WANDH,0,PI/2);const da=new Set();for(let z=0;z<D;z++)for(let x=0;x<W;x++)if(!da.has(x+','+z)){const L=R.raumVon(q,x,z);L.forEach(c=>da.add(c.join()));const n=Math.max(1,Math.round(L.length/16)),mi=L.reduce((a,c)=>[a[0]+c[0]+.5,a[1]+c[1]+.5],[0,0]).map(k=>k/L.length);for(let i=0;i<n;i++){const p=n===1?L.slice().sort((a,c)=>Math.hypot(a[0]+.5-mi[0],a[1]+.5-mi[1])-Math.hypot(c[0]+.5-mi[0],c[1]+.5-mi[1]))[0]:L[Math.floor(L.length*(i+.5)/n)];d.c(M.weiss,.2,.2,.03,p[0]+.5-X,WANDH-.015,p[1]+.5-Y,24);d.c(M.licht,.17,.13,.05,p[0]+.5-X,WANDH-.05,p[1]+.5-Y,24)}}const o=d.fertig();o.children.forEach(m=>{m.castShadow=false});g.add(...o.children.slice())}
+  if(!oben){const d=new Bau();const auf=q.auf,dt=(x0,z0,x1,z1)=>{if(x1-x0>.01&&z1-z0>.01)d.g(deckeMat(),new T.PlaneGeometry(x1-x0,z1-z0),(x0+x1)/2-X,WANDH,(z0+z1)/2-Y,PI/2)};if(!auf)dt(0,0,W,D);else{dt(0,0,W,auf.z);dt(0,auf.z+1,W,D);dt(0,auf.z,auf.x,auf.z+1);dt(auf.x+3,auf.z,W,auf.z+1);const hx=auf.x+1.5-X,hz=auf.z+.5-Y,wm=deckeMat();for(const k of[-1,1]){d.g(wm,ebene(3,2.7),hx,WANDH+1.35,hz+k*.5,0,k>0?PI:0);d.g(wm,ebene(1,2.7),hx+k*1.5,WANDH+1.35,hz,0,-k*PI/2)}d.g(wm,ebene(3,1),hx,WANDH+2.7,hz,PI/2);d.c(M.licht,.2,.16,.06,hx,WANDH+2.65,hz,20)}const da=new Set();for(let z=0;z<D;z++)for(let x=0;x<W;x++)if(!da.has(x+','+z)){const L=R.raumVon(q,x,z);L.forEach(c=>da.add(c.join()));if(auf){const F=L.filter(c=>!(c[1]===auf.z&&c[0]>=auf.x&&c[0]<auf.x+3));if(!F.length)continue;L.splice(0,L.length,...F)}const n=Math.max(1,Math.round(L.length/16)),mi=L.reduce((a,c)=>[a[0]+c[0]+.5,a[1]+c[1]+.5],[0,0]).map(k=>k/L.length);for(let i=0;i<n;i++){const p=n===1?L.slice().sort((a,c)=>Math.hypot(a[0]+.5-mi[0],a[1]+.5-mi[1])-Math.hypot(c[0]+.5-mi[0],c[1]+.5-mi[1]))[0]:L[Math.floor(L.length*(i+.5)/n)];d.c(M.weiss,.2,.2,.03,p[0]+.5-X,WANDH-.015,p[1]+.5-Y,24);d.c(M.licht,.17,.13,.05,p[0]+.5-X,WANDH-.05,p[1]+.5-Y,24)}}const o=d.fertig();o.children.forEach(m=>{m.castShadow=false});g.add(...o.children.slice())}
   return g}
+// Treppe mit Holzstufen, Wangen und Geländer. y = Höhe des Antritts; im oberen Geschoss (y<0) mit Schacht und Brüstung
+const GESCHOSSH=2.9;
+function treppeBau(b,q,t,y){const X=q.W/2,Y=q.D/2,k=t.r?-1:1,x0=(t.r?t.x+3:t.x)-X,z=t.z+.5-Y,n=15,sx=3/n,sy=GESCHOSSH/n,wand=[t.z,t.z+1].map(l=>l===0||l===q.D||[0,1,2].every(i=>q.w['h,'+(t.x+i)+','+l]===1)),wm=M.weiss;
+  for(let i=0;i<n;i++){const x=x0+k*sx*(i+.5);b.b(M.holz,sx+.03,.045,.94,x-k*.015,y+sy*(i+1)-.022,z);b.b(wm,.025,sy,.9,x-k*sx*.42,y+sy*(i+.5),z)}
+  const L=Math.hypot(3,GESCHOSSH),w=Math.atan2(GESCHOSSH,3)*k;for(const s of[-1,1])b.b(M.holz,L,.26,.045,x0+k*1.5,y+GESCHOSSH/2-.02,z+s*.475,0,0,w);
+  if(y<0){b.b(M.holzd,3,.04,1,x0+k*1.5,y,z);for(const s of[-1,1])b.b(deckeMat(),3,-y,.02,x0+k*1.5,y/2-.13,z+s*.51);for(const s of[0,1])b.b(deckeMat(),.02,-y,1,x0+k*3*s,y/2-.13,z)}
+  // Geländer: unten schräg entlang der Treppe, oben rund um die Öffnung
+  const pf=(x,yy,zz,h)=>b.c(M.eisen,.014,.014,h,x,yy+h/2,zz,8);
+  if(y===0){for(const s of[-1,1])if(!wand[s<0?0:1]){for(let i=0;i<n;i+=2)pf(x0+k*sx*(i+.5),sy*(i+1),z+s*.45,.85);b.g(M.holz,rohrG([[x0+k*sx*.3,.98,z+s*.45],[x0+k*3,GESCHOSSH+.86,z+s*.45]],.028,8))}}
+  else{for(const s of[-1,1])if(!wand[s<0?0:1]){for(let i=0;i<=8;i++)pf(x0+k*(.06+i*2.5/8),0,z+s*.5,.92);b.b(M.holz,2.62,.05,.06,x0+k*1.3,.94,z+s*.5)}const zu=q.w['v,'+(t.r?t.x+3:t.x)+','+t.z]===1||x0+X<.01||x0+X>q.W-.01;if(!zu){for(let i=0;i<=4;i++)pf(x0+k*.03,0,z-.48+i*.24,.92);b.b(M.holz,.06,.05,1.04,x0+k*.03,.94,z)}}}
+// Außenbereich von oben: Boden, Zaun, Hauswand mit Terrassentür, dahinter Wiese
+function gartenRaum(q,b0){const W=q.W,D=q.D,b=new Bau(),t=b0.t,v=b0.v||0;b.b(tmat('gras','#cfe0a8',2.2,1),W+26,.06,D+26,0,-.07,2);b.b(gartenBoden(q.boden),W,.06,D,0,-.032,0);b.auf(0,0,0);gartenRand(b,W,D,q.boden);b.zu();const h=2.7,z=-D/2;b.b((FLUEGELFARBE[t]?wandF(FLUEGELFARBE[t][v]):wandF('#efe4cc')),W+.2,h,.3,0,h/2,z-.17);b.b(M.weiss,W+.3,.14,.4,0,h+.05,z-.17);b.b(tmat('beton','#d6cebe',1.6),W+.25,.16,.36,0,.06,z-.16);
+  for(const k of[-1,1])b.b(M.glas,.86,2.1,.04,k*.45,1.08,z);for(const x of[-.92,0,.92])b.b(M.weiss,.07,2.2,.07,x,1.1,z+.01);b.b(M.weiss,1.9,.08,.08,0,2.2,z+.01);for(let x=2.3;x<W/2-.7;x+=2.2)for(const k of[-1,1])fenster(b,k*x,1.45,z+.02,1.1,1.2,0,null,true);b.b(tmat('pflaster','#e2d8c8',2,.92),2,.03,.7,0,.012,z+.36);return b.fertig()}
 /* ---------- Laufen im Haus ---------- */
 function moebelForm(t,v){const k='m:'+t+'.'+v;let F=formen.get(k);if(!F){const N=REGELN.MOEBEL[t];F=formAus(moebelModell(t,v,0),N.w+.6,N.d+.6);formen.set(k,F)}return F}
 // Hindernisse eines Grundrisses vorbereiten; Maße in Metern ab der linken hinteren Ecke
-function hausForm(q){const m=q.m.filter(m=>!REGELN.MOEBEL[m.t].flach).map(m=>{const[a,c]=REGELN.masse(m);return{F:moebelForm(m.t,m.v||0),x:m.x+a/2,z:m.z+c/2,c:[1,0,-1,0][m.r],n:[0,1,0,-1][m.r],R:Math.hypot(a,c)/2+.5}});return{W:q.W,D:q.D,w:q.w,m}}
+function hausForm(q){const m=q.m.filter(m=>!REGELN.MOEBEL[m.t].flach).map(m=>{const[a,c]=REGELN.masse(m);return{F:moebelForm(m.t,m.v||0),x:m.x+a/2,z:m.z+c/2,c:[1,0,-1,0][m.r],n:[0,1,0,-1][m.r],R:Math.hypot(a,c)/2+.5}});return{W:q.W,D:q.D,w:q.w,m,auf:q.auf,ab:q.ab}}
+// Treppe an dieser Stelle: Anteil des Wegs nach oben (0–1), Höhe und Abstand zur Treppe
+function aufTreppe(H,x,z,fuss=0){let best=null;for(const[t,o]of[[H.auf,0],[H.ab,-GESCHOSSH]])if(t){const a=klemm(x,t.x,t.x+3),b=klemm(z,t.z,t.z+1),d=Math.hypot(x-a,z-b),u=t.r?(t.x+3-a)/3:(a-t.x)/3;if(d<.24){const h=o+u*GESCHOSSH,q={t,u,h,d,hoch:o===0};if(!best||Math.abs(h-fuss)<Math.abs(best.h-fuss))best=q}}return best}
 const abstandStrecke=(x,z,a,b,c,d)=>{const u=c-a,v=d-b,t=klemm(((x-a)*u+(z-b)*v)/(u*u+v*v),0,1);return Math.hypot(x-a-u*t,z-b-v*t)};
 // Standhöhe an einer Stelle oder null, wenn dort eine Wand oder ein Möbel im Weg ist
 function hausStand(H,x,z,fuss=0,r=.2,stufe=.5,kopf=1.5){if(x<r+.03||z<r+.03||x>H.W-r-.03||z>H.D-r-.03)return null;const X=Math.floor(x),Y=Math.floor(z);
   for(let i=X-1;i<=X+1;i++)for(let j=Y-1;j<=Y+1;j++)for(const o of['v','h']){const a=H.w[o+','+i+','+j];if(!a)continue;const e=o==='v'?[i,j,i,j+1]:[i,j,i+1,j];if(a===1?abstandStrecke(x,z,...e)<r+.07:Math.min(Math.hypot(x-e[0],z-e[1]),Math.hypot(x-e[2],z-e[3]))<r+.05)return null}
+  const T0=aufTreppe(H,x,z,fuss);if(T0){if(T0.d===0)return Math.abs(T0.h-fuss)>stufe?null:T0.h;if(T0.d<r&&Math.abs(T0.h)>.5)return null}
   const L=H.m.filter(m=>Math.hypot(x-m.x,z-m.z)<m.R+r);let h=0;const feld=(m,a,b)=>{const dx=a-m.x,dz=b-m.z,i=Math.floor((dx*m.c-dz*m.n-m.F.x0)/FZ),j=Math.floor((dx*m.n+dz*m.c-m.F.z0)/FZ);return i<0||j<0||i>=m.F.nx||j>=m.F.nz?-1:j*m.F.nx+i};
   for(const m of L){const n=feld(m,x,z);if(n>=0)for(let k=0;k<3;k++){const y=m.F.boden[n*3+k];if(y>=0&&y<=fuss+stufe+.005)h=Math.max(h,y)}}
   const a=Math.max(0,Math.ceil((h+stufe)*10-1e-3)),b=Math.min(FH,Math.ceil((h+kopf)*10));for(const m of L)for(let k=-1;k<8;k++){const n=k<0?feld(m,x,z):feld(m,x+KREIS[k][0]*r,z+KREIS[k][1]*r);if(n>=0)for(let i=a;i<b;i++)if(m.F.voll[n]>>>i&1)return null}

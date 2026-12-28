@@ -41,8 +41,8 @@ class Netz{
     case'akt':if(!this.chef||!s)break;{const doppelt=this.fertig.has(m.k),e=this.fuehre(m.akt,String(m.k),false);if(!e.ok)this.sende('nein',{k:m.k,fehler:e.fehler});else if(doppelt)this.sende('ok',{k:m.k})}break;
     case'nein':this.ende(m.k,{ok:false,fehler:String(m.fehler).slice(0,90)});break;case'ok':this.ende(m.k,{ok:true});break;
     case'neu':if(this.chef||!s)break;if(Number.isFinite(m.uhr))this.versatz=m.uhr-Date.now();if(m.rev!==s.rev+1){this.ende(m.k,{ok:true});this.sende('gib',{});break}{const e=REGELN.apply(s,m.akt,m.now);if(!e.ok||s.rev!==m.rev)this.sende('gib',{});const selbst=this.offen.has(m.k);this.geaendert(e,selbst);this.ende(m.k,e)}break;
-    case'pos':if([m.x,m.z,m.r].every(Number.isFinite)){p.pos={x:m.x,z:m.z,r:m.r,g:!!m.g,o:!!m.o,w:REGELN.eigen(REGELN.WARE,m.w)?m.w:null,h:Number.isFinite(m.h)?Math.max(-2,Math.min(4,m.h)):null,f:[1,2,3].includes(m.f)?m.f:0,c:Array.isArray(m.c)&&m.c.length===6&&m.c.every(Number.isFinite)?m.c:null,i:typeof m.i==='string'&&/^b\d+$/.test(m.i)?m.i:null,n:Array.isArray(m.n)&&m.n.length===4&&m.n.every(Number.isFinite)?m.n:null}}break;
-    case'wink':this.aufWink(p);break;
+    case'pos':if([m.x,m.z,m.r].every(Number.isFinite)){p.pos={x:m.x,z:m.z,r:m.r,g:!!m.g,o:!!m.o,w:REGELN.eigen(REGELN.WARE,m.w)?m.w:null,h:Number.isFinite(m.h)?Math.max(-2,Math.min(4,m.h)):null,f:[1,2,3].includes(m.f)?m.f:0,c:Array.isArray(m.c)&&m.c.length===6&&m.c.every(Number.isFinite)?m.c:null,i:typeof m.i==='string'&&/^b\d+$/.test(m.i)?m.i:null,n:Array.isArray(m.n)&&m.n.length===4&&m.n.every(Number.isFinite)?m.n:null,e:Number.isInteger(m.e)?m.e:0}}break;
+    case'wink':this.aufWink(p);break;case'spiel':if(m.s&&typeof m.s==='object'&&this.aufSpiel)this.aufSpiel(m.s,p);break;
     case'tschuess':this.verloren()}}
   wach(){if(this.t.wach)this.t.wach();this.hallo()}
   zu(){this.sende('tschuess',{});clearInterval(this.tk);const t=this.t;setTimeout(()=>t.zu(),150)}

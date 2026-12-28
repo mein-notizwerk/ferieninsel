@@ -5,7 +5,10 @@ const formName=(t,s,v)=>t+(REGELN.BAUTEN[t].kat==='deko'?1:s)+'.'+(v||0);
 // Dreieck auf ein Rasterfeld zuschneiden, liefert die Höhen darin
 function schnittHoehe(T3,x0,z0){let p=T3;for(const[a,g,k]of[[0,x0,1],[0,x0+FZ,-1],[2,z0,1],[2,z0+FZ,-1]]){const n=[];for(let i=0;i<p.length;i++){const A=p[i],B=p[(i+1)%p.length],u=(A[a]-g)*k,v=(B[a]-g)*k;if(u>=0)n.push(A);if((u<0)!==(v<0)){const t=u/(u-v);n.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t])}}if(!(p=n).length)return null}let a=1e9,b=-1e9;for(const q of p){if(q[1]<a)a=q[1];if(q[1]>b)b=q[1]}return[a,b]}
 const schichten=(a,b)=>{const u=Math.max(0,Math.floor(a*10+1e-4)),o=Math.min(FH-1,Math.max(u,Math.ceil(b*10-1e-4)-1));return o<u?0:((o-u===31?-1:((1<<(o-u+1))-1))<<u)>>>0};
-function formVon(t,s,v,f){const k=formName(t,s,v);let F=formen.get(k);if(!F){const[w,d]=REGELN.mass(t,0);F=formAus(modell(t,REGELN.BAUTEN[t].kat==='deko'?1:s,v||0,f||0),w*Z+1,d*Z+1);formen.set(k,F)}return F}
+const formB=b=>formName(b.t,b.s,b.v)+(b.e||b.a||b.n?'.'+(b.e||0)+'.'+(b.n?1:0)+(b.a?JSON.stringify([b.a.n,b.a.m]):''):'');
+function formVon(b){const k=formB(b);let F=formen.get(k);if(!F){const[w,d]=REGELN.mass(b.t,0,b.e||0,b.a?b.a.n:0),g=modellB(b);let o=g,weg=[];
+  if(b.a){o={children:g.children.slice(),userData:g.userData};const G=gartenBau(b);G.updateMatrixWorld(true);G.traverse(q=>{if(q.isMesh){const h=new T.Mesh(q.geometry.clone().applyMatrix4(q.matrixWorld),q.material);if(q.customDepthMaterial)h.customDepthMaterial=q.customDepthMaterial;weg.push(h.geometry);o.children.unshift(h)}})}
+  F=formAus(o,w*Z+1,d*Z+1);for(const q of weg)q.dispose();if(formen.size>260)formen.delete(formen.keys().next().value);formen.set(k,F)}return F}
 function formAus(g,w,d){const nx=Math.ceil(w/FZ),nz=Math.ceil(d/FZ),x0=-nx*FZ/2,z0=-nz*FZ/2;
   const F={nx,nz,x0,z0,voll:new Uint32Array(nx*nz),boden:new Float32Array(nx*nz*3).fill(-1),nass:new Float32Array(nx*nz)};const L=g.children,ende=g.userData.dreh?L.length-1:L.length;
   for(let c=0;c<ende;c++){const o=L[c];if(!o.isMesh||o.customDepthMaterial)continue;const P=o.geometry.attributes.position,I=o.geometry.index.array,wasser=o.material===M.wasser;
@@ -21,12 +24,12 @@ const KREIS=Array.from({length:8},(_,i)=>[Math.cos(i*PI/4),Math.sin(i*PI/4)]);
 Object.assign(Welt,{
   // Was liegt an diesem Punkt? null = tiefes Wasser
   punkt(s,x,z,q){const st=this.steg.position.z;q.F=null;q.y0=0;q.steg=false;if(Math.abs(x-STEGX)<1.4&&z>st&&z<st+12.6){q.grund=.1;q.steg=true;return q}const d=this.sd(x,z);if(d>5.2)return null;q.grund=Math.max(-.5,this.hoehe(d));
-    const id=this.bel.get(Math.floor(x/Z)+','+Math.floor(z/Z));if(!id)return q;const b=s.bauten[id];if(!b||['weg','strasse','blumen','palme','baum','laterne'].includes(b.t))return q;const F=formVon(b.t,b.s,b.v,b.f),[w,t]=REGELN.mass(b.t,b.r),dx=x-(b.x+w/2)*Z,dz=z-(b.z+t/2)*Z,c=[1,0,-1,0][b.r],n=[0,1,0,-1][b.r],i=Math.floor((dx*c-dz*n-F.x0)/FZ),j=Math.floor((dx*n+dz*c-F.z0)/FZ);
-    if(i<0||j<0||i>=F.nx||j>=F.nz)return q;q.F=F;q.n=j*F.nx+i;q.t=b.t;if(REGELN.BAUTEN[b.t].strand)q.y0=this.strandHoehe(b);return q},
+    const id=this.bel.get(Math.floor(x/Z)+','+Math.floor(z/Z));if(!id)return q;const b=s.bauten[id];if(!b||['weg','strasse','blumen','palme','baum','laterne'].includes(b.t))return q;const F=formVon(b),[w,t]=REGELN.massB(b),dx=x-(b.x+w/2)*Z,dz=z-(b.z+t/2)*Z,c=[1,0,-1,0][b.r],n=[0,1,0,-1][b.r],i=Math.floor((dx*c-dz*n-F.x0)/FZ),j=Math.floor((dx*n+dz*c-F.z0)/FZ);
+    if(i<0||j<0||i>=F.nx||j>=F.nz)return q;q.F=F;q.n=j*F.nx+i;q.t=b.t;q.a=!!b.a;if(REGELN.BAUTEN[b.t].strand)q.y0=this.strandHoehe(b);return q},
   strandHoehe(b){const[w,d]=REGELN.mass(b.t,b.r),e=this.sd((b.x+w/2)*Z,(b.z+d/2)*Z);return e>1.2?this.hoehe(e):0},
   _q:{},_e:{},
   // Kann man hier stehen? fuss = jetzige Höhe, stufe = so hoch kommt man hinauf. Liefert die neue Höhe oder null
-  stand(s,x,z,fuss=0,r=.22,stufe=.5,kopf=1.55){const q=this.punkt(s,x,z,this._q);if(!q)return null;let h=q.grund,tief=0;if(q.F){const o=fuss+stufe+.005-q.y0;for(let j=0;j<3;j++){const y=q.F.boden[q.n*3+j];if(y>=0&&y<=o)h=Math.max(h,y+q.y0)}const w=q.F.nass[q.n];if(w&&w<=o&&w+q.y0>h-.05&&(q.t==='pool'||q.t==='anlage')){h=w+q.y0;tief=.85}}
+  stand(s,x,z,fuss=0,r=.22,stufe=.5,kopf=1.55){const q=this.punkt(s,x,z,this._q);if(!q)return null;let h=q.grund,tief=0;if(q.F){const o=fuss+stufe+.005-q.y0;for(let j=0;j<3;j++){const y=q.F.boden[q.n*3+j];if(y>=0&&y<=o)h=Math.max(h,y+q.y0)}const w=q.F.nass[q.n];if(w&&w<=o&&w+q.y0>h-.05&&(q.t==='pool'||q.t==='anlage'||q.a)){h=w+q.y0;tief=q.a&&q.t!=='anlage'?.32:.85}}
     for(let k=-1;k<8;k++){const e=k<0?q:this.punkt(s,x+KREIS[k][0]*r,z+KREIS[k][1]*r,this._e);if(!e||e.steg!==q.steg&&e.grund<-.2)return null;if(e.F){const a=Math.ceil((h+stufe-e.y0)*10-1e-3),b=Math.min(FH,Math.ceil((h+kopf-e.y0)*10));for(let i=Math.max(0,a);i<b;i++)if(e.F.voll[e.n]>>>i&1)return null}}
     const X=Math.floor(x/Z),Y=Math.floor(z/Z);for(const H of[this.hartW,this.hartN])if(H)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=H.get((X+i)+','+(Y+j));if(l)for(const o of l)if(!o.weg&&Math.hypot(x-o[0],z-o[1])<o[2]+r)return null}
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const id=this.bel.get((X+i)+','+(Y+j)),b=id&&s.bauten[id];if(b&&['palme','baum','laterne'].includes(b.t)&&Math.hypot(x-(b.x+.5)*Z,z-(b.z+.5)*Z)<(b.t==='laterne'?.12:.26)+r)return null}
@@ -36,7 +39,7 @@ Object.assign(Welt,{
   // Wo etwas am Strand steht, verschwinden dort Palmen, Gras und Steine der Natur
   naturFrei(){const N=this._null||(this._null=new T.Matrix4().makeScale(0,0,0));for(const g of this.natL||[])g.l.forEach((q,i)=>{let zu=false;for(const[a,b]of g.gross?[[0,0],[.9,0],[-.9,0],[0,.9],[0,-.9]]:[[0,0]])if(this.bel.has(Math.floor((q[0]+a)/Z)+','+Math.floor((q[2]+b)/Z)))zu=true;if(zu===!!g.zu[i])return;g.zu[i]=zu;if(g.kreis)g.kreis[i].weg=zu;for(const im of g.ims){if(!im.alt)im.alt=im.instanceMatrix.array.slice();if(zu)im.setMatrixAt(i,N);else im.instanceMatrix.array.set(im.alt.subarray(i*16,i*16+16),i*16);im.instanceMatrix.needsUpdate=true}})},
   // Formen nach und nach vorbereiten, damit beim Loslaufen nichts stockt
-  formSchritt(s){for(const id in s.bauten){const b=s.bauten[id];if(['weg','strasse','blumen','palme','baum','laterne'].includes(b.t))continue;if(!formen.has(formName(b.t,b.s,b.v))){formVon(b.t,b.s,b.v,b.f);return true}}return false},
+  formSchritt(s){for(const id in s.bauten){const b=s.bauten[id];if(['weg','strasse','blumen','palme','baum','laterne'].includes(b.t))continue;if(!formen.has(formB(b))){formVon(b);return true}}return false},
   wagenNeu(i){const o=wagen((Math.abs(i|0))%5);o.traverse(q=>{q.castShadow=false});const sch=add(o,new T.PlaneGeometry(2.3,3.3),this.schattenM,.15,.012,0,-PI/2);sch.renderOrder=2;this.sc.add(o);return o},
   untergrund(s,x,z){const id=this.bel.get(Math.floor(x/Z)+','+Math.floor(z/Z)),t=id&&s.bauten[id]&&s.bauten[id].t;return t==='strasse'?'strasse':t==='weg'?'weg':this.sd(x,z)>.6?'sand':'wiese'}
 });
