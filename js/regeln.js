@@ -61,7 +61,7 @@ const BAUTEN = {
   farbmuehle: {name:'Farbmühle',    kat:'technik', tab:'werk', w:4,d:4, kosten:900,  ab:3, nur:3, unterhalt:2, kurz:'Farbe',      text:'Mahlt Blüten zu leuchtender Farbe.'},
   elektro:    {name:'Metallwerkstatt',kat:'technik', tab:'werk', w:4,d:4, kosten:7000, ab:5, nur:3, unterhalt:7, kurz:'Elektrik, Messing', text:'Zieht Kupfer zu Leitungen und gießt Beschläge aus Messing.'},
   werkstatt:  {name:'Werkzeugschmiede', kat:'technik', tab:'werk', w:4,d:3, kosten:300, ab:1, nur:2, unterhalt:1, kurz:'Werkzeug', text:'Hier entstehen Äxte, Sägen, Schaufeln und Spitzhacken.'},
-  lagerhaus:  {name:'Lagerhaus',    kat:'technik', tab:'werk', w:4,d:3, kosten:500,  ab:2, nur:1, unterhalt:1, kurz:'Mehr Platz', text:'Jede Stufe schafft Platz für 120 Stück mehr von jeder Sorte.'},
+  lagerhaus:  {name:'Lagerhaus',    kat:'technik', tab:'werk', w:4,d:3, kosten:500,  ab:2, nur:1, unterhalt:1, kurz:'Vorräte', text:'Hier lagern eure Vorräte. Der Platz ist unbegrenzt.'},
   // Wahrzeichen: Großprojekte für später
   palmenhaus: {name:'Palmenhaus',   kat:'spass', w:6,d:5, kosten:450000,  ab:14, nur:1, kap:160, preis:26, unterhalt:260, text:'Tropische Pflanzen unter riesigen Glaskuppeln.'},
   aquarium:   {name:'Großaquarium', kat:'spass', w:7,d:6, kosten:1200000, ab:18, nur:1, kap:240, preis:32, unterhalt:460, text:'Haie, Rochen und Korallen hinter meterhohem Glas.'},
@@ -941,7 +941,7 @@ const IMPORT_MAX = 200, IMPORT_DAUER = 300000, WERT = {stamm:35,sand:20,lehm:20,
 const importPreis = (s,k) => WERT[k];
 const schlaege = n => Math.max(1,Math.ceil(n/SCHLAG));
 /* ---------- Lager, Abbau und Werke ---------- */
-const lagerMax = s => 120+120*stufeVon(s,'lagerhaus');
+const lagerMax = s => Infinity;   // unbegrenzt, Sams Wunsch (v22)
 // Inseln von früher bekommen einen Vorrat, damit sie gleich weiterbauen können
 const lagerVon = s => { if (s.lager) return s.lager; const o={}, l=level(s); for (const k in STOFFE) if (STOFFE[k].ab<=l) o[k]=STOFFE[k].wz?48:Math.min(120,40+l*7); return o; };
 const stoffFehlt = (s,M) => { const L=lagerVon(s), o={}; for (const k in M) if ((L[k]||0)<M[k]) o[k]=M[k]-(L[k]||0); return o; };
@@ -1093,7 +1093,7 @@ function bkOk(B) {
   for (const k in B.t) if (++n>BK_MAX||!bkOrtOk(k)||!bkTeilOk(k,B.t[k])) return false;
   return B.m.every(m=>m&&eigen(MOEBEL,m.t)&&Number.isFinite(m.x)&&Number.isFinite(m.z)&&Math.abs(m.x)<200&&Math.abs(m.z)<200&&[0,1,2,3].includes(m.r)&&[0,1,2].includes(m.e)&&mStilOk(m.v||0,m.f||0));
 }
-const zurueck = (s,M) => { s.lager=lagerVon(s); for (const k in M) s.lager[k]=Math.max(s.lager[k]||0,Math.min(990,(s.lager[k]||0)+M[k])); };
+const zurueck = (s,M) => { s.lager=lagerVon(s); for (const k in M) s.lager[k]=Math.max(s.lager[k]||0,(s.lager[k]||0)+M[k]); };
 // Punkte fürs Insellevel gibt es nur einmal: gezählt wird der höchste bisher erreichte Wert
 const bkPunkte = s => { let w=0; for (const k in s.bk.t) w+=bkWert(s.bk.t[k]); if (w>s.bk.p) { s.umsatz+=Math.round((w-s.bk.p)*PUNKT*.4); s.bk.p=w; } };
 function bkBauen(s,a,e,vor) {
@@ -1259,7 +1259,7 @@ function gueltig(s) {
     for (const id in s.bauten) { const b=s.bauten[id]; if (!/^b\d+$/.test(id)||!eigen(BAUTEN,b.t)||!ganz(b.x)||!ganz(b.z)||![0,1,2,3].includes(b.r)||!ganz(b.s)||b.s<1||b.s>maxStufe(b)||!Number.isFinite(b.k)||!stilOk(b.t,b.v||0,b.f||0)) return false;
       if (BAUTEN[b.t].raum&&(!Array.isArray(b.m)||!WAENDE[b.wand]||!BOEDEN[b.boden]||!MUSTER[b.must||0])) return false;
       if (!innenOk(b)) return false; if (b.z0!==undefined&&!(Number.isFinite(b.z0)&&b.z0>=0)) return false; if (b.w!==undefined&&!(Array.isArray(b.w)&&b.w.length<=werkPlatz(b)&&b.w.every(q=>q&&eigen(REZEPTE,q.r)&&REZEPTE[q.r].werk===b.t&&Number.isFinite(q.bis)))) return false; }
-    if (s.lager!==undefined) { if (!s.lager||typeof s.lager!=='object') return false; for (const k in s.lager) if (!eigen(STOFFE,k)||!ganz(s.lager[k])||s.lager[k]<0) return false; }
+    if (s.lager!==undefined) { if (!s.lager||typeof s.lager!=='object') return false; for (const k in s.lager) if (!eigen(STOFFE,k)||!Number.isSafeInteger(s.lager[k])||s.lager[k]<0) return false; }
     { const kk=k=>typeof k==='string'&&/^[a-z0-9]{6,12}$/.test(k), tx=(v,n)=>typeof v==='string'&&v.length<=n&&!/[<>&"]/.test(v); if (s.maengel!==undefined&&!(Array.isArray(s.maengel)&&s.maengel.length<=150&&s.maengel.every(q=>q&&kk(q.k)&&tx(q.d,60)&&tx(q.o,90)&&tx(q.text,400)&&tx(q.von,16)&&Number.isFinite(q.am)))) return false; if (s.maengelWeg!==undefined&&!(Array.isArray(s.maengelWeg)&&s.maengelWeg.length<=300&&s.maengelWeg.every(kk))) return false; }
     if (s.import!==undefined&&!(s.import&&Number.isFinite(s.import.bis)&&s.import.m&&Object.keys(s.import.m).length&&Object.keys(s.import.m).every(k=>eigen(STOFFE,k)&&ganz(s.import.m[k])&&s.import.m[k]>0))) return false;
     if (s.natur!==undefined) { if (!s.natur||typeof s.natur!=='object') return false; for (const k in s.natur) if (!/^-?\d{1,3},-?\d{1,3}$/.test(k)||!Number.isFinite(s.natur[k])) return false; }
