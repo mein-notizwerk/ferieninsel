@@ -65,7 +65,7 @@ const Welt={
     const bsig=land+Object.values(B).map(b=>b.t+b.x+','+b.z+b.r+(b.e?'e'+b.e:'')+(b.a?'a'+b.a.n:'')+(b.t==='weg'?'v'+(b.v||0):'')).sort().join(';')+(s.stellen||[]).map(q=>q.id+':'+q.ph).join()+this.naturSig(s);if(bsig!==this.sig.bel){this.sig.bel=bsig;this.bel=REGELN.belegung(s);this.wegeMalen(s);this.wildwuchs(s);this.naturFrei();this.strassen(s);this.gehgitter(s);this.grasOrt=null;this.pfade.clear()}
     if(schatten)this.schatten();
   },
-  sigVon(b){return[b.t,b.t==='forst'?b.s+forstStand(b,this.uhr?this.uhr():Date.now()):b.s,b.x,b.z,b.r,b.v||0,b.f||0,b.e||0,b.n||'',b.nf||0,b.a?JSON.stringify(b.a):''].join()},
+  sigVon(b){return[b.t,REGELN.istFeld(b.t)?b.s+forstStand(b,this.uhr?this.uhr():Date.now()):b.s,b.x,b.z,b.r,b.v||0,b.f||0,b.e||0,b.n||'',b.nf||0,b.a?JSON.stringify(b.a):''].join()},
   setzePos(o,t,x,z,r,e=0,a=0){const[w,d]=REGELN.mass(t,r,e||0,a||0);o.position.set((x+w/2)*Z,REGELN.BAUTEN[t].strand&&this.abst?this.strandHoehe({t,x,z,r}):0,(z+d/2)*Z);o.rotation.set(0,r*PI/2,0)},
   schatten(){this.schattenNeu=true},
   // Der Schattenbereich folgt dem Blick, damit Schatten auch auf der großen Insel scharf bleiben
