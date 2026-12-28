@@ -49,6 +49,8 @@ const BAUTEN = {
   liege:   {name:'Liege & Schirm',kat:'deko',w:1,d:1, kosten:6, ab:1, deko:2.4, max:1, strand:1, text:'Sonnenbad mit Aussicht.'},
   brunnen: {name:'Brunnen',      kat:'deko', w:2,d:2, kosten:180, ab:3, deko:9,   max:1, text:'Der Mittelpunkt jedes Platzes.'}
 };
+// Schwierigkeit: Unterhalt je Gebäude liegt um diesen Faktor über den Grundwerten der Tabelle
+const UNTERHALT = 1.5; for (const t in BAUTEN) if (BAUTEN[t].unterhalt) BAUTEN[t].unterhalt=Math.round(BAUTEN[t].unterhalt*UNTERHALT);
 const MOEBEL = {
   // g = wofür: w Wohnen, b Bad, k Küche, g Gastronomie, a Aktivität, o Büro, p Praxis, t Technik, x draußen, * überall
   // F = echte Grundfläche im Feld [x0,z0,x1,z1] in Metern, B = Betten, S = Sitzplätze
@@ -198,7 +200,7 @@ const DRAUSSEN = ['spielplatz','minigolf','pool','tennis','tauchen','riesenrad']
 // Preise für die Gäste: f = Einnahmen je Gast
 const PREISE = [{name:'Günstig',f:.87},{name:'Normal',f:1},{name:'Teuer',f:1.15}];
 const LAERM = {diesel:5,windrad:4,recycling:4,muellwerk:5,flughafen:7};   // Abstand in Zellen, in dem Unterkünfte gestört werden
-const MUELL_MAX = 12, EIGENE_REINIGUNG = 8;
+const MUELL_MAX = 12, EIGENE_REINIGUNG = 6;
 // Wählbare Bauarten je Gebäude und Deko (b.v) und Farbwelten (b.f). Reine Optik: Preis und Wirkung bleiben gleich.
 const STILE = {
   huette:['Strohhütte','Karibikhaus','Rundhütte','Baumhaus'], haus:['Landhaus','Mittelmeervilla','Moderne Villa','Zeltdachhaus'],
@@ -248,6 +250,7 @@ const PERSONAL = {
   technik:  {name:'Haustechnik',     eine:'Techniker/in',    ab:5,max:4,kosten:1500,lohn:14, w:.04, tut:'Wartet Anlagen und spart Energie',          wirk:x=>'Stromverbrauch und Technikkosten −'+Math.round(x*100)+' %'},
   leitung:  {name:'Inselleitung',    eine:'Inselmanager/in', ab:7,max:1,kosten:9000,lohn:60, w:1,   tut:'Leert volle Kassen rechtzeitig',            wirk:x=>'Kassen fassen '+(1+x).toLocaleString('de-DE')+' statt 1 Stunde'}
 };
+for (const r in PERSONAL) PERSONAL[r].lohn=Math.round(PERSONAL[r].lohn*1.3);   // Löhne nach Schwierigkeit
 const SCHULUNG_MAX = 3;
 // Extras: einmal kaufen, wirken dauerhaft
 const EXTRAS = {
@@ -362,7 +365,7 @@ function planbar(s,plan,a,b,m) { const k=a+','+b; if (!ganz(a)||!ganz(b)||a<-PMA
 // Prüft die ganze Fläche und sortiert sie von der Küste nach draußen
 function planOrdnen(s,f) { if (!Array.isArray(f)||f.length<PLAN_MIN||f.length>PLAN_MAX||new Set(f).size!==f.length||!f.every(k=>typeof k==='string'&&/^-?\d{1,2},-?\d{1,2}$/.test(k))) return null;
   const rest=new Set(f), da=new Set(), m=stegReihe(s); while (rest.size) { const n=[...rest].filter(k=>{ const [a,b]=k.split(',').map(Number); return planbar(s,da,a,b,m); }); if (!n.length) return null; for (const k of n) { da.add(k); rest.delete(k); } } return [...da]; }
-const landpreis = (s,n) => { let k=0, l=Object.keys(s.land).length; for (const q of stellen(s)) l+=q.f.length; for (let i=0;i<n;i++) k+=50*Math.pow(1.2,Math.max(0,l+i-70)/16); return Math.round(k/10)*10; };
+const landpreis = (s,n) => { let k=0, l=Object.keys(s.land).length; for (const q of stellen(s)) l+=q.f.length; for (let i=0;i<n;i++) k+=65*Math.pow(1.22,Math.max(0,l+i-70)/16); return Math.round(k/10)*10; };
 // Strand liegt direkt an der Küste: nur verdichten und Leitungen legen, dafür viel billiger
 const strandplan = (s,f) => { const m=stegReihe(s), leer=new Set(); return Array.isArray(f)&&f.length>0&&f.length<=PLAN_MAX&&new Set(f).size===f.length&&f.every(k=>typeof k==='string'&&/^-?\d{1,2},-?\d{1,2}$/.test(k)&&planbar(s,leer,...k.split(',').map(Number),m))?f.slice():null; };
 const STRANDTEIL = .4;
@@ -395,7 +398,7 @@ function wandle4(s) {
 }
 
 function neu(now, name) {
-  const s = {v:4, rev:0, name:name||'Unsere Ferieninsel', geld:1500, umsatz:0, land:{}, bauten:{}, nr:1, zeit:now, start:now, ziel:0, wunsch:null, wnr:1, stat:{wuensche:0,kosten:0}};
+  const s = {v:4, rev:0, name:name||'Unsere Ferieninsel', geld:1200, umsatz:0, land:{}, bauten:{}, nr:1, zeit:now, start:now, ziel:0, wunsch:null, wnr:1, stat:{wuensche:0,kosten:0}};
   START.forEach((q,j)=>[...q].forEach((c,i)=>{ if (c==='x') s.land[(i-7)+','+(j-6)]=1; }));
   const setze=(t,x,z,r)=>{ s.bauten['b'+s.nr++]={t,x,z,r:r||0,s:1,k:0,...(BAUTEN[t].raum?{m:[],wand:0,boden:0}:{})}; };
   setze('huette',-6,-4);
@@ -409,7 +412,7 @@ function kenn(b, stufe) {
   const t=BAUTEN[b.t], q=(stufe||b.s)-1;
   let betten=t.betten?bettenSoll(b.t,q+1):0, kap=t.kap?Math.round(t.kap*(1+.5*q)):0;
   if (!stufe&&(b.g||b.og)) { if (betten) betten=Math.min(betten,bettenDa(b)); else if (kap&&t.kat==='essen') kap+=Math.max(-sitzeStd(b.t),Math.min(Math.round(kap*.2),sitzeDa(b)-sitzeStd(b.t))); }
-  return {betten, kap, preis:(t.preis||0)*(1+.18*q), unterhalt:(t.unterhalt||0)*(1+.45*q), kw:Math.round((t.kw||0)*(1+.5*q)), m3:Math.round((t.m3||0)*(1+.5*q)), akku:Math.round((t.akku||0)*(1+.5*q)), rein:Math.round((t.rein||0)*(1+.5*q)), abfall:Math.round((t.abfall||0)*(1+.5*q)), klaer:Math.round((t.klaer||0)*(1+.5*q)), schutz:Math.round((t.schutz||0)*(1+.5*q))};
+  return {betten, kap, preis:(t.preis||0)*(1+.18*q), unterhalt:(t.unterhalt||0)*(1+.6*q), kw:Math.round((t.kw||0)*(1+.5*q)), m3:Math.round((t.m3||0)*(1+.5*q)), akku:Math.round((t.akku||0)*(1+.5*q)), rein:Math.round((t.rein||0)*(1+.5*q)), abfall:Math.round((t.abfall||0)*(1+.5*q)), klaer:Math.round((t.klaer||0)*(1+.5*q)), schutz:Math.round((t.schutz||0)*(1+.5*q))};
 }
 function komfort(b) {
   const n={}; let k=0;
@@ -487,10 +490,10 @@ function werte(s,wt) {
   kEss*=1+kraft(s,'koch');
   const teile = {komfort:betten?Math.min(2,kf/betten*(1+.06*hat(s,'wlan'))):0, essen:betten?Math.min(1,kEss/betten/1.2):0, spass:betten?Math.min(1.1,Math.min(1,kSpass/betten/1.3)*.5+Math.min(1,arten.size/5)*.6+(arten.size?kraft(s,'animation')+.077*hat(s,'musik'):0)):0, deko:Math.min(.9,Math.min(1,deko/(12+betten*.6))*.9+(deko?kraft(s,'gaertner'):0))};
   const P=s.preis===undefined?1:s.preis, rein=(s.sauber===undefined?100:s.sauber)/100, um=(s.umwelt===undefined?100:s.umwelt)/100, flug=wetterFaktor('flughafen',wt)*stufeVon(s,'flughafen'), sicher=betten<=10?1:Math.min(1,schutz/betten);
-  const sterne=Math.max(0,Math.min(5,teile.komfort+teile.essen+teile.spass+teile.deko-(1-netz.strom)*.8-(1-netz.wasser)*.8-netz.diesel*.3-(1-rein)*.8-(1-um)*.7-(1-sicher)*.3)), auslastung=Math.max(.2,Math.min(1,.4+.6*sterne/5+(P===0?.15-.02*sterne:P===2?-.2+.04*sterne:0)+kraft(s,'rezeption')+.03*hat(s,'shuttle')+.04*hat(s,'kreuzfahrt')+.01*stufeVon(s,'cartstation')+((s.ruf===undefined?50:s.ruf)-50)/1000+(flug?.06+.02*flug:0))), gaeste=Math.round(betten*auslastung);
+  const sterne=Math.max(0,Math.min(5,teile.komfort+teile.essen+teile.spass+teile.deko-(1-netz.strom)*.8-(1-netz.wasser)*.8-netz.diesel*.3-(1-rein)*.8-(1-um)*.7-(1-sicher)*.3)), auslastung=Math.max(.15,Math.min(1,.3+.7*sterne/5+(P===0?.15-.02*sterne:P===2?-.2+.04*sterne:0)+kraft(s,'rezeption')+.03*hat(s,'shuttle')+.04*hat(s,'kreuzfahrt')+.01*stufeVon(s,'cartstation')+((s.ruf===undefined?50:s.ruf)-50)/1000+(flug?.06+.02*flug:0))), gaeste=Math.round(betten*auslastung);
   const f1=x=>Math.max(0,Math.min(1,x)), fak={zimmer:f1(teile.komfort/2),essen:f1(teile.essen),spass:f1(teile.spass/1.1),natur:f1(teile.deko/.9),sauber:rein,umwelt:um,strom:netz.strom,wasser:netz.wasser,sicher,
     ruhe:betten?still/betten*(1-netz.diesel*.3):1, preis:f1([1,.7,.35][P]+(sterne-2.5)*.1), wetter:f1(LAUNE_WETTER[wt]+.2*teile.essen)};
-  let zs=0, zg=0; for (const k in GEWICHT) { zs+=fak[k]*GEWICHT[k]; zg+=GEWICHT[k]; } const zuf=zs/zg, laune=(.75+.5*zuf)*PREISE[P].f*(1+.04*hat(s,'spa')+.05*hat(s,'feuerwerk'));   // Zufriedene Gäste geben mehr aus
+  let zs=0, zg=0; for (const k in GEWICHT) { zs+=fak[k]*GEWICHT[k]; zg+=GEWICHT[k]; } const zuf=zs/zg, laune=(.6+.65*zuf)*PREISE[P].f*(1+.04*hat(s,'spa')+.05*hat(s,'feuerwerk'));   // Zufriedene Gäste geben mehr aus
   let ein=0, aus=0, technik=netz.quellen.diesel*1.6, summe=0; const rate={}, ST=strassen(s), knapp=.4+.6*Math.min(netz.strom,netz.wasser);
   for (const id in s.bauten) { const b=s.bauten[id], t=BAUTEN[b.t], k=kenn(b); let e=0;
     if (k.betten) e=k.betten*auslastung*k.preis*(1+komfort(b)/100*.6)*(1+.04*hat(s,'fruehstueck'))*(flug?1.05+.03*flug:1);
@@ -502,7 +505,7 @@ function werte(s,wt) {
   return {betten,gaeste,sterne,teile,auslastung,ein,aus,gewinn:ein-aus,rate,netz,wetter:wt,fak,zuf,preis:P,lohn:lo,entsorgung:entsorgung(s)};
 }
 const level = s => { let l=1; while (l<LEVEL.length && s.umsatz>=LEVEL[l]) l++; return l; };
-const stufenpreis = b => Math.round(BAUTEN[b.t].kosten*.55*Math.pow(1.38,b.s-1)/10)*10;
+const stufenpreis = b => Math.round(BAUTEN[b.t].kosten*.65*Math.pow(1.5,b.s-1)/10)*10;
 const maxStufe = b => BAUTEN[b.t].max||(BAUTEN[b.t].kat==='schlafen'||b.t==='zuhause'?MAXHAUS:MAXSTUFE);
 const moebelpreis = (b,t) => Math.round(MOEBEL[t].kosten*(BAUTEN[b.t].mf||1));
 /* ---------- Innenräume ---------- */
@@ -727,14 +730,15 @@ function abrechnen(s, now) { if (now<=s.zeit) return; const k=kassen(s,now); for
 const kasse = (s,id,now) => Math.floor(kassen(s,now)[id]||0);
 
 // Wie viel ihr in einer vollen Stunde höchstens einsammeln könnt, je Insellevel
-const STUNDE = [2500,5000,9000,16000,28000,45000,70000,100000,140000,190000,250000,320000];
+const STUNDE = [1800,3500,6000,10000,17000,27000,42000,62000,90000,125000,165000,210000];
 const stundenlimit = s => STUNDE[level(s)-1];
 function stundeRest(s,now) { const h=Math.floor(now/3600000); if (!s.std||s.std.h!==h) s.std={h,n:0}; return Math.max(0,stundenlimit(s)-s.std.n); }
 const stunde = (s,now) => { const h=Math.floor(now/3600000), n=s.std&&s.std.h===h?s.std.n:0; return {n,max:stundenlimit(s),rest:Math.max(0,stundenlimit(s)-n),bis:(h+1)*3600000}; };
 const volleStunde = now => 'Mehr könnt ihr in dieser Stunde nicht einsammeln. Weiter geht es in '+Math.max(1,Math.ceil((3600000-now%3600000)/60000))+' Minuten';
 const RABATT_MAX = 30, MOEBEL_MAX = 220, NAME_MAX = 20, SCHILDER = [['Dunkelblau','#24465a','#fff4d8'],['Holz','#6d4a2c','#fff1d6'],['Weiß','#f4f1ea','#2b4a5c'],['Koralle','#b9523f','#fff6ea'],['Grün','#33594a','#fdf3d2'],['Schwarz','#22272b','#f0c96a']];
-const FEED_ABSTAND = 75000, FEED_MAX = 20, FRIST = 900000, ruf = s => s.ruf===undefined?50:s.ruf, gutscheinpreis = s => 15+level(s)*15;
+const FEED_ABSTAND = 75000, FEED_MAX = 20, FRIST = 600000, ruf = s => s.ruf===undefined?50:s.ruf, gutscheinpreis = s => 15+level(s)*15;
 const FEED_NAMEN = ['Lena','Jonas','Mia','Ben','Emma','Paul','Sofia','Noah','Clara','Luis','Ida','Emil','Marta','Oskar','Yara','Theo','Nele','Can','Ella','Milo'];
+for (const z of ZIELE) z.lohn=Math.round(z.lohn*.7/10)*10;   // Belohnungen nach Schwierigkeit
 const nein = f => ({ok:false,fehler:f});
 // Einzige Stelle, an der sich der Spielstand ändert
 function apply(s, a, now) {
@@ -805,11 +809,11 @@ function apply(s, a, now) {
   case 'wunsch': { const q=s.wunsch; if (!q||q.id!==a.nr||now>q.bis) return nein('Der Wunsch ist vorbei'); if (a.ware!==q.ware) return nein('Das war nicht gewünscht'); e.betrag=Math.round((60+level(s)*45)*(a.zuzweit?2:1)*(1+.2*stufeVon(s,'zuhause'))); s.geld+=e.betrag; s.umsatz+=e.betrag; s.stat.wuensche++; s.wunsch=null; e.text=a.zuzweit?'Zu zweit geschafft: doppeltes Trinkgeld!':'Gast glücklich gemacht'; break; }
   // Gästefeed: neuer Beitrag, Antwort
   case 'feedNeu': { const F=s.feed||[]; if (F.length&&now-F[F.length-1].z<FEED_ABSTAND) return nein('Noch nichts Neues'); vor(); const w=werte(s,wetter(s,now)); if (w.gaeste<1) return nein('Noch keine Gäste'); s.fnr=(s.fnr||0)+1; const h=(q)=>mische((s.fnr*7919+q*104729+s.rev*31)|0);
-    for (const q of F) if (q.a==='kuemmern'&&now>=q.bis) { q.a=w.fak[q.k]>=Math.min(.9,q.w+.06)?'gehalten':'offen'; if (q.a==='gehalten') { s.ruf=Math.min(100,ruf(s)+5); q.lohn=60+level(s)*30; s.geld+=q.lohn; e.text='Versprechen gehalten: +'+q.lohn+' Münzen von '+q.n; } else s.ruf=Math.max(0,ruf(s)-3); }
+    for (const q of F) if (q.a==='kuemmern'&&now>=q.bis) { q.a=w.fak[q.k]>=Math.min(.9,q.w+.06)?'gehalten':'offen'; if (q.a==='gehalten') { s.ruf=Math.min(100,ruf(s)+5); q.lohn=60+level(s)*30; s.geld+=q.lohn; e.text='Versprechen gehalten: +'+q.lohn+' Münzen von '+q.n; } else s.ruf=Math.max(0,ruf(s)-6); }
     const K=Object.keys(GEWICHT); let p=h(1)*K.reduce((n,k)=>n+GEWICHT[k]*(1.25-w.fak[k]),0), k=K[0]; for (const q of K) { p-=GEWICHT[q]*(1.25-w.fak[q]); if (p<0) { k=q; break; } } const gut=w.fak[k]>=.4+h(2)*.4, H=Object.keys(s.bauten).filter(i=>s.bauten[i].k!==undefined&&(k==='zimmer'?BAUTEN[s.bauten[i].t].betten:k==='essen'?BAUTEN[s.bauten[i].t].kat==='essen':k==='spass'?BAUTEN[s.bauten[i].t].kat==='spass':0));
     s.feed=F.concat({id:s.fnr,n:FEED_NAMEN[Math.floor(h(3)*FEED_NAMEN.length)],k,g:gut?1:0,t:Math.floor(h(4)*4),z:now,...(H.length?{b:H[Math.floor(h(5)*H.length)]}:{})}).slice(-FEED_MAX); e.neu=s.fnr; break; }
   case 'antwort': { const q=(s.feed||[]).find(q=>q.id===a.nr); if (!q) return nein('Diesen Beitrag gibt es nicht mehr'); if (q.a) return nein('Darauf habt ihr schon geantwortet'); if (!['danke','gutschein','kuemmern'].includes(a.wie)||(a.wie==='danke')!==!!q.g) return nein('Diese Antwort passt nicht');
-    const k=a.wie==='gutschein'?gutscheinpreis(s):0; if (s.geld<k) return arm(k); vor(); if (k) zahle(k); q.a=a.wie; if (a.wie==='kuemmern') { q.w=werte(s,wetter(s,now)).fak[q.k]; q.bis=now+FRIST; e.text='Versprochen! Ihr habt 15 Minuten Zeit'; } else { s.ruf=Math.min(100,ruf(s)+(a.wie==='danke'?1.5:2.5)); e.text=a.wie==='danke'?q.n+' freut sich über eure Antwort':q.n+' freut sich über den Gutschein'; } s.stat.antworten=(s.stat.antworten||0)+1; break; }
+    const k=a.wie==='gutschein'?gutscheinpreis(s):0; if (s.geld<k) return arm(k); vor(); if (k) zahle(k); q.a=a.wie; if (a.wie==='kuemmern') { q.w=werte(s,wetter(s,now)).fak[q.k]; q.bis=now+FRIST; e.text='Versprochen! Ihr habt 10 Minuten Zeit'; } else { s.ruf=Math.min(100,ruf(s)+(a.wie==='danke'?1.5:2.5)); e.text=a.wie==='danke'?q.n+' freut sich über eure Antwort':q.n+' freut sich über den Gutschein'; } s.stat.antworten=(s.stat.antworten||0)+1; break; }
   default: return nein('Unbekannte Aktion'); }
   while (ZIELE[s.ziel]&&ZIELE[s.ziel].f(s)) { s.geld+=ZIELE[s.ziel].lohn; (e.ziele=e.ziele||[]).push(s.ziel); s.ziel++; }
   s.rev++; return e;
