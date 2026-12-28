@@ -29,8 +29,9 @@ Object.assign(Welt,{
   strandHoehe(b){const[w,d]=REGELN.mass(b.t,b.r),e=this.sd((b.x+w/2)*Z,(b.z+d/2)*Z);return e>1.2?this.hoehe(e):0},
   _q:{},_e:{},
   // Kann man hier stehen? fuss = jetzige Höhe, stufe = so hoch kommt man hinauf. Liefert die neue Höhe oder null
-  stand(s,x,z,fuss=0,r=.22,stufe=.5,kopf=1.55){const q=this.punkt(s,x,z,this._q);if(!q)return null;let h=q.grund,tief=0;if(q.F){const o=fuss+stufe+.005-q.y0;for(let j=0;j<3;j++){const y=q.F.boden[q.n*3+j];if(y>=0&&y<=o)h=Math.max(h,y+q.y0)}const w=q.F.nass[q.n];if(w&&w<=o&&w+q.y0>h-.05&&(q.t==='pool'||q.t==='anlage'||q.a)){h=w+q.y0;tief=q.a&&q.t!=='anlage'?.32:.85}}
+  stand(s,x,z,fuss=0,r=.22,stufe=.5,kopf=1.55){const q=this.punkt(s,x,z,this._q);if(!q)return null;let h=q.grund,tief=0;if(s.bk)h=Math.max(h,this.bkBoden(s,x,z,fuss+stufe+.005));if(q.F){const o=fuss+stufe+.005-q.y0;for(let j=0;j<3;j++){const y=q.F.boden[q.n*3+j];if(y>=0&&y<=o)h=Math.max(h,y+q.y0)}const w=q.F.nass[q.n];if(w&&w<=o&&w+q.y0>h-.05&&(q.t==='pool'||q.t==='anlage'||q.a)){h=w+q.y0;tief=q.a&&q.t!=='anlage'?.32:.85}}
     for(let k=-1;k<8;k++){const e=k<0?q:this.punkt(s,x+KREIS[k][0]*r,z+KREIS[k][1]*r,this._e);if(!e||e.steg!==q.steg&&e.grund<-.2)return null;if(e.F){const a=Math.ceil((h+stufe-e.y0)*10-1e-3),b=Math.min(FH,Math.ceil((h+kopf-e.y0)*10));for(let i=Math.max(0,a);i<b;i++)if(e.F.voll[e.n]>>>i&1)return null}}
+    if(s.bk&&this.bkWandDa(s,x,z,h,r,kopf))return null;
     const X=Math.floor(x/Z),Y=Math.floor(z/Z);for(const H of[this.hartW,this.hartN])if(H)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=H.get((X+i)+','+(Y+j));if(l)for(const o of l)if(!o.weg&&Math.hypot(x-o[0],z-o[1])<o[2]+r)return null}
     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const id=this.bel.get((X+i)+','+(Y+j)),b=id&&s.bauten[id];if(b&&['palme','baum','laterne'].includes(b.t)&&Math.hypot(x-(b.x+.5)*Z,z-(b.z+.5)*Z)<(b.t==='laterne'?.12:.26)+r)return null}
     this._tief=tief;return h},
