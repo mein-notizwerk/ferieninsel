@@ -38,6 +38,24 @@ const BAUTEN = {
   cartstation:{name:'Golfcart-Station',kat:'technik',tab:'eigen', w:4,d:3, kosten:850,  ab:2, nur:1, unterhalt:5, kurz:'Mehr Gäste',     text:'Carts zum Mitnehmen. Gäste kommen bequem zu ihrer Unterkunft.'},
   klinik:     {name:'Inselklinik',    kat:'technik', tab:'eigen', w:4,d:4, kosten:4800, ab:3, nur:1, schutz:60, unterhalt:14, kurz:'Sicherheit', text:'Ärztinnen und Pfleger kümmern sich um Sonnenbrand und Seeigelstacheln.'},
   flughafen:  {name:'Inselflughafen', kat:'technik', tab:'eigen', w:16,d:7,kosten:180000,ab:9, nur:1, unterhalt:180, kurz:'Viel mehr Gäste', text:'Landebahn, Terminal und Tower. Gäste kommen von weit her und zahlen mehr, aber er ist laut und belastet die Umwelt.'},
+  // Betriebe: Rohstoffe gewinnen und zu Baumaterial verarbeiten
+  forst:      {name:'Forst',        kat:'technik', tab:'werk', w:4,d:4, kosten:350,  ab:2, nur:4, unterhalt:1, kurz:'Baumstämme', text:'Pflanzt Bäume, lasst sie wachsen und fällt sie später.'},
+  sandgrube:  {name:'Sandgrube',    kat:'technik', tab:'werk', w:4,d:3, kosten:450,  ab:2, nur:3, unterhalt:2, kurz:'Sand',       text:'Ein Bagger gräbt feinen Quarzsand für die Glashütte.'},
+  lehmgrube:  {name:'Lehmgrube',    kat:'technik', tab:'werk', w:4,d:3, kosten:900,  ab:3, nur:3, unterhalt:3, kurz:'Lehm',       text:'Aus Lehm werden in der Ziegelei Ziegel gebrannt.'},
+  steinbruch: {name:'Steinbruch',   kat:'technik', tab:'werk', w:5,d:4, kosten:1800, ab:4, nur:3, unterhalt:5, kurz:'Rohstein',   text:'Hier wird Fels gebrochen. Laut, also weg von Unterkünften.'},
+  erzmine:    {name:'Erzmine',      kat:'technik', tab:'werk', w:4,d:4, kosten:6000, ab:5, nur:3, unterhalt:9, kurz:'Eisenerz',   text:'Loren holen Eisenerz aus dem Berg.'},
+  saegewerk:  {name:'Sägewerk',     kat:'technik', tab:'werk', w:4,d:4, kosten:300,  ab:1, nur:3, unterhalt:1, kurz:'Bretter',    text:'Schneidet Baumstämme zu Brettern.'},
+  glashuette: {name:'Glashütte',    kat:'technik', tab:'werk', w:4,d:4, kosten:800,  ab:2, nur:3, unterhalt:4, kurz:'Glas',       text:'Schmilzt Sand bei großer Hitze zu Glas für Fenster und Türen.'},
+  ziegelei:   {name:'Ziegelei',     kat:'technik', tab:'werk', w:4,d:4, kosten:1400, ab:3, nur:3, unterhalt:4, kurz:'Ziegel',     text:'Formt und brennt Ziegel für Mauern.'},
+  steinmetz:  {name:'Steinmetz',    kat:'technik', tab:'werk', w:4,d:4, kosten:2600, ab:4, nur:3, unterhalt:5, kurz:'Steinquader',text:'Sägt Rohstein in Form.'},
+  tischlerei: {name:'Tischlerei',   kat:'technik', tab:'werk', w:4,d:4, kosten:3200, ab:4, nur:3, unterhalt:5, kurz:'Parkett, Fenster',text:'Macht aus Brettern Parkett und aus Glas und Holz fertige Fenster.'},
+  schmelze:   {name:'Stahlwerk',    kat:'technik', tab:'werk', w:5,d:4, kosten:11000,ab:5, nur:3, unterhalt:14,kurz:'Stahl',      text:'Schmilzt Erz zu Stahlträgern. Braucht viel Strom.'},
+  werkstatt:  {name:'Werkzeugschmiede', kat:'technik', tab:'werk', w:4,d:3, kosten:300, ab:1, nur:2, unterhalt:1, kurz:'Werkzeug', text:'Hier entstehen Äxte, Sägen, Schaufeln und Spitzhacken.'},
+  lagerhaus:  {name:'Lagerhaus',    kat:'technik', tab:'werk', w:4,d:3, kosten:500,  ab:2, nur:1, unterhalt:1, kurz:'Mehr Platz', text:'Jede Stufe schafft Platz für 120 Stück mehr von jeder Sorte.'},
+  // Wahrzeichen: Großprojekte für später
+  palmenhaus: {name:'Palmenhaus',   kat:'spass', w:6,d:5, kosten:450000,  ab:14, nur:1, kap:160, preis:26, unterhalt:260, text:'Tropische Pflanzen unter riesigen Glaskuppeln.'},
+  aquarium:   {name:'Großaquarium', kat:'spass', w:7,d:6, kosten:1200000, ab:18, nur:1, kap:240, preis:32, unterhalt:460, text:'Haie, Rochen und Korallen hinter meterhohem Glas.'},
+  himmelsturm:{name:'Himmelsturm',  kat:'spass', w:5,d:5, kosten:3000000, ab:22, nur:1, kap:320, preis:38, unterhalt:700, text:'Das Wahrzeichen eurer Insel. Von oben seht ihr alles.'},
   eimer:   {name:'Abfalleimer', tab:'wege', kat:'deko', w:1,d:1, kosten:4,  ab:1, deko:0.2, rein:5, max:1, text:'Je mehr Gäste, desto mehr Eimer braucht ihr.'},
   strasse: {name:'Straße',       kat:'deko', tab:'wege', w:2,d:2, kosten:12, ab:1, deko:0.2, max:1, text:'Verbindet sich von selbst. Gebäude direkt an der Straße verdienen 10 % mehr.'},
   weg:     {name:'Weg', tab:'wege',         kat:'deko', w:1,d:1, kosten:3,  ab:1, deko:0.2, max:1, frei:1, text:'Pflasterweg. Einfach auf die Felder tippen.'},
@@ -50,7 +68,63 @@ const BAUTEN = {
   brunnen: {name:'Brunnen',      kat:'deko', w:2,d:2, kosten:180, ab:3, deko:9,   max:1, text:'Der Mittelpunkt jedes Platzes.'}
 };
 // Schwierigkeit: Unterhalt je Gebäude liegt um diesen Faktor über den Grundwerten der Tabelle
-const UNTERHALT = 1.5; for (const t in BAUTEN) if (BAUTEN[t].unterhalt) BAUTEN[t].unterhalt=Math.round(BAUTEN[t].unterhalt*UNTERHALT);
+// Münzen kommen nur langsam herein (GELD) und dienen allein dem Einkauf auf dem Festland. Gebaut wird mit Material; punkte zählen fürs Insellevel
+const UNTERHALT = 1.5, GELD = .04, EINKAUF = .2; for (const t in BAUTEN) { const B=BAUTEN[t]; B.punkte=B.kosten; B.kosten=0; if (B.tab==='werk') B.unterhalt=0; if (B.unterhalt) B.unterhalt=Math.round(B.unterhalt*UNTERHALT)*GELD; if (B.preis) B.preis*=GELD; }
+const teuer = k => Math.max(10,Math.round(k*EINKAUF/5)*5);
+/* ---------- Rohstoffe und Baumaterial ---------- */
+const STOFFE = {
+  stamm:  {name:'Baumstämme',  eins:'Baumstamm',   roh:1, ab:1, von:'Bäume fällen oder Forst'},
+  sand:   {name:'Sand',        eins:'Sand',        roh:1, ab:2, von:'Sandgrube'},
+  lehm:   {name:'Lehm',        eins:'Lehm',        roh:1, ab:3, von:'Lehmgrube'},
+  stein:  {name:'Rohstein',    eins:'Rohstein',    roh:1, ab:1, von:'Felsen abbauen oder Steinbruch'},
+  erz:    {name:'Eisenerz',    eins:'Eisenerz',    roh:1, ab:5, von:'Erzmine'},
+  axt:       {name:'Axt',        eins:'Axt',        wz:1, ab:1, von:'Werkzeugschmiede', tut:'Bäume fällen'},
+  saege:     {name:'Säge',       eins:'Säge',       wz:1, ab:1, von:'Werkzeugschmiede', tut:'Bretter, Parkett und Fenster zuschneiden'},
+  schaufel:  {name:'Schaufel',   eins:'Schaufel',   wz:1, ab:1, von:'Werkzeugschmiede', tut:'Pflanzen, Sand und Lehm schaufeln'},
+  spitzhacke:{name:'Spitzhacke', eins:'Spitzhacke', wz:1, ab:1, von:'Werkzeugschmiede', tut:'Felsen und Erz abbauen'},
+  bretter:{name:'Bretter',     eins:'Brett',       ab:1, von:'Sägewerk'},
+  glas:   {name:'Glas',        eins:'Glas',        ab:2, von:'Glashütte'},
+  ziegel: {name:'Ziegel',      eins:'Ziegel',      ab:3, von:'Ziegelei'},
+  quader: {name:'Steinquader', eins:'Steinquader', ab:4, von:'Steinmetz'},
+  parkett:{name:'Parkett',     eins:'Parkett',     ab:4, von:'Tischlerei'},
+  stahl:  {name:'Stahl',       eins:'Stahl',       ab:5, von:'Stahlwerk'},
+  fenster:{name:'Fenster',     eins:'Fenster',     ab:6, von:'Tischlerei'}
+};
+// min = Dauer eines Auftrags auf Stufe 1, n = so viel kommt heraus
+const REZEPTE = {
+  axt:       {in:{bretter:1,stein:1}, n:12, min:3, werk:'werkstatt'},
+  saege:     {in:{bretter:1,stein:2}, n:12, min:4, werk:'werkstatt'},
+  schaufel:  {in:{bretter:2},         n:12, min:3, werk:'werkstatt'},
+  spitzhacke:{in:{bretter:1,stein:2}, n:12, min:4, werk:'werkstatt'},
+  bretter:{in:{stamm:2,saege:1},   n:4, min:4,  werk:'saegewerk'},
+  glas:   {in:{sand:3,stamm:1},    n:4, min:6,  werk:'glashuette'},
+  ziegel: {in:{lehm:3},            n:4, min:5,  werk:'ziegelei'},
+  quader: {in:{stein:3},           n:4, min:6,  werk:'steinmetz'},
+  parkett:{in:{bretter:3,saege:1}, n:4, min:8,  werk:'tischlerei'},
+  fenster:{in:{glas:3,bretter:2,saege:1},n:2, min:14, werk:'tischlerei'},
+  stahl:  {in:{erz:3,stamm:1},     n:3, min:12, werk:'schmelze'}
+};
+// Gruben füllen sich von selbst (Stück je Stunde), der Forst wächst und wird nach der Ernte neu bepflanzt
+const GRUBEN = {sandgrube:{r:'sand',h:40,wz:'schaufel'}, lehmgrube:{r:'lehm',h:40,wz:'schaufel'}, steinbruch:{r:'stein',h:36,wz:'spitzhacke'}, erzmine:{r:'erz',h:30,wz:'spitzhacke'}};
+const FORST_MIN = 45, BAUM_MIN = 180, BAUM_STAMM = 3, FELS_STEIN = 3, SCHLAG = 5;   // so viel Sand, Lehm, Stein oder Erz schafft ein Schlag mit dem Werkzeug
+// Baumaterial für den Bau (Stufe 1); jeder Ausbau braucht mehr
+const MATERIAL = {
+  huette:{bretter:6}, haus:{bretter:10,glas:6}, hotel:{bretter:14,ziegel:16,glas:12}, anlage:{bretter:24,ziegel:30,glas:20,quader:24},
+  eis:{bretter:4}, bar:{bretter:10}, restaurant:{bretter:14,ziegel:12,quader:10,glas:6}, spielplatz:{bretter:5}, minigolf:{bretter:8}, pool:{ziegel:14,glas:4}, tennis:{bretter:8}, tauchen:{bretter:14,glas:8}, riesenrad:{stahl:30,quader:20},
+  solar:{glas:6}, windrad:{ziegel:8}, wasserwerk:{ziegel:10}, recycling:{ziegel:8}, klaerwerk:{quader:14}, muellwerk:{quader:24,stahl:20}, rettung:{bretter:4},
+  zuhause:{bretter:8}, verwaltung:{bretter:10,glas:6}, cartstation:{bretter:8}, klinik:{ziegel:16,glas:8}, flughafen:{quader:60,glas:40,stahl:40},
+  palmenhaus:{glas:50,stahl:30,quader:20}, aquarium:{glas:70,quader:50,stahl:40}, himmelsturm:{stahl:80,quader:60,glas:60},
+  forst:{bretter:6}, sandgrube:{bretter:8}, lehmgrube:{bretter:8}, steinbruch:{bretter:10}, erzmine:{bretter:12,quader:6}, saegewerk:{bretter:6}, glashuette:{bretter:6,glas:4}, ziegelei:{bretter:6,ziegel:6}, steinmetz:{ziegel:8,quader:4}, tischlerei:{bretter:10,ziegel:4}, schmelze:{ziegel:14,quader:10}, lagerhaus:{bretter:12}, werkstatt:{bretter:6},
+  diesel:{bretter:6}, akku:{ziegel:6,glas:6}, schilf:{bretter:3,sand:6},
+  eimer:{bretter:1}, strasse:{stein:1}, weg:{stein:1}, blumen:{schaufel:1}, palme:{schaufel:1}, baum:{schaufel:1}, bank:{bretter:2}, laterne:{bretter:2}, liege:{bretter:1}, brunnen:{ziegel:8}
+};
+// Was der Bau (s = 1) oder der Ausbau auf Stufe s an Material braucht. Ein Betrieb braucht für den Bau nie seine eigene Ware
+function material(t,s) {
+  const M=MATERIAL[t], o={}; if (!M) return o; const f=s===1?1:.7*Math.pow(s,1.2); let g=0;
+  for (const k in M) { if (s===1&&REZEPTE[k]&&REZEPTE[k].werk===t&&t!=='saegewerk') continue; o[k]=Math.ceil(M[k]*f); g+=M[k]; }
+  if (BAUTEN[t].kat==='schlafen'||BAUTEN[t].kat==='essen'||t==='zuhause') { if (s>=4) o.parkett=Math.ceil(g*.2*f); if (s>=5&&g>12) o.stahl=Math.ceil(g*.18*f); if (s>=6) o.fenster=Math.ceil(g*.12*f); }
+  return o;
+}
 const MOEBEL = {
   // g = wofür: w Wohnen, b Bad, k Küche, g Gastronomie, a Aktivität, o Büro, p Praxis, t Technik, x draußen, * überall
   // F = echte Grundfläche im Feld [x0,z0,x1,z1] in Metern, B = Betten, S = Sitzplätze
@@ -177,6 +251,14 @@ const GRUND = {
   muellwerk:{g:[10,8],tuer:6, l:[[4,0,4,8],[0,4,4,4]], d:['v,4,2','v,4,6'], r:[[0,0,4,4,103],[0,4,4,4,600]], wand:0, must:4, boden:0, m:[['wc',0,0,0],['becken',1,0,0],['dusche',3,0,0],['schreib',5,0,0],['schreib',8,0,0],['regal',0,4,0],['garderobe',3,4,0],['kueche',0,7,2],['tisch',9,4,0],['stuhl',9,5,2]]},
   flughafen:{g:[18,11],tuer:9,l:[[0,4,18,4],[5,0,5,4],[12,0,12,4],[13,4,13,11],[13,8,18,8]], d:['h,2,4','h,8,4','h,15,4','v,13,6','v,13,9'], r:[[0,0,5,4,103],[5,0,7,4,605],[12,0,6,4,600],[13,4,5,4,604],[13,8,5,3,605]], wand:6, must:0, boden:7,
     m:[['wc',0,0,0],['wc',1,0,0],['becken',3,0,0],['becken',4,0,0],['schreib',6,0,0],['regal',9,0,0],['regal',12,0,0],['regal',14,0,0],['regal',16,0,0],['theke',1,5,0],['theke',4,5,0],['theke',7,5,0],['sofa',1,8,0],['sofa',4,8,0],['sofa',1,10,2],['sofa',4,10,2],['pflanze',0,10,0],['pflanze',12,4,0],['esstisch',16,4,0],['minibar',13,4,0],['sessel',15,10,2],['sessel',17,10,2],['teppich',15,8,0]]},
+  saegewerk:{g:[9,8], tuer:6, l:[[3,0,3,8],[0,3,3,3]], d:['v,3,1','v,3,5'], r:[[0,0,3,3,103],[0,3,3,5,600]], wand:0, must:2, boden:0, m:[['wc',0,0,0],['becken',1,0,0],['kueche',0,3,0],['schreib',4,0,0],['regal',6,0,0]]},
+  glashuette:{g:[9,8], tuer:6, l:[[3,0,3,8],[0,3,3,3]], d:['v,3,1','v,3,5'], r:[[0,0,3,3,103],[0,3,3,5,600]], wand:6, must:0, boden:3, m:[['wc',0,0,0],['becken',1,0,0],['kueche',0,3,0],['schreib',4,0,0],['regal',6,0,0]]},
+  ziegelei:{g:[9,8], tuer:6, l:[[3,0,3,8],[0,3,3,3]], d:['v,3,1','v,3,5'], r:[[0,0,3,3,103],[0,3,3,5,600]], wand:7, must:4, boden:6, m:[['wc',0,0,0],['becken',1,0,0],['kueche',0,3,0],['schreib',4,0,0],['regal',6,0,0]]},
+  steinmetz:{g:[9,8], tuer:6, l:[[3,0,3,8],[0,3,3,3]], d:['v,3,1','v,3,5'], r:[[0,0,3,3,103],[0,3,3,5,600]], wand:6, must:0, boden:3, m:[['wc',0,0,0],['becken',1,0,0],['kueche',0,3,0],['schreib',4,0,0],['regal',6,0,0]]},
+  tischlerei:{g:[9,8], tuer:6, l:[[3,0,3,8],[0,3,3,3]], d:['v,3,1','v,3,5'], r:[[0,0,3,3,103],[0,3,3,5,600]], wand:3, must:2, boden:0, m:[['wc',0,0,0],['becken',1,0,0],['kueche',0,3,0],['schreib',4,0,0],['regal',6,0,0]]},
+  schmelze:{g:[9,8], tuer:6, l:[[3,0,3,8],[0,3,3,3]], d:['v,3,1','v,3,5'], r:[[0,0,3,3,103],[0,3,3,5,600]], wand:1, must:0, boden:3, m:[['wc',0,0,0],['becken',1,0,0],['kueche',0,3,0],['schreib',4,0,0],['regal',6,0,0]]},
+  werkstatt:{g:[8,7], tuer:5, l:[[3,0,3,3],[0,3,3,3]], d:['v,3,1'], r:[[0,0,3,3,103]], wand:7, must:4, boden:2, m:[['wc',0,0,0],['becken',1,0,0],['regal',4,0,0],['schreib',6,0,0]]},
+  lagerhaus:{g:[8,7], tuer:5, l:[[3,0,3,3],[0,3,3,3]], d:['v,3,1'], r:[[0,0,3,3,103]], wand:0, must:2, boden:0, m:[['wc',0,0,0],['becken',1,0,0],['regal',4,0,0],['regal',6,0,0],['schreib',0,4,0]]},
   recycling:{g:[8,7], tuer:5, l:[[3,0,3,7],[0,3,3,3]], d:['v,3,1','v,3,5'], r:[[0,0,3,3,103],[0,3,3,4,600]], wand:3, must:0, boden:6, m:[['wc',0,0,0],['becken',1,0,0],['kueche',0,3,0],['schreib',4,0,0],['regal',6,0,0]]}
 };
 const WAENDE = ['#efe7d8','#cfdfe2','#e6cfc6','#cfd9c0','#e8d9a8','#3f5a68','#f7f5f0','#d98f72','#8fb8a8','#b9a9cc','#5d6b4a','#7c3f44'];
@@ -195,11 +277,11 @@ const WETTER = {
 const ABSCHNITT = 600000, WINDRAD = {an:4, voll:13, aus:25}, RAD_WIND = 15;
 const KABEL_KW = 45, QUELLE_M3 = 16, ENTSALZEN_KWH = 4;   // Seekabel und Inselquelle reichen für den Anfang
 // Bedarf auf Stufe 1: Strom in kW, Wasser in m³ pro Tag
-const BEDARF = {huette:[2,.6],haus:[5,1.2],hotel:[16,4],anlage:[48,11],eis:[3,.4],bar:[4,.8],restaurant:[12,3],spielplatz:[0,0],minigolf:[1,.4],pool:[12,6],tennis:[3,.5],tauchen:[5,1],riesenrad:[24,0],recycling:[4,.5],zuhause:[2,.6],verwaltung:[4,.4],cartstation:[3,.1],klinik:[6,1.2],brunnen:[1,.3],laterne:[.05,0],klaerwerk:[7,0],muellwerk:[0,1],flughafen:[30,5]};
+const BEDARF = {huette:[2,.6],haus:[5,1.2],hotel:[16,4],anlage:[48,11],eis:[3,.4],bar:[4,.8],restaurant:[12,3],spielplatz:[0,0],minigolf:[1,.4],pool:[12,6],tennis:[3,.5],tauchen:[5,1],riesenrad:[24,0],recycling:[4,.5],zuhause:[2,.6],verwaltung:[4,.4],cartstation:[3,.1],klinik:[6,1.2],saegewerk:[4,.1],glashuette:[7,.2],ziegelei:[3,.3],steinmetz:[5,.5],tischlerei:[4,.1],schmelze:[16,.5],werkstatt:[2,.1],palmenhaus:[20,14],aquarium:[45,18],himmelsturm:[40,4],brunnen:[1,.3],laterne:[.05,0],klaerwerk:[7,0],muellwerk:[0,1],flughafen:[30,5]};
 const DRAUSSEN = ['spielplatz','minigolf','pool','tennis','tauchen','riesenrad'];
 // Preise für die Gäste: f = Einnahmen je Gast
 const PREISE = [{name:'Günstig',f:.87},{name:'Normal',f:1},{name:'Teuer',f:1.15}];
-const LAERM = {diesel:5,windrad:4,recycling:4,muellwerk:5,flughafen:7};   // Abstand in Zellen, in dem Unterkünfte gestört werden
+const LAERM = {diesel:5,windrad:4,recycling:4,muellwerk:5,flughafen:7,saegewerk:3,steinbruch:4,erzmine:3,schmelze:4};   // Abstand in Zellen, in dem Unterkünfte gestört werden
 const MUELL_MAX = 12, EIGENE_REINIGUNG = 6;
 // Wählbare Bauarten je Gebäude und Deko (b.v) und Farbwelten (b.f). Reine Optik: Preis und Wirkung bleiben gleich.
 const STILE = {
@@ -212,6 +294,8 @@ const STILE = {
   riesenrad:['Klassisch','Glasgondeln','Nostalgie','Heißluftballons'],
   solar:['Solarfeld','Solar-Carport','Sonnenblume','Solarpavillon'], windrad:['Modern','Holländermühle','Senkrechtläufer','Bunt'], diesel:['Container','Maschinenhaus'], akku:['Container','Technikhaus'], wasserwerk:['Wasserwerk','Wasserturm'], recycling:['Recyclinghof','Grüner Hof'], schilf:['Schilfbecken','Seerosenbecken'], klaerwerk:['Klärwerk','Faultürme'], muellwerk:['Müllkraftwerk','Bunter Turm'], flughafen:['Inselflughafen','Tropenterminal'], rettung:['Rettungsturm','Strandwache','Pfahlhaus'], eimer:['Holz','Modern','Bunt','Trio'],
   zuhause:['Strandvilla','Blockhaus','Weiße Villa'], verwaltung:['Rathaus','Glasbüro'], cartstation:['Holzgarage','Strohpavillon'], klinik:['Klinik','Tropenpraxis'],
+  forst:['Mischwald','Zypressenhain'], sandgrube:['Sandgrube','Strandgrube'], lehmgrube:['Lehmgrube','Rote Grube'], steinbruch:['Kalkbruch','Granitbruch'], erzmine:['Holzstollen','Steinstollen'], werkstatt:['Dorfschmiede','Steinschmiede'], saegewerk:['Klassisch','Rotes Werk'], glashuette:['Backsteinhütte','Weiße Hütte'], ziegelei:['Backstein','Helle Ziegelei'], steinmetz:['Werkhof','Holzhalle'], tischlerei:['Holzhalle','Blaue Werkstatt'], schmelze:['Klassisch','Modern'], lagerhaus:['Holzlager','Blechhalle'],
+  palmenhaus:['Viktorianisch','Weiße Kuppeln'], aquarium:['Welle','Korallenriff'], himmelsturm:['Glas und Stahl','Weißer Turm'],
   weg:['Pflaster','Holzsteg','Trittsteine','Terrakotta'], blumen:['Buntes Beet','Lavendel','Sonnenblumen','Steingarten'],
   palme:['Kokospalme','Zwillingspalme','Fächerpalme','Bananenstaude'], baum:['Kirschbaum','Laubbaum','Zypresse','Orangenbaum'],
   bank:['Holzbank','Weiße Bank','Steinbank','Hollywoodschaukel'], laterne:['Klassisch','Modern','Fackel','Lampions'],
@@ -250,7 +334,7 @@ const PERSONAL = {
   technik:  {name:'Haustechnik',     eine:'Techniker/in',    ab:5,max:4,kosten:1500,lohn:14, w:.04, tut:'Wartet Anlagen und spart Energie',          wirk:x=>'Stromverbrauch und Technikkosten −'+Math.round(x*100)+' %'},
   leitung:  {name:'Inselleitung',    eine:'Inselmanager/in', ab:7,max:1,kosten:9000,lohn:60, w:1,   tut:'Leert volle Kassen rechtzeitig',            wirk:x=>'Kassen fassen '+(1+x).toLocaleString('de-DE')+' statt 1 Stunde'}
 };
-for (const r in PERSONAL) PERSONAL[r].lohn=Math.round(PERSONAL[r].lohn*1.3);   // Löhne nach Schwierigkeit
+for (const r in PERSONAL) { PERSONAL[r].lohn=Math.round(PERSONAL[r].lohn*1.3)*GELD; PERSONAL[r].kosten=teuer(PERSONAL[r].kosten); }   // Löhne nach Schwierigkeit
 const SCHULUNG_MAX = 3;
 // Extras: einmal kaufen, wirken dauerhaft
 const EXTRAS = {
@@ -260,8 +344,18 @@ const EXTRAS = {
   musik:    {name:'Livemusik am Abend',        ab:6,kosten:16000,text:'Freizeit +7 %'},
   spa:      {name:'Massage und Wellness',      ab:7,kosten:30000,text:'Alle Gäste geben 4 % mehr aus'},
   kreuzfahrt:{name:'Kreuzfahrtschiffe legen an',ab:11,kosten:90000,text:'Belegung der Betten +4 %'},
-  feuerwerk:{name:'Feuerwerk am Abend',       ab:12,kosten:150000,text:'Alle Gäste geben 5 % mehr aus'}
+  feuerwerk:{name:'Feuerwerk am Abend',       ab:12,kosten:150000,text:'Alle Gäste geben 5 % mehr aus'},
+  bootstour:{name:'Bootstouren um die Insel',ab:13,kosten:75000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  kochschule:{name:'Kochschule für Gäste',ab:15,kosten:150000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  regatta:{name:'Jährliche Segelregatta',ab:16,kosten:225000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  nachtmarkt:{name:'Nachtmarkt am Hafen',ab:17,kosten:300000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  openair:{name:'Freiluftkino',ab:19,kosten:450000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  sternwarte:{name:'Nächte an der Sternwarte',ab:20,kosten:600000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  reitweg:{name:'Ausritte am Strand',ab:21,kosten:750000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  inselradio:{name:'Eigenes Inselradio',ab:23,kosten:1125000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'},
+  traumziel:{name:'Auszeichnung „Traumziel des Jahres“',ab:24,kosten:1750000,plus:.03,text:'Alle Gäste geben 3 % mehr aus'}
 };
+for (const x in EXTRAS) EXTRAS[x].kosten=teuer(EXTRAS[x].kosten);
 const team = (s,r) => s.team&&s.team[r]||{n:0,st:1};
 const kraft = (s,r,q=team(s,r)) => PERSONAL[r].w*q.n*(1+.35*(q.st-1));
 const lohn = (r,q) => PERSONAL[r].lohn*q.n*(1+.2*(q.st-1));
@@ -271,7 +365,8 @@ const schulpreis = (s,r) => { const q=team(s,r); return Math.round(PERSONAL[r].k
 const kopfzahl = s => { let n=0; for (const r in s.team||{}) n+=s.team[r].n; return n; };
 const hat = (s,x) => s.extra&&s.extra[x]?1:0;
 const kasseMin = s => KASSE_MIN*(1+kraft(s,'leitung'));
-const LEVEL = [0,500,1800,5000,12000,26000,52000,95000,170000,300000,500000,800000];
+const LEVEL = [0,500,1800,5000,12000,26000,52000,95000,170000,300000,500000,800000,
+  1300000,2100000,3100000,4300000,5800000,7600000,9800000,12400000,15400000,18800000,22800000,27500000];
 const ZIELE = [
   {t:'Baut eine zweite Strandhütte', lohn:150, f:s=>anzahl(s,'huette')>=2},
   {t:'Baut eine Eisdiele',           lohn:200, f:s=>anzahl(s,'eis')>=1},
@@ -307,7 +402,21 @@ const ZIELE = [
   {t:'Gebt einem Gebäude einen eigenen Namen', lohn:300,f:s=>alle(s).some(b=>b.n)},
   {t:'Baut 3 Mal gemeinsam aus (Minispiel)', lohn:3000,f:s=>(s.stat.spiele||0)>=3},
   {t:'Bringt eine Unterkunft auf Stufe 8', lohn:20000,f:s=>alle(s).some(b=>b.s>=8)},
-  {t:'Gestaltet einen Anbau mit 8 Teilen', lohn:15000,f:s=>alle(s).some(b=>b.a&&b.a.m.length>=8)}
+  {t:'Gestaltet einen Anbau mit 8 Teilen', lohn:15000,f:s=>alle(s).some(b=>b.a&&b.a.m.length>=8)},
+  {t:'Stellt 200 Stück Baumaterial her', lohn:6000, f:s=>(s.stat.her||0)>=200},
+  {t:'Pflanzt 15 Bäume neu',         lohn:5000, f:s=>(s.stat.gepflanzt||0)>=15},
+  {t:'Liefert 10 Fähraufträge',      lohn:15000,f:s=>(s.stat.fracht||0)>=10},
+  {t:'Bringt ein Hotel auf Stufe 6', lohn:30000,f:s=>alle(s).some(b=>b.t==='hotel'&&b.s>=6)},
+  {t:'Baut euer Lagerhaus voll aus', lohn:30000,f:s=>alle(s).some(b=>b.t==='lagerhaus'&&b.s>=5)},
+  {t:'Stellt 1.500 Stück Baumaterial her', lohn:60000, f:s=>(s.stat.her||0)>=1500},
+  {t:'Baut das Palmenhaus',          lohn:120000,f:s=>anzahl(s,'palmenhaus')>=1},
+  {t:'Begrüßt 300 Gäste',            lohn:150000,f:s=>werte(s).gaeste>=300},
+  {t:'Liefert 75 Fähraufträge',      lohn:200000,f:s=>(s.stat.fracht||0)>=75},
+  {t:'Baut das Großaquarium',        lohn:300000,f:s=>anzahl(s,'aquarium')>=1},
+  {t:'Bringt drei Ferienanlagen auf Stufe 8', lohn:500000,f:s=>alle(s).filter(b=>b.t==='anlage'&&b.s>=8).length>=3},
+  {t:'Stellt 10.000 Stück Baumaterial her', lohn:600000, f:s=>(s.stat.her||0)>=10000},
+  {t:'Baut den Himmelsturm',         lohn:900000,f:s=>anzahl(s,'himmelsturm')>=1},
+  {t:'Bringt den Himmelsturm auf Stufe 5', lohn:2500000,f:s=>alle(s).some(b=>b.t==='himmelsturm'&&b.s>=5)}
 ];
 const WARE = {eis:'Eis',cocktail:'Cocktail',pizza:'Pizza',handtuch:'Handtuch'};
 
@@ -365,7 +474,7 @@ function planbar(s,plan,a,b,m) { const k=a+','+b; if (!ganz(a)||!ganz(b)||a<-PMA
 // Prüft die ganze Fläche und sortiert sie von der Küste nach draußen
 function planOrdnen(s,f) { if (!Array.isArray(f)||f.length<PLAN_MIN||f.length>PLAN_MAX||new Set(f).size!==f.length||!f.every(k=>typeof k==='string'&&/^-?\d{1,2},-?\d{1,2}$/.test(k))) return null;
   const rest=new Set(f), da=new Set(), m=stegReihe(s); while (rest.size) { const n=[...rest].filter(k=>{ const [a,b]=k.split(',').map(Number); return planbar(s,da,a,b,m); }); if (!n.length) return null; for (const k of n) { da.add(k); rest.delete(k); } } return [...da]; }
-const landpreis = (s,n) => { let k=0, l=Object.keys(s.land).length; for (const q of stellen(s)) l+=q.f.length; for (let i=0;i<n;i++) k+=65*Math.pow(1.22,Math.max(0,l+i-70)/16); return Math.round(k/10)*10; };
+const landpreis = (s,n) => { let k=0, l=Object.keys(s.land).length; for (const q of stellen(s)) l+=q.f.length; for (let i=0;i<n;i++) k+=65*EINKAUF*Math.pow(1.22,Math.max(0,l+i-70)/16); return Math.round(k/10)*10; };
 // Strand liegt direkt an der Küste: nur verdichten und Leitungen legen, dafür viel billiger
 const strandplan = (s,f) => { const m=stegReihe(s), leer=new Set(); return Array.isArray(f)&&f.length>0&&f.length<=PLAN_MAX&&new Set(f).size===f.length&&f.every(k=>typeof k==='string'&&/^-?\d{1,2},-?\d{1,2}$/.test(k)&&planbar(s,leer,...k.split(',').map(Number),m))?f.slice():null; };
 const STRANDTEIL = .4;
@@ -378,7 +487,13 @@ function sichtLand(s,now) { const aus={}; for (const k in s.land) aus[k]=3; for 
 // Ungleichmäßige Startform; x = Land, Spalte 8 ist die Mitte (a=0), erste Zeile b=-6
 const START = ['....xx........','...xxxx.......','..xxxxxx......','..xxxxxxx.....','.xxxxxxxxx.xx.','.xxxxxxxxxxxx.','xxxxxxxxxxxx..','.xxx.xxxxxx...','..x..xxxxx....','......xxxx....'];
 // Alte Spielstände (quadratische 32-m-Grundstücke) in kleine Stücke mit natürlicher Küste umwandeln
-function wandle(s) {
+const wandle = s => waehrung(wandleAlt(s));
+// Version 17: Münzen sind knapp und nur noch für Importe da. Alte Inseln behalten genau ihre Kaufkraft und bekommen einen Materialvorrat
+function waehrung(s) {
+  if (!s||s.v!==4||!s.bauten||!s.stat||s.lager) return s; const kl=n=>Math.round((n||0)*EINKAUF);
+  s.lager=lagerVon(s); s.geld=kl(s.geld); for (const b of alle(s)) b.k=(b.k||0)*EINKAUF; if (s.std) s.std.n=kl(s.std.n); for (const q of stellen(s)) q.p=kl(q.p); return s;
+}
+function wandleAlt(s) {
   if (s&&s.v===3&&s.land&&s.bauten) return wandle4(s);
   if (!s||s.v!==2||!s.land||!s.bauten) return s;
   const alt=Object.keys(s.land), land={}; for (const k of alt) { const [a,b]=k.split(',').map(Number); for (let i=0;i<4;i++) for (let j=0;j<4;j++) land[(a*4+i)+','+(b*4+j)]=1; }
@@ -398,7 +513,7 @@ function wandle4(s) {
 }
 
 function neu(now, name) {
-  const s = {v:4, rev:0, name:name||'Unsere Ferieninsel', geld:1200, umsatz:0, land:{}, bauten:{}, nr:1, zeit:now, start:now, ziel:0, wunsch:null, wnr:1, stat:{wuensche:0,kosten:0}};
+  const s = {v:4, rev:0, name:name||'Unsere Ferieninsel', geld:120, umsatz:0, land:{}, bauten:{}, nr:1, zeit:now, start:now, ziel:0, wunsch:null, wnr:1, stat:{wuensche:0,kosten:0}, lager:{bretter:24,axt:12,saege:12,schaufel:12,spitzhacke:12}};
   START.forEach((q,j)=>[...q].forEach((c,i)=>{ if (c==='x') s.land[(i-7)+','+(j-6)]=1; }));
   const setze=(t,x,z,r)=>{ s.bauten['b'+s.nr++]={t,x,z,r:r||0,s:1,k:0,...(BAUTEN[t].raum?{m:[],wand:0,boden:0}:{})}; };
   setze('huette',-6,-4);
@@ -493,26 +608,29 @@ function werte(s,wt) {
   const sterne=Math.max(0,Math.min(5,teile.komfort+teile.essen+teile.spass+teile.deko-(1-netz.strom)*.8-(1-netz.wasser)*.8-netz.diesel*.3-(1-rein)*.8-(1-um)*.7-(1-sicher)*.3)), auslastung=Math.max(.15,Math.min(1,.3+.7*sterne/5+(P===0?.15-.02*sterne:P===2?-.2+.04*sterne:0)+kraft(s,'rezeption')+.03*hat(s,'shuttle')+.04*hat(s,'kreuzfahrt')+.01*stufeVon(s,'cartstation')+((s.ruf===undefined?50:s.ruf)-50)/1000+(flug?.06+.02*flug:0))), gaeste=Math.round(betten*auslastung);
   const f1=x=>Math.max(0,Math.min(1,x)), fak={zimmer:f1(teile.komfort/2),essen:f1(teile.essen),spass:f1(teile.spass/1.1),natur:f1(teile.deko/.9),sauber:rein,umwelt:um,strom:netz.strom,wasser:netz.wasser,sicher,
     ruhe:betten?still/betten*(1-netz.diesel*.3):1, preis:f1([1,.7,.35][P]+(sterne-2.5)*.1), wetter:f1(LAUNE_WETTER[wt]+.2*teile.essen)};
-  let zs=0, zg=0; for (const k in GEWICHT) { zs+=fak[k]*GEWICHT[k]; zg+=GEWICHT[k]; } const zuf=zs/zg, laune=(.6+.65*zuf)*PREISE[P].f*(1+.04*hat(s,'spa')+.05*hat(s,'feuerwerk'));   // Zufriedene Gäste geben mehr aus
-  let ein=0, aus=0, technik=netz.quellen.diesel*1.6, summe=0; const rate={}, ST=strassen(s), knapp=.4+.6*Math.min(netz.strom,netz.wasser);
+  let zs=0, zg=0; for (const k in GEWICHT) { zs+=fak[k]*GEWICHT[k]; zg+=GEWICHT[k]; } const zuf=zs/zg, laune=(.6+.65*zuf)*PREISE[P].f*(1+.04*hat(s,'spa')+.05*hat(s,'feuerwerk')+Object.keys(EXTRAS).reduce((n,x)=>n+(EXTRAS[x].plus||0)*hat(s,x),0));   // Zufriedene Gäste geben mehr aus
+  let ein=0, aus=0, technik=netz.quellen.diesel*1.6*GELD, summe=0; const rate={}, ST=strassen(s), knapp=.4+.6*Math.min(netz.strom,netz.wasser);
   for (const id in s.bauten) { const b=s.bauten[id], t=BAUTEN[b.t], k=kenn(b); let e=0;
     if (k.betten) e=k.betten*auslastung*k.preis*(1+komfort(b)/100*.6)*(1+.04*hat(s,'fruehstueck'))*(flug?1.05+.03*flug:1);
     else if (k.kap) { const q=t.kat==='essen'?1+kraft(s,'koch'):1; e=Math.min(k.kap*q, gaeste*k.kap/kapT[b.t])*k.preis*q*(1+komfort(b)/(t.kat==='spass'?400:1000)); }   // selbst eingerichtet: bis 10 % mehr, gute Ausrüstung bis 25 %
     if (e&&anStrasse(b,ST)) e*=1.1; if (b.t==='tauchen'||b.t==='pool') e*=.5+.5*um; e*=wetterFaktor(b.t,wt)*(BEDARF[b.t]?knapp:1)*laune;
     ein+=e; if (t.kat==='technik') { technik+=k.unterhalt; rate[id]=0; } else { aus+=k.unterhalt; summe+=rate[id]=Math.max(0,e-k.unterhalt); } }
   technik*=1-kraft(s,'technik'); const lo=loehne(s); technik=(technik+lo)*(1-.04*stufeVon(s,'verwaltung'));
-  aus+=technik; if (summe>0) { const f=Math.max(0,1-technik/summe); for (const id in rate) rate[id]*=f; }   // Technik und Löhne tragen alle gemeinsam
+  aus+=technik; if (summe>0) { const f=Math.max(0,1-technik/summe); for (const id in rate) rate[id]*=f; }
+  // Je größer die Insel, desto langsamer wachsen die Einnahmen
+  { let g=0; for (const id in rate) g+=rate[id]; if (g>2) { const f=Math.pow(g/2,-.38); for (const id in rate) rate[id]*=f; if (ein>aus) ein=aus+(ein-aus)*f; } }   // Technik und Löhne tragen alle gemeinsam
   return {betten,gaeste,sterne,teile,auslastung,ein,aus,gewinn:ein-aus,rate,netz,wetter:wt,fak,zuf,preis:P,lohn:lo,entsorgung:entsorgung(s)};
 }
 const level = s => { let l=1; while (l<LEVEL.length && s.umsatz>=LEVEL[l]) l++; return l; };
-const stufenpreis = b => Math.round(BAUTEN[b.t].kosten*.65*Math.pow(1.5,b.s-1)/10)*10;
+// Inselpunkte für einen Ausbau
+const stufenpunkte = b => Math.round(BAUTEN[b.t].punkte*.65*Math.pow(1.5,b.s-1)/10)*10;
 const maxStufe = b => BAUTEN[b.t].max||(BAUTEN[b.t].kat==='schlafen'||b.t==='zuhause'?MAXHAUS:MAXSTUFE);
-const moebelpreis = (b,t) => Math.round(MOEBEL[t].kosten*(BAUTEN[b.t].mf||1));
+const moebelpreis = (b,t) => Math.max(1,Math.round(MOEBEL[t].kosten*(BAUTEN[b.t].mf||1)*EINKAUF));
 /* ---------- Innenräume ---------- */
 // Geschosse, Anbauten und Betten hängen an der Stufe. e = Seitenflügel in Zellen (je 3 m mehr Innenraum)
 const GESCHOSSE = {huette:s=>s>=3?2:1, haus:s=>s>=6?3:s>=2?2:1, hotel:s=>Math.min(6,1+s), anlage:s=>1+Math.min(3,Math.ceil(s/2)), zuhause:s=>s>=5?3:s>=2?2:1, restaurant:s=>s>=3?2:1, tauchen:s=>s>=3?2:1, verwaltung:s=>s>=3?2:1, klinik:s=>s>=3?2:1};
 const geschosse = b => GESCHOSSE[b.t]?GESCHOSSE[b.t](b.s):1;
-const GERLAUBT = {huette:'wbk',haus:'wbk',hotel:'wbkg',anlage:'wbkg',zuhause:'wbko',eis:'gbk',bar:'gbk',restaurant:'gbk',tauchen:'ab',verwaltung:'obk',cartstation:'tbo',klinik:'pbo',rettung:'pba',wasserwerk:'tbo',klaerwerk:'tbo',muellwerk:'tbok',recycling:'tbok',flughafen:'ogbk'};
+const GERLAUBT = {huette:'wbk',haus:'wbk',hotel:'wbkg',anlage:'wbkg',zuhause:'wbko',eis:'gbk',bar:'gbk',restaurant:'gbk',tauchen:'ab',verwaltung:'obk',cartstation:'tbo',klinik:'pbo',rettung:'pba',wasserwerk:'tbo',klaerwerk:'tbo',muellwerk:'tbok',recycling:'tbok',saegewerk:'tbok',glashuette:'tbok',ziegelei:'tbok',steinmetz:'tbok',tischlerei:'tbok',schmelze:'tbok',lagerhaus:'tbok',werkstatt:'tbok',flughafen:'ogbk'};
 // Passt dieses Möbel zu diesem Gebäude? Eine Tauchschule bekommt Ausrüstung, ein Hotel Betten
 const passt = (b,t,et) => { const g=MOEBEL[t].g; return et===-1?g.includes('x'):g==='*'||[...GERLAUBT[b.t]||''].some(c=>g.includes(c)); };
 const GBODEN = ['Rasen','Holzdeck','Pflaster','Sand','Kies'];
@@ -730,16 +848,66 @@ function abrechnen(s, now) { if (now<=s.zeit) return; const k=kassen(s,now); for
 const kasse = (s,id,now) => Math.floor(kassen(s,now)[id]||0);
 
 // Wie viel ihr in einer vollen Stunde höchstens einsammeln könnt, je Insellevel
-const STUNDE = [1800,3500,6000,10000,17000,27000,42000,62000,90000,125000,165000,210000];
+const STUNDE = [1800,3500,6000,10000,17000,27000,42000,62000,90000,125000,165000,210000,240000,270000,300000,335000,370000,410000,450000,495000,540000,590000,640000,700000].map(n=>Math.round(Math.pow(n,.75)*.026)*10);
 const stundenlimit = s => STUNDE[level(s)-1];
 function stundeRest(s,now) { const h=Math.floor(now/3600000); if (!s.std||s.std.h!==h) s.std={h,n:0}; return Math.max(0,stundenlimit(s)-s.std.n); }
 const stunde = (s,now) => { const h=Math.floor(now/3600000), n=s.std&&s.std.h===h?s.std.n:0; return {n,max:stundenlimit(s),rest:Math.max(0,stundenlimit(s)-n),bis:(h+1)*3600000}; };
 const volleStunde = now => 'Mehr könnt ihr in dieser Stunde nicht einsammeln. Weiter geht es in '+Math.max(1,Math.ceil((3600000-now%3600000)/60000))+' Minuten';
 const RABATT_MAX = 30, MOEBEL_MAX = 220, NAME_MAX = 20, SCHILDER = [['Dunkelblau','#24465a','#fff4d8'],['Holz','#6d4a2c','#fff1d6'],['Weiß','#f4f1ea','#2b4a5c'],['Koralle','#b9523f','#fff6ea'],['Grün','#33594a','#fdf3d2'],['Schwarz','#22272b','#f0c96a']];
-const FEED_ABSTAND = 75000, FEED_MAX = 20, FRIST = 600000, ruf = s => s.ruf===undefined?50:s.ruf, gutscheinpreis = s => 15+level(s)*15;
+const FEED_ABSTAND = 75000, FEED_MAX = 20, FRIST = 600000, ruf = s => s.ruf===undefined?50:s.ruf, gutscheinpreis = s => 2+level(s)*2;
 const FEED_NAMEN = ['Lena','Jonas','Mia','Ben','Emma','Paul','Sofia','Noah','Clara','Luis','Ida','Emil','Marta','Oskar','Yara','Theo','Nele','Can','Ella','Milo'];
-for (const z of ZIELE) z.lohn=Math.round(z.lohn*.7/10)*10;   // Belohnungen nach Schwierigkeit
-const nein = f => ({ok:false,fehler:f});
+for (const L of [FIRMEN,ANREIZE]) for (const k in L) L[k].kosten=teuer(L[k].kosten);
+for (const z of ZIELE) z.lohn=Math.max(10,Math.round(z.lohn*.7*GELD/10)*10);   // Belohnungen nach Schwierigkeit
+const nein = f => ({ok:false,fehler:f}), PUNKT = 4;
+const ausbauMaterial = (b,rabatt=0) => { const M=material(b.t,b.s+1); for (const k in M) M[k]=Math.ceil(M[k]*(1-rabatt/100)-1e-9); return M; };
+const anbauMaterial = b => { const n=b.a?b.a.n:ANBAU_START; return {bretter:24*n,quader:16*n,parkett:8*n}; };
+// Einkauf auf dem Festland: Preise folgen dem Stundenlimit, damit Importe immer etwas Besonderes bleiben
+const IMPORT_MAX = 40, IMPORT_DAUER = 1200000, WERT = {stamm:1.2,sand:1,lehm:1,stein:1.4,erz:2,axt:.5,saege:.7,schaufel:.5,spitzhacke:.7,bretter:2,glas:3,ziegel:2.6,quader:3.4,parkett:4,stahl:7,fenster:10};
+const importPreis = (s,k) => Math.max(1,Math.round(WERT[k]*STUNDE[level(s)-1]/100));
+const schlaege = n => Math.max(1,Math.ceil(n/SCHLAG));
+/* ---------- Lager, Abbau und Werke ---------- */
+const lagerMax = s => 120+120*stufeVon(s,'lagerhaus');
+// Inseln von früher bekommen einen Vorrat, damit sie gleich weiterbauen können
+const lagerVon = s => { if (s.lager) return s.lager; const o={}, l=level(s); for (const k in STOFFE) if (STOFFE[k].ab<=l) o[k]=STOFFE[k].wz?48:Math.min(120,40+l*7); return o; };
+const stoffFehlt = (s,M) => { const L=lagerVon(s), o={}; for (const k in M) if ((L[k]||0)<M[k]) o[k]=M[k]-(L[k]||0); return o; };
+const stoffText = M => Object.keys(M).map(k=>STOFFE[k].wz?STOFFE[k].name+' für '+M[k]+(M[k]===1?' Einsatz':' Einsätze'):M[k]+' '+(M[k]===1?STOFFE[k].eins:STOFFE[k].name)).join(', ');
+const bekannt = M => Object.keys(M).length>0;
+function stoffWeg(s,M) { s.lager={...lagerVon(s)}; for (const k in M) s.lager[k]=(s.lager[k]||0)-M[k]; }
+function stoffRein(s,k,n) { s.lager={...lagerVon(s)}; const g=Math.max(0,Math.min(n,lagerMax(s)-(s.lager[k]||0))); s.lager[k]=(s.lager[k]||0)+g; return g; }
+// Gruben und Forst
+const grubeMax = b => 40+20*(b.s-1), grubeTakt = b => 3600000/(GRUBEN[b.t].h*(1+.35*(b.s-1)));
+const grubeDa = (b,now) => Math.max(0,Math.min(grubeMax(b),Math.floor((now-(b.z0||now))/grubeTakt(b)+1e-6)));
+const forstMenge = b => 14+6*(b.s-1), forstReif = (b,now) => b.z0?Math.max(0,Math.min(1,(now-b.z0)/(FORST_MIN*60000))):-1, forstAxt = b => Math.ceil(forstMenge(b)/BAUM_STAMM), forstSchaufel = b => 2+b.s;
+// Werke: Aufträge laufen nacheinander, b.w = [{r,bis}]
+const werkPlatz = b => 3+b.s, werkDauer = (b,r) => Math.round(REZEPTE[r].min*60000/(1+.18*(b.s-1))), rezepteVon = t => Object.keys(REZEPTE).filter(r=>REZEPTE[r].werk===t);
+const werkFertig = (b,now) => (b.w||[]).filter(q=>q.bis<=now);
+/* Wilde Bäume, Büsche, Blumen und Felsen: allein aus dem Ort berechnet. s.natur merkt sich, was gefällt (0) oder neu gepflanzt wurde (Zeit) */
+const wh = (x,z,k) => { let q=Math.imul(x*7349+z*9151+k*3571,1274126177); q^=q>>>15; q=Math.imul(q,668265263); q^=q>>>13; return (q>>>0)/4294967296; };
+const wr = (x,z) => { const h=(a,b)=>{ const s=Math.sin(a*127.1+b*311.7)*43758.5453; return s-Math.floor(s); }, i=Math.floor(x), j=Math.floor(z), f=x-i, g=z-j, u=f*f*(3-2*f), v=g*g*(3-2*g); return (h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v; };
+const wildDichte = s => Math.min(1,144/Object.keys(s.land).length);
+function wildArt(s,bel,x,z,dicht) {
+  if (bel.has(x+','+z)||!s.land[parzelle(x,z)]) return null; const frei=r=>{ for (let i=-r;i<=r;i++) for (let j=-r;j<=r;j++) if (bel.has((x+i)+','+(z+j))) return false; return true; };
+  const n=s.natur&&s.natur[x+','+z]; if (n!==undefined&&n!==-1) return frei(1)?'baum':null;   // gefällt oder gepflanzt: hier bleibt ein Baumplatz
+  const w=wr(x*.13+4,z*.13+8), p=wh(x,z,3)/(dicht||wildDichte(s)), hain=w>.6;
+  if (p<(hain?.2:.007)&&frei(2)) return 'baum'; if (p<(hain?.34:.014)&&frei(1)) return 'busch'; if (p<(hain?.42:w<.36?.15:.035)) return 'blume'; if (p<(hain?.44:.041)) return n===-1?null:'stein'; return null;
+}
+// 0 = nur der Stumpf, 1 = ausgewachsen
+const baumReif = (s,x,z,now) => { const n=s.natur&&s.natur[x+','+z]; return n===undefined?1:n===0?0:Math.max(.02,Math.min(1,(now-n)/(BAUM_MIN*60000))); };
+// Fähraufträge: drei Plätze, jeder Auftrag folgt aus seiner Nummer
+const FRACHT_WARTE = 1200000, FRACHT_ORTE = ['Hafenbaustelle','Nachbarinsel','Bootswerft','Fischerdorf','Leuchtturmverein','Inselschule','Seebad','Handelskontor'];
+function frachtNeu(s,nr,ab) { const l=level(s), h=q=>mische((nr*7919+q*104729+17)|0), K=Object.keys(REZEPTE).filter(k=>STOFFE[k].ab<=l&&!STOFFE[k].wz), m={}, n=l>=4&&h(1)>.45?2:1; for (let i=0;i<n;i++) { const k=K[Math.floor(h(2+i)*K.length)]; m[k]=Math.round((8+Math.min(l,16)*1.6)*(.7+h(5+i)*.7)/(k==='fenster'||k==='stahl'?1.6:1)); }
+  const menge=Object.keys(m).reduce((a,k)=>a+m[k]*REZEPTE[k].min/REZEPTE[k].n,0)/((8+Math.min(l,16)*1.6)*1.4); return {nr,m,ab,ort:Math.floor(h(9)*FRACHT_ORTE.length),lohn:Math.round(STUNDE[l-1]*.1*(.55+.45*Math.min(2.2,menge)))}; }
+const fracht = s => s.fracht||[1,2,3].map(n=>frachtNeu(s,n,0));
+// Böden und Wände brauchen Material
+const BODENSTOFF = ['bretter','bretter','bretter','ziegel','parkett',null,'ziegel','quader'], WANDSTOFF = s => level(s)<3?'bretter':'ziegel';
+const bodenMaterial = (s,n,boden) => { const k=BODENSTOFF[boden]; return k&&n>0&&STOFFE[k].ab<=level(s)?{[k]:Math.ceil(n/8)}:{}; };
+const wandMaterial = (s,n,art) => art===1?{[WANDSTOFF(s)]:Math.ceil(n/2)}:{};
+function bodenZahl(q,boden,L) { let n=0; const eins=(x,z)=>{ if (zellStil(q,x,z)%10!==boden) n++; }; if (L) for (const c of L) eins(c[0],c[1]); else for (let x=0;x<q.W;x++) for (let z=0;z<q.D;z++) eins(x,z); return n; }
+// Der nächste sinnvolle Schritt in der Baustoffkette, solange er noch nie getan wurde
+function tipp(s) {
+  const l=level(s), da=t=>anzahl(s,t)>0, st=s.stat;
+  for (const [a,ok,t] of [[1,da('werkstatt'),'Baut eine Werkzeugschmiede (Bauen → Werke)'],[1,da('saegewerk'),'Baut ein Sägewerk (Bauen → Werke)'],[1,(st.baum||0)>0||da('forst'),'Tippt auf einen Baum und fällt ihn'],[1,(st.her||0)>0||(st.saegt||0)>0,'Tippt auf das Sägewerk und sägt Bretter'],[2,da('sandgrube'),'Baut eine Sandgrube für Glas'],[2,da('glashuette'),'Baut eine Glashütte'],[2,da('forst'),'Legt einen Forst an, damit Holz nachwächst'],[3,da('lehmgrube'),'Baut eine Lehmgrube für Ziegel'],[3,da('ziegelei'),'Baut eine Ziegelei'],[3,da('lagerhaus'),'Baut ein Lagerhaus'],[4,da('steinbruch'),'Eröffnet einen Steinbruch'],[4,da('steinmetz'),'Baut einen Steinmetz'],[4,da('tischlerei'),'Baut eine Tischlerei für Parkett'],[5,da('erzmine'),'Baut eine Erzmine'],[5,da('schmelze'),'Baut ein Stahlwerk']]) if (l>=a&&!ok) return t; return null;
+}
 // Einzige Stelle, an der sich der Spielstand ändert
 function apply(s, a, now) {
   if (!a||typeof a!=='object') return nein('Unbekannte Aktion');
@@ -747,26 +915,28 @@ function apply(s, a, now) {
   const zahle=k=>{ if (s.geld<k) return false; s.geld-=k; s.stat.kosten+=k; return true; };
   const arm=k=>nein('Dafür fehlen euch noch '+(k-s.geld).toLocaleString('de-DE')+' Münzen');
   const vor=()=>abrechnen(s,now);
+  const fehltWz=M=>{ const F=stoffFehlt(s,M), k=Object.keys(F)[0]; return k?nein('Dafür braucht ihr eine '+STOFFE[k].name+' (noch '+F[k]+(F[k]===1?' Einsatz':' Einsätze')+'). Stellt sie in der Werkzeugschmiede her'):null; };
+  const fehltMat=M=>{ const F=stoffFehlt(s,M); return bekannt(F)?nein('Es fehlt Material: '+stoffText(F)):null; };
   switch (a.a) {
   case 'bauen': {
     if (!eigen(BAUTEN,a.t)) return nein('Unbekanntes Gebäude'); const t=BAUTEN[a.t];
     if (level(s)<t.ab) return nein('Erst ab Insellevel '+t.ab); const v=a.v||0,f=a.f||0; if (!stilOk(a.t,v,f)) return nein('Diese Bauart gibt es nicht'); if (!stilFrei(s,a.t,v,f)) return nein(GESPERRT); if (t.nur&&anzahl(s,a.t)>=t.nur) return nein(t.nur>1?'Mehr als '+t.nur+' davon gehen nicht':'Das habt ihr schon'); if (!platzFrei(s,a.t,a.x,a.z,a.r)) return nein(t.strand?'Das geht nur am Strand':'Hier ist kein Platz');
-    if (s.geld<t.kosten) return arm(t.kosten); vor(); zahle(t.kosten);
-    e.id='b'+s.nr++; s.bauten[e.id]={t:a.t,x:a.x,z:a.z,r:a.r,s:1,k:0,v,f,...(t.raum?{m:[],wand:0,boden:0,must:0}:{})}; e.text=t.name+' gebaut'; break; }
+    const M=material(a.t,1), F0=fehltMat(M); if (F0) return F0; vor(); if (bekannt(M)) stoffWeg(s,M); s.umsatz+=Math.round(t.punkte*.4);
+    e.id='b'+s.nr++; s.bauten[e.id]={t:a.t,x:a.x,z:a.z,r:a.r,s:1,k:0,v,f,...(t.raum?{m:[],wand:0,boden:0,must:0}:{}),...(GRUBEN[a.t]||a.t==='forst'?{z0:now}:{})}; e.text=t.name+' gebaut'; break; }
   case 'stil': if (!b) return nein('Gebäude nicht gefunden'); if (!stilOk(b.t,a.v,a.f)) return nein('Diese Bauart gibt es nicht'); if (!stilFrei(s,b.t,a.v,a.f,b)) return nein(GESPERRT); b.v=a.v; b.f=a.f; e.id=a.id; break;
   case 'versetzen': if (!b) return nein('Gebäude nicht gefunden'); if (!platzFrei(s,b.t,a.x,a.z,a.r,a.id,null,b.e||0,b.a?b.a.n:0)) return nein(T.strand?'Das geht nur am Strand':'Hier ist kein Platz'); b.x=a.x;b.z=a.z;b.r=a.r; break;
   case 'abreissen': if (!b) return nein('Gebäude nicht gefunden'); if (T.betten&&alle(s).filter(q=>BAUTEN[q.t].betten).length<2) return nein('Eine Unterkunft braucht ihr mindestens');
-    vor(); { let w=T.kosten; for (let i=1;i<b.s;i++) w+=stufenpreis({t:b.t,s:i}); e.betrag=Math.floor(w/2)+Math.floor(b.k); s.geld+=e.betrag; } delete s.bauten[a.id]; e.text=T.name+' abgerissen'; break;
+    vor(); { const o={}; for (let i=1;i<=b.s;i++) { const M=material(b.t,i); for (const k in M) if (!STOFFE[k].wz) o[k]=(o[k]||0)+M[k]/2; } for (const k in o) { o[k]=stoffRein(s,k,Math.floor(o[k])); if (!o[k]) delete o[k]; } e.betrag=Math.floor(b.k); s.geld+=e.betrag; if (bekannt(o)) e.zurueck=stoffText(o); } delete s.bauten[a.id]; e.text=T.name+' abgerissen'+(e.zurueck?'. Zurück: '+e.zurueck:''); break;
   case 'ausbauen': { if (!b) return nein('Gebäude nicht gefunden'); if (b.s>=maxStufe(b)) return nein('Schon auf der höchsten Stufe'); if (a.rabatt!==undefined&&!(ganz(a.rabatt)&&a.rabatt>=0&&a.rabatt<=RABATT_MAX)) return nein('Ungültiger Rabatt');
-    const k=Math.round(stufenpreis(b)*(1-(a.rabatt||0)/100)), g=waechst(b)?wachse(s,a.id,1,0):null; if (waechst(b)&&!g) return nein('Das Haus wird breiter und braucht daneben einen freien Streifen. Versetzt es oder macht Platz'); if (s.geld<k) return arm(k); vor(); zahle(k); const F=geschosse(b); b.s++;
+    const g=waechst(b)?wachse(s,a.id,1,0):null; if (waechst(b)&&!g) return nein('Das Haus wird breiter und braucht daneben einen freien Streifen. Versetzt es oder macht Platz'); const M=ausbauMaterial(b,a.rabatt||0), F0=fehltMat(M); if (F0) return F0; const da=GRUBEN[b.t]?grubeDa(b,now):0; vor(); if (bekannt(M)) stoffWeg(s,M); s.umsatz+=Math.round(stufenpunkte(b)*.4); const F=geschosse(b); b.s++; if (GRUBEN[b.t]) b.z0=now-da*grubeTakt(b);
     if (g) { const W0=innen(b)?innen(b).W:0; b.x=g.x; b.z=g.z; b.e=g.e; if (W0) for (let i=0;i<geschosse(b);i++) { const H=halter(b,i), T=treppe(b); if (H&&H.g) fluegelWand(H.g.w,H.m,W0,GRUND[b.t].g[1],T?[treppenRechteck(T)]:[]); } }
-    if (b.g&&geschosse(b)>1&&!b.tr) b.tr=treppeSuche(innen({...b,tr:0}))||0; if (b.g||b.og) bettenFuellen(b); if (a.rabatt) { s.stat.spiele=(s.stat.spiele||0)+1; e.gespart=stufenpreis({t:b.t,s:b.s-1})-k; }
+    if (b.g&&geschosse(b)>1&&!b.tr) b.tr=treppeSuche(innen({...b,tr:0}))||0; if (b.g||b.og) bettenFuellen(b); if (a.rabatt) { s.stat.spiele=(s.stat.spiele||0)+1; const V=material(b.t,b.s), sp={}; for (const k in V) if (V[k]>M[k]) sp[k]=V[k]-M[k]; if (bekannt(sp)) e.gespart=stoffText(sp); }
     e.id=a.id; e.text=(b.n||T.name)+' ist jetzt Stufe '+b.s+(geschosse(b)>F?' und hat ein Stockwerk mehr':g?' und hat einen neuen Flügel':''); break; }
   // Ab der höchsten Stufe: eigener Außenbereich vor dem Haus
-  case 'anbau': { if (!b||maxStufe(b)<MAXHAUS) return nein('Hier geht kein Anbau'); if (b.s<MAXHAUS) return nein('Einen eigenen Anbau gibt es ab Stufe '+MAXHAUS); const n=b.a?b.a.n+1:ANBAU_START; if (n>ANBAU_MAX) return nein('Größer geht es nicht'); const k=anbaupreis(b), g=wachse(s,a.id,0,b.a?1:ANBAU_START); if (!g) return nein('Vor dem Haus ist nicht genug Platz frei'); if (s.geld<k) return arm(k); vor(); zahle(k); const neu_=!b.a; b.x=g.x; b.z=g.z; b.a={n,m:b.a?b.a.m:[],boden:b.a?b.a.boden:0}; e.id=a.id; e.text=neu_?'Der Anbau ist bereit. Jetzt könnt ihr ihn gestalten':'Der Anbau ist jetzt größer'; break; }
+  case 'anbau': { if (!b||maxStufe(b)<MAXHAUS) return nein('Hier geht kein Anbau'); if (b.s<MAXHAUS) return nein('Einen eigenen Anbau gibt es ab Stufe '+MAXHAUS); const n=b.a?b.a.n+1:ANBAU_START; if (n>ANBAU_MAX) return nein('Größer geht es nicht'); const g=wachse(s,a.id,0,b.a?1:ANBAU_START); if (!g) return nein('Vor dem Haus ist nicht genug Platz frei'); const M=anbauMaterial(b), F0=fehltMat(M); if (F0) return F0; vor(); stoffWeg(s,M); const neu_=!b.a; b.x=g.x; b.z=g.z; b.a={n,m:b.a?b.a.m:[],boden:b.a?b.a.boden:0}; e.id=a.id; e.text=neu_?'Der Anbau ist bereit. Jetzt könnt ihr ihn gestalten':'Der Anbau ist jetzt größer'; break; }
   case 'schild': { if (!b||T.kat==='deko') return nein('Hier passt kein Schild hin'); const n=String(a.n||'').replace(/[<>&"]/g,'').trim().slice(0,NAME_MAX); if (!ganz(a.f)||!SCHILDER[a.f]) return nein('Ungültige Farbe'); if (n) { b.n=n; b.nf=a.f; } else { delete b.n; delete b.nf; } e.id=a.id; break; }
-  case 'abholen': { if (!b) return nein('Gebäude nicht gefunden'); vor(); if (Math.floor(b.k)<1) return nein('Noch nichts in der Kasse'); const g=Math.min(Math.floor(b.k),stundeRest(s,now)); if (g<1) return nein(volleStunde(now)); b.k-=g; s.geld+=g; s.umsatz+=g; s.std.n+=g; e.betrag=g; e.id=a.id; break; }
-  case 'alles': { vor(); let g=0, rest=stundeRest(s,now), da=0; for (const q of alle(s)) { const v=Math.min(Math.floor(q.k),rest); da+=Math.floor(q.k); q.k-=v; g+=v; rest-=v; } if (!da) return nein('Noch nichts in den Kassen'); if (!g) return nein(volleStunde(now)); s.geld+=g; s.umsatz+=g; s.std.n+=g; e.betrag=g; if (!rest) e.voll=1; break; }
+  case 'abholen': { if (!b) return nein('Gebäude nicht gefunden'); vor(); if (Math.floor(b.k)<1) return nein('Noch nichts in der Kasse'); const g=Math.min(Math.floor(b.k),stundeRest(s,now)); if (g<1) return nein(volleStunde(now)); b.k-=g; s.geld+=g; s.umsatz+=g*PUNKT; s.std.n+=g; e.betrag=g; e.id=a.id; break; }
+  case 'alles': { vor(); let g=0, rest=stundeRest(s,now), da=0; for (const q of alle(s)) { const v=Math.min(Math.floor(q.k),rest); da+=Math.floor(q.k); q.k-=v; g+=v; rest-=v; } if (!da) return nein('Noch nichts in den Kassen'); if (!g) return nein(volleStunde(now)); s.geld+=g; s.umsatz+=g*PUNKT; s.std.n+=g; e.betrag=g; if (!rest) e.voll=1; break; }
   case 'firma': { const F=eigen(FIRMEN,a.f)&&FIRMEN[a.f]; if (!F) return nein('Diese Firma gibt es nicht'); if (s.firmen&&s.firmen[a.f]) return nein('Diese Firma ist schon da'); const p=standort(s).summe; if (p<F.ruf) return nein(F.name+' kommt erst ab '+F.ruf+' Standortpunkten'); if (s.geld<F.kosten) return arm(F.kosten); vor(); zahle(F.kosten); s.firmen=s.firmen||{}; s.firmen[a.f]=1; e.text=F.name+' zieht auf eure Insel'; break; }
   case 'anreiz': { const X=eigen(ANREIZE,a.x)&&ANREIZE[a.x]; if (!X) return nein('Das gibt es nicht'); if (s.anreiz&&s.anreiz[a.x]) return nein('Das habt ihr schon'); if (s.geld<X.kosten) return arm(X.kosten); vor(); zahle(X.kosten); s.anreiz=s.anreiz||{}; s.anreiz[a.x]=1; e.text=X.name+': +'+X.punkte+' Standortpunkte'; break; }
   case 'planen': { if (stellen(s).length>=STELLEN_MAX) return nein('Mehr als '+STELLEN_MAX+' Baustellen gleichzeitig gehen nicht'); const f=a.st?strandplan(s,a.f):planOrdnen(s,a.f); if (!f) return nein(a.st?'Hier ist kein Strand':'Diese Fläche geht nicht'); const p=Math.round(landpreis(s,f.length)*(a.st?STRANDTEIL:1)/10)*10, k=vermessung(p); if (s.geld<k) return arm(k); vor(); zahle(k); s.stellen=stellen(s); s.snr=(s.snr||0)+1; s.stellen.push({id:s.snr,f,ph:a.st?1:0,fa:null,von:0,bis:0,p,...(a.st?{st:1}:{})}); e.id=s.snr; e.text=(a.st?'Strand abgesteckt: ':'Neue Fläche vermessen: ')+(f.length*64)+' m²'; break; }
@@ -778,6 +948,7 @@ function apply(s, a, now) {
   // Alle Räume eines Geschosses einrichten (kauf) und im gewählten Stil gestalten
   case 'zimmerstil': { const et=a.et||0, z=ganz(a.st)&&ZSTILE[a.st], q=b&&innen(b,et); if (!q||q.garten||!z) return nein('Ungültige Auswahl'); if (level(s)<AB.zstile[a.st]&&!(a.kauf&&q.wand===z.wand&&q.boden===z.boden&&q.must===z.must)) return nein(GESPERRT);
     if (a.kauf) { const p=paket(b,level(s),et); if (!p.neu.length) return nein('Hier ist schon alles eingerichtet'); if (s.geld<p.kosten) return arm(p.kosten); vor(); zahle(p.kosten); eigenerGrund(b,et).m.push(...p.neu.map(m=>({...m,v:0,f:0}))); }
+    { const M=bodenMaterial(s,bodenZahl(q,z.boden,null)-[...Array(q.W*q.D).keys()].filter(i=>zellStil(q,i%q.W,Math.floor(i/q.W))%10===3&&z.boden!==3).length,z.boden), F0=fehltMat(M); if (F0) return F0; if (bekannt(M)) stoffWeg(s,M); }
     const H=eigenerGrund(b,et); for (const k in H.g.c) H.g.c[k]=z.wand*100+z.must*10+(H.g.c[k]%10===3?3:z.boden);   // Fliesen bleiben Fliesen
     H.wand=z.wand; H.must=z.must; H.boden=z.boden; for (const m of H.m) { m.v=z.v; m.f=z.f; } break; }
   // Einen Raum passend zu seiner Nutzung einrichten
@@ -788,7 +959,7 @@ function apply(s, a, now) {
   case 'wand': { const et=a.et||0, q=b&&innen(b,et); if (!q||q.garten||![0,1,2].includes(a.art)||!Array.isArray(a.e)||!a.e.length||a.e.length>40) return nein('Ungültige Auswahl'); for (const k of a.e) if (!kante(q,k)) return nein('Außenwände bleiben stehen'); const E=[...new Set(a.e)].filter(k=>a.art?q.w[k]!==a.art:q.w[k]);
     if (a.art===2&&E.some(k=>!q.w[k])) return nein('Für eine Tür braucht ihr erst eine Wand'); if (!E.length) return nein(a.art?'Hier steht das schon':'Hier ist keine Wand');
     if (a.art===1) { const G=q.m.filter(m=>schicht(m.t)!==2).map(fuss), Tr=[q.auf,q.ab].filter(Boolean).map(treppenRechteck); for (const k of E) { const [o,x,z]=kante(q,k), R=o==='v'?[x-.04,z,x+.04,z+1]:[x,z-.04,x+1,z+.04]; if (Tr.some(T=>trifft(T,R,.05))) return nein('Hier ist die Treppe'); if (G.some(m=>o==='v'?x>m[0]+.01&&x<m[2]-.01&&trifft(m,R):z>m[1]+.01&&z<m[3]-.01&&trifft(m,R))) return nein('Da stehen Möbel im Weg'); } }
-    const p=a.art?E.length*wandpreis(b,a.art):0; if (s.geld<p) return arm(p); vor(); if (p) zahle(p); const H=eigenerGrund(b,et); for (const k of E) if (a.art) H.g.w[k]=a.art; else delete H.g.w[k];
+    const M=wandMaterial(s,E.length,a.art), F0=fehltMat(M); if (F0) return F0; vor(); if (bekannt(M)) stoffWeg(s,M); const H=eigenerGrund(b,et); for (const k of E) if (a.art) H.g.w[k]=a.art; else delete H.g.w[k];
     if (a.art!==1) { const n=innen(b,et); H.m=H.m.filter(m=>{ if (!MOEBEL[m.t].wand||wandHinter(n,fuss(m),m.r)!==null) return true; if (!m.s) s.geld+=Math.floor(moebelpreis(b,m.t)/2); return false; }); } e.id=a.id; break; }   // Bilder an einer eingerissenen Wand gehen zurück
   // Treppe an eine andere Stelle setzen
   case 'treppe': { if (!b||!innen(b)||geschosse(b)<2) return nein('Dieses Haus hat nur ein Geschoss'); const tr={x:a.x,z:a.z,r:a.r}, P=GRUND[b.t].g, W=P[0]+3*(b.e||0); if (!ganz(a.x)||!ganz(a.z)||![0,1].includes(a.r)||a.x<0||a.z<0||a.x+3>W||a.z>=P[1]) return nein('Hier passt die Treppe nicht hin'); const F=treppenFelder(tr); if ([F.an,F.aus].some(c=>c[0]<0||c[0]>=W)) return nein('Vor und hinter der Treppe muss ein Feld frei sein');
@@ -796,20 +967,44 @@ function apply(s, a, now) {
     eigenerGrund(b); b.tr=tr; break; }
   case 'raum': { const et=a.et||0, q=b&&innen(b,et); if (q&&q.garten) { if (!ganz(a.boden)||!GBODEN[a.boden]) return nein('Ungültige Auswahl'); b.a.boden=a.boden; break; }
     if (!q||![a.wand,a.boden,a.must||0].every(ganz)||!WAENDE[a.wand]||!BOEDEN[a.boden]||!MUSTER[a.must||0]) return nein('Ungültige Auswahl'); const st=a.wand*100+(a.must||0)*10+a.boden, l=level(s), alt=a.x!==undefined&&a.x>=0&&a.z>=0?zellStil(q,a.x,a.z):q.wand*100+q.must*10+q.boden; if ((l<AB.waende[a.wand]&&a.wand!==Math.floor(alt/100))||(l<AB.muster[a.must||0]&&(a.must||0)!==Math.floor(alt/10)%10)||(l<AB.boeden[a.boden]&&a.boden!==alt%10)) return nein(GESPERRT);
+    { const L=a.x!==undefined?raumVon(q,a.x,a.z):null, M=bodenMaterial(s,bodenZahl(q,a.boden,L),a.boden), F0=fehltMat(M); if (F0) return F0; if (bekannt(M)) stoffWeg(s,M); }
     if (a.x!==undefined) { const L=raumVon(q,a.x,a.z); if (!L.length) return nein('Raum nicht gefunden'); const H=eigenerGrund(b,et); for (const c of L) H.g.c[c.join()]=st; break; } const H=eigenerGrund(b,et); H.g.c={}; H.must=a.must||0; H.wand=a.wand; H.boden=a.boden; break; }
+  // Wilde Bäume fällen, Felsen abbauen, neu pflanzen
+  case 'faellen': { if (!ganz(a.x)||!ganz(a.z)) return nein('Ungültige Stelle'); const w=wildArt(s,belegung(s),a.x,a.z), k=a.x+','+a.z; if (w!=='baum'&&w!=='stein') return nein('Hier gibt es nichts abzubauen'); if (w==='baum'&&baumReif(s,a.x,a.z,now)<1) return nein(s.natur[k]===0?'Hier steht nur noch der Stumpf':'Dieser Baum wächst noch');
+    const r=w==='baum'?'stamm':'stein', n=w==='baum'?BAUM_STAMM:FELS_STEIN; if ((lagerVon(s)[r]||0)+n>lagerMax(s)) return nein('Das Lager ist voll'); const Wz={[w==='baum'?'axt':'spitzhacke']:1}, F0=fehltWz(Wz); if (F0) return F0; vor(); stoffWeg(s,Wz); stoffRein(s,r,n); s.natur=s.natur||{}; s.natur[k]=w==='baum'?0:-1; if (w==='baum') s.stat.baum=(s.stat.baum||0)+1; e.text='+'+n+' '+STOFFE[r].name; e.stoff=1; break; }
+  case 'setzen': { const k=a.x+','+a.z; if (!ganz(a.x)||!ganz(a.z)||!s.natur||s.natur[k]!==0) return nein('Hier ist kein Baumstumpf'); if (wildArt(s,belegung(s),a.x,a.z)!=='baum') return nein('Hier ist kein Platz mehr'); const F0=fehltWz({schaufel:1}); if (F0) return F0; vor(); stoffWeg(s,{schaufel:1}); s.natur[k]=now; s.stat.gepflanzt=(s.stat.gepflanzt||0)+1; e.text='Neuer Baum gepflanzt'; break; }
+  // Grube oder Forst abernten, Forst neu bepflanzen
+  case 'ernten': { if (!b||!(GRUBEN[b.t]||b.t==='forst')) return nein('Hier gibt es nichts zu holen'); if (b.t==='forst') { if (!b.z0) return nein('Hier müsst ihr erst neu pflanzen'); if (forstReif(b,now)<1) return nein('Die Bäume wachsen noch'); const n=forstMenge(b); if ((lagerVon(s).stamm||0)+n>lagerMax(s)) return nein('Das Lager ist zu voll für '+n+' Baumstämme'); const Wz={axt:forstAxt(b)}, F0=fehltWz(Wz); if (F0) return F0; vor(); stoffWeg(s,Wz); stoffRein(s,'stamm',n); b.z0=0; e.text='+'+n+' Baumstämme'; }
+    else { const da=grubeDa(b,now), r=GRUBEN[b.t].r; if (da<1) return nein('Hier ist noch nichts fertig'); if ((lagerVon(s)[r]||0)>=lagerMax(s)) return nein('Das Lager ist voll'); const wz=GRUBEN[b.t].wz, F0=fehltWz({[wz]:1}); if (F0) return F0; vor(); const n=stoffRein(s,r,Math.min(da,(s.lager||lagerVon(s))[wz]*SCHLAG)); stoffWeg(s,{[wz]:schlaege(n)}); b.z0=now-(da-n)*grubeTakt(b); e.text='+'+n+' '+STOFFE[r].name; } e.id=a.id; e.stoff=1; break; }
+  case 'pflanzen': { if (!b||b.t!=='forst') return nein('Das geht nur im Forst'); if (b.z0) return nein('Hier wächst schon etwas'); const Wz={schaufel:forstSchaufel(b)}, F0=fehltWz(Wz); if (F0) return F0; vor(); stoffWeg(s,Wz); b.z0=now; s.stat.gepflanzt=(s.stat.gepflanzt||0)+4; e.id=a.id; e.text='Neue Bäume gepflanzt'; break; }
+  // Auftrag im Werk starten, fertige Ware holen
+  case 'werk': { const Z=eigen(REZEPTE,a.r)&&REZEPTE[a.r]; if (!b||!Z||Z.werk!==b.t) return nein('Das wird hier nicht hergestellt'); if (level(s)<STOFFE[a.r].ab) return nein('Erst ab Insellevel '+STOFFE[a.r].ab); const W=b.w||[], n=a.n||1; if (!ganz(n)||n<1||W.length+n>werkPlatz(b)) return nein('Hier ist kein Platz für weitere Aufträge');
+    const M={}; for (const k in Z.in) M[k]=Z.in[k]*n; const F0=fehltMat(M); if (F0) return F0; vor(); stoffWeg(s,M); b.w=W.slice(); let t=Math.max(now,W.length?W[W.length-1].bis:0); for (let i=0;i<n;i++) { t+=werkDauer(b,a.r); b.w.push({r:a.r,bis:t}); } s.stat.saegt=(s.stat.saegt||0)+n; e.id=a.id; break; }
+  case 'werkHolen': { if (!b||!b.w) return nein('Hier ist nichts fertig'); if (!werkFertig(b,now).length) return nein('Hier ist noch nichts fertig'); const o={}; vor(); b.w=b.w.filter(q=>{ const n=REZEPTE[q.r].n; if (q.bis>now||(lagerVon(s)[q.r]||0)+n>lagerMax(s)) return true; stoffRein(s,q.r,n); o[q.r]=(o[q.r]||0)+n; s.umsatz+=REZEPTE[q.r].min*3; s.stat.her=(s.stat.her||0)+(STOFFE[q.r].wz?0:n); return false; }); if (!bekannt(o)) return nein('Das Lager ist voll'); e.id=a.id; e.stoff=1; e.text='+'+stoffText(o); break; }
+  // Alles Fertige auf einmal ins Lager
+  case 'einsammeln': { const o={}; vor(); for (const id of Object.keys(s.bauten).sort((x,y)=>x.slice(1)-y.slice(1))) { const q=s.bauten[id], plus=(k,n)=>{ o[k]=(o[k]||0)+n; }, L=k=>lagerVon(s)[k]||0;
+      if (GRUBEN[q.t]) { const da=grubeDa(q,now), r=GRUBEN[q.t].r, wz=GRUBEN[q.t].wz, n=da?stoffRein(s,r,Math.min(da,L(wz)*SCHLAG)):0; if (n) { stoffWeg(s,{[wz]:schlaege(n)}); q.z0=now-(da-n)*grubeTakt(q); plus(r,n); } }
+      else if (q.t==='forst'&&forstReif(q,now)>=1&&L('stamm')+forstMenge(q)<=lagerMax(s)&&L('axt')>=forstAxt(q)) { stoffWeg(s,{axt:forstAxt(q)}); stoffRein(s,'stamm',forstMenge(q)); plus('stamm',forstMenge(q)); q.z0=0; if (L('schaufel')>=forstSchaufel(q)) { stoffWeg(s,{schaufel:forstSchaufel(q)}); q.z0=now; s.stat.gepflanzt=(s.stat.gepflanzt||0)+4; } }
+      else if (q.w&&q.w.length) q.w=q.w.filter(w=>{ const n=REZEPTE[w.r].n; if (w.bis>now||L(w.r)+n>lagerMax(s)) return true; stoffRein(s,w.r,n); plus(w.r,n); s.umsatz+=REZEPTE[w.r].min*3; s.stat.her=(s.stat.her||0)+(STOFFE[w.r].wz?0:n); return false; }); }
+    if (!bekannt(o)) return nein('Noch nichts fertig'); e.stoff=1; e.text='+'+stoffText(o); break; }
+  // Katalog: Waren vom Festland bestellen, eine Fähre bringt sie
+  case 'bestellen': { if (s.import) return nein(now<s.import.bis?'Die Fähre ist schon unterwegs':'Holt erst eure letzte Lieferung ab'); const m={}; let n=0, k=0; if (!a.m||typeof a.m!=='object') return nein('Der Korb ist leer'); for (const x in a.m) { if (!eigen(STOFFE,x)||!ganz(a.m[x])||a.m[x]<1) return nein('Ungültige Bestellung'); if (STOFFE[x].ab>level(s)) return nein('Erst ab Insellevel '+STOFFE[x].ab); m[x]=a.m[x]; n+=m[x]; k+=m[x]*importPreis(s,x); } if (!n) return nein('Der Korb ist leer'); if (n>IMPORT_MAX) return nein('Auf die Fähre passen '+IMPORT_MAX+' Stück'); if (s.geld<k) return arm(k); vor(); zahle(k); s.import={m,bis:now+IMPORT_DAUER}; s.stat.import=(s.stat.import||0)+1; e.text='Bestellt! Die Fähre kommt in '+IMPORT_DAUER/60000+' Minuten'; break; }
+  case 'importHolen': { const q=s.import; if (!q) return nein('Keine Lieferung unterwegs'); if (now<q.bis) return nein('Die Fähre ist noch unterwegs'); for (const k in q.m) if ((lagerVon(s)[k]||0)+q.m[k]>lagerMax(s)) return nein('Das Lager ist zu voll für diese Lieferung'); vor(); for (const k in q.m) stoffRein(s,k,q.m[k]); e.text='Lieferung: '+stoffText(q.m); e.stoff=1; delete s.import; break; }
+  case 'liefern': { const L=fracht(s).map(q=>({...q})), i=L.findIndex(q=>q.nr===a.nr), q=L[i]; if (!q) return nein('Diesen Auftrag gibt es nicht mehr'); if (now<q.ab) return nein('Das nächste Schiff ist noch unterwegs'); const F0=fehltMat(q.m); if (F0) return F0; vor(); stoffWeg(s,q.m); s.geld+=q.lohn; s.umsatz+=q.lohn*PUNKT; s.ruf=Math.min(100,ruf(s)+.5); s.stat.fracht=(s.stat.fracht||0)+1; L[i]=frachtNeu(s,Math.max(...L.map(x=>x.nr))+1,now+FRACHT_WARTE); s.fracht=L; e.betrag=q.lohn; e.text='Fähre beladen'; break; }
+  case 'ablehnen': { const L=fracht(s).map(q=>({...q})), i=L.findIndex(q=>q.nr===a.nr); if (i<0||now<L[i].ab) return nein('Diesen Auftrag gibt es nicht'); vor(); L[i]=frachtNeu(s,Math.max(...L.map(x=>x.nr))+1,now+FRACHT_WARTE); s.fracht=L; break; }
   case 'preis': if (!PREISE[a.p]||!ganz(a.p)) return nein('Ungültiger Preis'); vor(); s.preis=a.p; break;
   case 'einstellen': { const P=eigen(PERSONAL,a.r)&&PERSONAL[a.r]; if (!P) return nein('Diese Stelle gibt es nicht'); if (level(s)<P.ab) return nein('Erst ab Insellevel '+P.ab); const q=team(s,a.r); if (q.n>=P.max) return nein('Dieses Team ist schon komplett');
     const k=einstellpreis(s,a.r); if (s.geld<k) return arm(k); vor(); zahle(k); s.team=s.team||{}; s.team[a.r]={n:q.n+1,st:q.st}; e.text=P.eine+' eingestellt'; break; }
   case 'entlassen': { const P=eigen(PERSONAL,a.r)&&PERSONAL[a.r]; if (!P||team(s,a.r).n<1) return nein('Hier arbeitet niemand'); vor(); s.team[a.r].n--; e.text=P.eine+' verabschiedet'; break; }
   case 'schulen': { const P=eigen(PERSONAL,a.r)&&PERSONAL[a.r]; if (!P||team(s,a.r).n<1) return nein('Hier arbeitet niemand'); if (P.max<2||s.team[a.r].st>=SCHULUNG_MAX) return nein('Mehr Schulung gibt es nicht'); const k=schulpreis(s,a.r); if (s.geld<k) return arm(k); vor(); zahle(k); s.team[a.r].st++; e.text=P.name+': Schulung geschafft'; break; }
   case 'extra': { const X=eigen(EXTRAS,a.x)&&EXTRAS[a.x]; if (!X) return nein('Das gibt es nicht'); if (level(s)<X.ab) return nein('Erst ab Insellevel '+X.ab); if (hat(s,a.x)) return nein('Das habt ihr schon'); if (s.geld<X.kosten) return arm(X.kosten); vor(); zahle(X.kosten); s.extra=s.extra||{}; s.extra[a.x]=1; e.text=X.name+' ist da'; break; }
-  case 'aufheben': { vor(); const i=(s.muell||[]).indexOf(a.nr); if (i<0) return nein('Schon weggeräumt'); s.muell.splice(i,1); s.sauber=Math.min(100,s.sauber+5); s.umwelt=Math.min(100,s.umwelt+1); s.stat.muell=(s.stat.muell||0)+1; e.betrag=10+level(s)*5; s.geld+=e.betrag; break; }
+  case 'aufheben': { vor(); const i=(s.muell||[]).indexOf(a.nr); if (i<0) return nein('Schon weggeräumt'); s.muell.splice(i,1); s.sauber=Math.min(100,s.sauber+5); s.umwelt=Math.min(100,s.umwelt+1); s.stat.muell=(s.stat.muell||0)+1; e.betrag=1+Math.floor(level(s)/2); s.geld+=e.betrag; break; }
   case 'name': { const n=String(a.name||'').replace(/[<>&"]/g,'').trim().slice(0,28); if (!n) return nein('Bitte einen Namen eingeben'); s.name=n; break; }
   case 'wunschNeu': { if (s.wunsch&&now<s.wunsch.bis) return nein('Es gibt schon einen Wunsch'); const G=werte(s,wetter(s,now)).gaeste, w=[...new Set(alle(s).filter(q=>wetterFaktor(q.t,wetter(s,now))>0).map(q=>BAUTEN[q.t].ware).filter(Boolean))].sort(); if (!w.length||G<1) return nein('Noch keine Wünsche'); const z=(s.wnr*7919+s.rev*31)>>>0; s.wunsch={id:s.wnr++,gast:z%Math.min(G,SICHTBAR),ware:w[z%w.length],bis:now+150000}; break; }
-  case 'wunsch': { const q=s.wunsch; if (!q||q.id!==a.nr||now>q.bis) return nein('Der Wunsch ist vorbei'); if (a.ware!==q.ware) return nein('Das war nicht gewünscht'); e.betrag=Math.round((60+level(s)*45)*(a.zuzweit?2:1)*(1+.2*stufeVon(s,'zuhause'))); s.geld+=e.betrag; s.umsatz+=e.betrag; s.stat.wuensche++; s.wunsch=null; e.text=a.zuzweit?'Zu zweit geschafft: doppeltes Trinkgeld!':'Gast glücklich gemacht'; break; }
+  case 'wunsch': { const q=s.wunsch; if (!q||q.id!==a.nr||now>q.bis) return nein('Der Wunsch ist vorbei'); if (a.ware!==q.ware) return nein('Das war nicht gewünscht'); e.betrag=Math.round((6+level(s)*4)*(a.zuzweit?2:1)*(1+.2*stufeVon(s,'zuhause'))); s.geld+=e.betrag; s.umsatz+=e.betrag*PUNKT; s.stat.wuensche++; s.wunsch=null; e.text=a.zuzweit?'Zu zweit geschafft: doppeltes Trinkgeld!':'Gast glücklich gemacht'; break; }
   // Gästefeed: neuer Beitrag, Antwort
   case 'feedNeu': { const F=s.feed||[]; if (F.length&&now-F[F.length-1].z<FEED_ABSTAND) return nein('Noch nichts Neues'); vor(); const w=werte(s,wetter(s,now)); if (w.gaeste<1) return nein('Noch keine Gäste'); s.fnr=(s.fnr||0)+1; const h=(q)=>mische((s.fnr*7919+q*104729+s.rev*31)|0);
-    for (const q of F) if (q.a==='kuemmern'&&now>=q.bis) { q.a=w.fak[q.k]>=Math.min(.9,q.w+.06)?'gehalten':'offen'; if (q.a==='gehalten') { s.ruf=Math.min(100,ruf(s)+5); q.lohn=60+level(s)*30; s.geld+=q.lohn; e.text='Versprechen gehalten: +'+q.lohn+' Münzen von '+q.n; } else s.ruf=Math.max(0,ruf(s)-6); }
+    for (const q of F) if (q.a==='kuemmern'&&now>=q.bis) { q.a=w.fak[q.k]>=Math.min(.9,q.w+.06)?'gehalten':'offen'; if (q.a==='gehalten') { s.ruf=Math.min(100,ruf(s)+5); q.lohn=6+level(s)*3; s.geld+=q.lohn; e.text='Versprechen gehalten: +'+q.lohn+' Münzen von '+q.n; } else s.ruf=Math.max(0,ruf(s)-6); }
     const K=Object.keys(GEWICHT); let p=h(1)*K.reduce((n,k)=>n+GEWICHT[k]*(1.25-w.fak[k]),0), k=K[0]; for (const q of K) { p-=GEWICHT[q]*(1.25-w.fak[q]); if (p<0) { k=q; break; } } const gut=w.fak[k]>=.4+h(2)*.4, H=Object.keys(s.bauten).filter(i=>s.bauten[i].k!==undefined&&(k==='zimmer'?BAUTEN[s.bauten[i].t].betten:k==='essen'?BAUTEN[s.bauten[i].t].kat==='essen':k==='spass'?BAUTEN[s.bauten[i].t].kat==='spass':0));
     s.feed=F.concat({id:s.fnr,n:FEED_NAMEN[Math.floor(h(3)*FEED_NAMEN.length)],k,g:gut?1:0,t:Math.floor(h(4)*4),z:now,...(H.length?{b:H[Math.floor(h(5)*H.length)]}:{})}).slice(-FEED_MAX); e.neu=s.fnr; break; }
   case 'antwort': { const q=(s.feed||[]).find(q=>q.id===a.nr); if (!q) return nein('Diesen Beitrag gibt es nicht mehr'); if (q.a) return nein('Darauf habt ihr schon geantwortet'); if (!['danke','gutschein','kuemmern'].includes(a.wie)||(a.wie==='danke')!==!!q.g) return nein('Diese Antwort passt nicht');
@@ -845,7 +1040,11 @@ function gueltig(s) {
     if (s.stellen!==undefined&&!(Array.isArray(s.stellen)&&s.stellen.length<=STELLEN_MAX&&s.stellen.every(q=>q&&Number.isInteger(q.id)&&Array.isArray(q.f)&&q.f.length>0&&q.f.length<=PLAN_MAX&&q.f.every(stueck)&&[0,1,2].includes(q.ph)&&(q.fa===null||eigen(FIRMEN,q.fa))&&Number.isFinite(q.von)&&Number.isFinite(q.bis)&&Number.isFinite(q.p)))) return false;
     for (const id in s.bauten) { const b=s.bauten[id]; if (!/^b\d+$/.test(id)||!eigen(BAUTEN,b.t)||!ganz(b.x)||!ganz(b.z)||![0,1,2,3].includes(b.r)||!ganz(b.s)||b.s<1||b.s>maxStufe(b)||!Number.isFinite(b.k)||!stilOk(b.t,b.v||0,b.f||0)) return false;
       if (BAUTEN[b.t].raum&&(!Array.isArray(b.m)||!WAENDE[b.wand]||!BOEDEN[b.boden]||!MUSTER[b.must||0])) return false;
-      if (!innenOk(b)) return false; }
+      if (!innenOk(b)) return false; if (b.z0!==undefined&&!(Number.isFinite(b.z0)&&b.z0>=0)) return false; if (b.w!==undefined&&!(Array.isArray(b.w)&&b.w.length<=werkPlatz(b)&&b.w.every(q=>q&&eigen(REZEPTE,q.r)&&REZEPTE[q.r].werk===b.t&&Number.isFinite(q.bis)))) return false; }
+    if (s.lager!==undefined) { if (!s.lager||typeof s.lager!=='object') return false; for (const k in s.lager) if (!eigen(STOFFE,k)||!ganz(s.lager[k])||s.lager[k]<0) return false; }
+    if (s.import!==undefined&&!(s.import&&Number.isFinite(s.import.bis)&&s.import.m&&Object.keys(s.import.m).length&&Object.keys(s.import.m).every(k=>eigen(STOFFE,k)&&ganz(s.import.m[k])&&s.import.m[k]>0))) return false;
+    if (s.natur!==undefined) { if (!s.natur||typeof s.natur!=='object') return false; for (const k in s.natur) if (!/^-?\d{1,3},-?\d{1,3}$/.test(k)||!Number.isFinite(s.natur[k])) return false; }
+    if (s.fracht!==undefined&&!(Array.isArray(s.fracht)&&s.fracht.length===3&&s.fracht.every(q=>q&&Number.isInteger(q.nr)&&FRACHT_ORTE[q.ort]&&Number.isFinite(q.ab)&&Number.isFinite(q.lohn)&&q.m&&Object.keys(q.m).every(k=>eigen(REZEPTE,k)&&ganz(q.m[k])&&q.m[k]>0)))) return false;
     if ((s.umwelt!==undefined&&!(s.umwelt>=0&&s.umwelt<=100))||(s.sauber!==undefined&&!(s.sauber>=0&&s.sauber<=100))||(s.preis!==undefined&&!(ganz(s.preis)&&PREISE[s.preis]))||(s.mnr!==undefined&&!Number.isInteger(s.mnr))||(s.muell!==undefined&&!(Array.isArray(s.muell)&&s.muell.length<=20&&s.muell.every(n=>Number.isInteger(n))))) return false;
     if (s.team!==undefined) { if (!s.team||typeof s.team!=='object') return false; for (const k in s.team) { const q=s.team[k]; if (!eigen(PERSONAL,k)||!q||!ganz(q.n)||q.n<0||q.n>PERSONAL[k].max||!ganz(q.st)||q.st<1||q.st>SCHULUNG_MAX) return false; } }
     if (s.extra!==undefined) { if (!s.extra||typeof s.extra!=='object') return false; for (const k in s.extra) if (!eigen(EXTRAS,k)||s.extra[k]!==1) return false; }
@@ -854,6 +1053,6 @@ function gueltig(s) {
     werte(s); return true;
   } catch (e) { return false; }
 }
-const API={GERLAUBT,MAXHAUS,WUCHS,waechst,wachse,massB,GESCHOSSE,geschosse,passt,GBODEN,cm,r2,fuss,frei,schicht,wandHinter,treppe,treppenFelder,treppenRechteck,raeume,mitteFeld,AUTO,autoArten,autoPlan,bettenSoll,bettenDa,bettenAnteil,sitzeDa,FLUEGEL,halter,anbaupreis,ANBAU_MAX,ANBAU_START,strandplan,STRANDTEIL,stunde,stundenlimit,RABATT_MAX,NAME_MAX,SCHILDER,ruf,gutscheinpreis,FRIST,FEED_ABSTAND,wandle4,AB,stilAb,moebelAb,stilFrei,mStilFrei,neuAb,entsorgung,umweltTeile,umweltZiel,umwelt,MUELLBOOT,GRUBE_M3,PERSONAL,EXTRAS,SCHULUNG_MAX,team,kraft,lohn,loehne,einstellpreis,schulpreis,kopfzahl,hat,kasseMin,ZELLE,PZ,PMAX,SICHTBAR,BAUTEN,MOEBEL,WAENDE,BOEDEN,BODENNAMEN,MUSTER,STILE,FARBEN,FARBIG,MSTILE,ZSTILE,paket,WETTER,ABSCHNITT,WINDRAD,RAD_WIND,BEDARF,KABEL_KW,QUELLE_M3,ENTSALZEN_KWH,wetter,wetterFaktor,windkraft,versorgung,kassen,PREISE,GEWICHT,LAERM,laut,sauberkeit,sauberZiel,LEVEL,ZIELE,WARE,neu,apply,werte,kenn,komfort,level,stufenpreis,maxStufe,landpreis,flaeche,SCHRITTE,GEWERK,FIRMEN,ANREIZE,PLAN_MIN,PLAN_MAX,STELLEN_MAX,standort,stegReihe,fahrrinne,stellen,planbar,planOrdnen,vermessung,schrittpreis,schrittdauer,beschaeftigt,sichtLand,wandle,GRUND,innen,zellStil,kante,raumVon,raumName,masse,wandpreis,moebelpreis,moebelFrei,platzFrei,strandfeld,stufeVon,belegung,mass,parzelle,kasse,gueltig,strassen,anStrasse,alle,eigen};
+const API={STOFFE,REZEPTE,GRUBEN,MATERIAL,material,lagerMax,lagerVon,stoffFehlt,stoffText,grubeMax,grubeDa,grubeTakt,forstMenge,forstReif,forstAxt,forstSchaufel,FORST_MIN,BAUM_MIN,BAUM_STAMM,FELS_STEIN,SCHLAG,werkPlatz,werkDauer,werkFertig,rezepteVon,wh,wildArt,wildDichte,baumReif,fracht,FRACHT_ORTE,BODENSTOFF,bodenMaterial,wandMaterial,bodenZahl,WANDSTOFF,tipp,GERLAUBT,MAXHAUS,WUCHS,waechst,wachse,massB,GESCHOSSE,geschosse,passt,GBODEN,cm,r2,fuss,frei,schicht,wandHinter,treppe,treppenFelder,treppenRechteck,raeume,mitteFeld,AUTO,autoArten,autoPlan,bettenSoll,bettenDa,bettenAnteil,sitzeDa,FLUEGEL,halter,anbaupreis,ANBAU_MAX,ANBAU_START,strandplan,STRANDTEIL,stunde,stundenlimit,RABATT_MAX,NAME_MAX,SCHILDER,ruf,gutscheinpreis,FRIST,FEED_ABSTAND,wandle4,AB,stilAb,moebelAb,stilFrei,mStilFrei,neuAb,entsorgung,umweltTeile,umweltZiel,umwelt,MUELLBOOT,GRUBE_M3,PERSONAL,EXTRAS,SCHULUNG_MAX,team,kraft,lohn,loehne,einstellpreis,schulpreis,kopfzahl,hat,kasseMin,ZELLE,PZ,PMAX,SICHTBAR,BAUTEN,MOEBEL,WAENDE,BOEDEN,BODENNAMEN,MUSTER,STILE,FARBEN,FARBIG,MSTILE,ZSTILE,paket,WETTER,ABSCHNITT,WINDRAD,RAD_WIND,BEDARF,KABEL_KW,QUELLE_M3,ENTSALZEN_KWH,wetter,wetterFaktor,windkraft,versorgung,kassen,PREISE,GEWICHT,LAERM,laut,sauberkeit,sauberZiel,LEVEL,ZIELE,WARE,neu,apply,werte,kenn,komfort,level,stufenpunkte,maxStufe,ausbauMaterial,anbauMaterial,importPreis,IMPORT_MAX,IMPORT_DAUER,schlaege,landpreis,flaeche,SCHRITTE,GEWERK,FIRMEN,ANREIZE,PLAN_MIN,PLAN_MAX,STELLEN_MAX,standort,stegReihe,fahrrinne,stellen,planbar,planOrdnen,vermessung,schrittpreis,schrittdauer,beschaeftigt,sichtLand,wandle,GRUND,innen,zellStil,kante,raumVon,raumName,masse,wandpreis,moebelpreis,moebelFrei,platzFrei,strandfeld,stufeVon,belegung,mass,parzelle,kasse,gueltig,strassen,anStrasse,alle,eigen};
 if (typeof module!=='undefined'&&module.exports) module.exports=API; else w.REGELN=API;
 })(typeof window!=='undefined'?window:globalThis);
