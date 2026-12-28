@@ -1,7 +1,7 @@
 // Große Dateien (Texturen, Himmel, Bibliothek, Symbole) liegen dauerhaft auf dem Gerät und werden nur einmal geladen.
 // Spielcode: Netz zuerst, damit beide immer dieselbe Fassung haben, gespeicherte Fassung als Rückfall ohne Empfang.
 // Code geändert: C hochzählen. Texturen geändert: FEST hochzählen.
-const C='ferieninsel-v21',FEST='ferieninsel-fest-1';
+const C='ferieninsel-v22',FEST='ferieninsel-fest-1';
 const FOTOS=['putz','bretter','holz','altholz','dachziegel','schiefer','stroh','ziegelwand','beton','rinde','palmrinde','gras','gras2','sand','pflaster','asphalt','erde','stoff','fein','marmor'];
 const GROSS=['tex/himmel.hdr','vendor/three.min.js','icons/icon-180.png','icons/icon-192.png','tex/titel-hoch.jpg','tex/titel-quer.jpg',...FOTOS.flatMap(n=>['tex/'+n+'.jpg','tex/'+n+'-n.jpg'])];
 const CODE=['./','style.css','manifest.webmanifest',...['config','wischen','regeln','pbr','grafik','figur','gebaeude','varianten','technik','eigen','anbau','moebel','optik','welt','neuland','wetter','fakten','bewegung','innen','umwelt','moebel2','baukasten','werke','felder','szenen','stoffbild','netz','spiele','duell','spiel'].map(n=>'js/'+n+'.js')];
