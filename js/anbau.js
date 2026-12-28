@@ -28,5 +28,5 @@ const gartenBoden=n=>[()=>tmat('gras','#cfe0a8',2.2,1),()=>M.deck,()=>tmat('pfla
 function gartenRand(b,W,D,n){const m=n===1?M.holz:M.weiss;for(const k of[-1,1]){const x=k*(W/2-.07);for(let i=0;i<=D/1.5;i++)b.b(m,.08,.62,.08,x,.33,-D/2+.1+i*(D-.2)/Math.floor(D/1.5));for(const y of[.32,.56])b.b(m,.035,.07,D-.2,x,y,0)}}
 // b.a.m stehen in Metern ab der linken Ecke an der Hauswand; Rückgabe liegt richtig im Koordinatensystem des Gebäudes
 function gartenBau(b){const R=REGELN,B=R.BAUTEN[b.t],n=b.a.n,W=(B.w+(b.e||0))*Z,D=n*Z,g=new T.Group(),k='garten'+W+'.'+D+'.'+(b.a.boden||0);let G=lager[k];if(!G){const q=new Bau();q.b(gartenBoden(b.a.boden||0),W-.1,.1,D-.05,0,.03,0);gartenRand(q,W,D,b.a.boden||0);G=lager[k]=q.fertig()}g.add(...G.clone().children);
-  for(const m of b.a.m){const o=moebelModell(m.t,m.v||0,m.f||0).clone(),[a,c]=R.masse(m);o.position.set(m.x+a/2-W/2,.08,m.z+c/2-D/2);o.rotation.y=m.r*PI/2;g.add(o)}
+  for(const m of b.a.m){const o=moebelImRaum(m,{garten:1}).clone(),[a,c]=R.masse(m);o.position.set(m.x+a/2-W/2,.08,m.z+c/2-D/2);o.rotation.y=m.r*PI/2;g.add(o)}
   g.position.z=B.d;return g}

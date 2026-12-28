@@ -7,8 +7,24 @@ class Bau{
   g(mat,geo,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx){let l=this.t.get(mat);if(!l)this.t.set(mat,l=[]);const M=this.m.clone().multiply(mtx(x,y,z,rx,ry,rz,sx,sy,sz));l.push([geo,M]);geo.computeBoundingBox();const b=geo.boundingBox.clone().applyMatrix4(M);if(this.st.length<9)this.hoehe=Math.max(this.hoehe,b.max.y);return this}
   b(mat,w,h,d,x=0,y=0,z=0,rx=0,ry=0,rz=0){return this.g(mat,quader(w,h,d),x,y,z,rx,ry,rz)}
   c(mat,a,b,h,x=0,y=0,z=0,n=12,rx=0,ry=0,rz=0){return this.g(mat,cyl(a,b,h,n),x,y,z,rx,ry,rz)}
-  fertig(){const g=new T.Group(),t=new Map();for(const[m,l]of this.t){const f=flach(m),z=t.get(f||m)||[];if(f)for(const q of l)z.push([q[0],q[1],m.color]);else for(const q of l)z.push(q);t.set(f||m,z)}for(const[mat,l]of t){const o=new T.Mesh(verschmelzen(l,mat.vertexColors),mat);o.castShadow=!mat.userData.ohne;o.receiveShadow=true;if(mat.userData.tiefe)o.customDepthMaterial=mat.userData.tiefe;g.add(o)}g.userData.hoehe=this.hoehe;return g}
+  fertig(){laubVorWand(this.t);const g=new T.Group(),t=new Map();for(const[m,l]of this.t){const f=flach(m),z=t.get(f||m)||[];if(f)for(const q of l)z.push([q[0],q[1],m.color]);else for(const q of l)z.push(q);t.set(f||m,z)}for(const[mat,l]of t){const o=new T.Mesh(verschmelzen(l,mat.vertexColors),mat);o.castShadow=!mat.userData.ohne;o.receiveShadow=true;if(mat.userData.tiefe)o.customDepthMaterial=mat.userData.tiefe;g.add(o)}g.userData.hoehe=this.hoehe;return g}
 }
+/* Blätter enden vor Wänden: Punkte jenseits der Grenze werden sanft herangebogen */
+const LAUBST=()=>_ls||(_ls=new Set([M.laub,M.laub2,M.wedel,M.wedelT]));let _ls;
+// d = Abstand von der Mitte, L = Platz bis zur Wand
+const ranziehen=(d,L)=>{const a=L*.5;return d<=a?d:a+(L-a)*(1-Math.exp(-(d-a)/(L-a)))};
+// lim = Platz von der Mitte aus nach [-x,+x,-z,+z]; hohe Pflanzen neigen sich zuerst von der Wand weg
+function eingrenzen(o,lim,neig=.2){const B=new T.Box3().setFromObject(o),h=Math.max(.5,B.max.y),n=k=>{const lo=Math.max(0,-B.min[k?'z':'x']-lim[k*2]),hi=Math.max(0,B.max[k?'z':'x']-lim[k*2+1]);return Math.max(-h*neig,Math.min(h*neig,lo-hi))},nx=n(0),nz=n(1),g=new T.Group();
+  for(const c of o.children){const q=c.clone(),G=c.geometry.clone(),p=G.attributes.position;for(let i=0;i<p.count;i++){const y=Math.max(0,p.getY(i)/h),k=Math.pow(y,1.4),x=p.getX(i)+nx*k,z=p.getZ(i)+nz*k;p.setX(i,x<0?-ranziehen(-x,lim[0]):ranziehen(x,lim[1]));p.setZ(i,z<0?-ranziehen(-z,lim[2]):ranziehen(z,lim[3]))}G.computeBoundingBox();G.computeBoundingSphere();q.geometry=G;g.add(q)}
+  g.userData={...o.userData};return g}
+// Pflanzen, die zu einem Gebäude gehören: Jedes Blatt hört an der ersten Wand zwischen Pflanzenmitte und Blattspitze auf
+function laubVorWand(t){const L=[];for(const[m,l]of t)if(LAUBST().has(m))for(const q of l)L.push(q);if(!L.length)return;const W=[],a=new T.Vector3(),c=new T.Vector3(),A=new T.Vector3(),C=new T.Vector3(),s=new T.Vector3();
+  for(const[m,l]of t)if(!LAUBST().has(m)&&!(m.userData&&m.userData.wasser))for(const[g,X]of l){if(!g.boundingBox)g.computeBoundingBox();s.setFromMatrixScale(X);const b=g.boundingBox,d=[(b.max.x-b.min.x)*s.x,(b.max.y-b.min.y)*s.y,(b.max.z-b.min.z)*s.z];if(d.filter(q=>q>=.8).length<2)continue;const rund=g.type==='CylinderGeometry';if(!rund&&g.attributes.position.count>60)continue;const w=b.clone().applyMatrix4(X);if(w.max.y-w.min.y<.9&&w.min.y<1.2)continue;W.push({b,w,I:X.clone().invert(),rund})}
+  if(!W.length)return;for(const q of L){const[g,X]=q;g.computeBoundingBox();const w=g.boundingBox.clone().applyMatrix4(X),wedel=g===WEDELG;wedel?c.set(0,.05,0).applyMatrix4(X):w.getCenter(c);const N=W.filter(k=>k.w.intersectsBox(w)&&!k.w.containsPoint(c));if(!N.length)continue;const p=g.attributes.position,F=X.clone().invert();let G=null;
+    for(let i=0;i<p.count;i++){a.fromBufferAttribute(p,i).applyMatrix4(X);let u=1;for(const k of N){A.copy(c).applyMatrix4(k.I);C.copy(a).applyMatrix4(k.I);let t0=0,t1=1,ok=true;const e=k.rund?['y']:['x','y','z'];for(const n of e){const o=A[n],d=C[n]-o,lo=k.b.min[n],hi=k.b.max[n];if(Math.abs(d)<1e-7){if(o<lo||o>hi)ok=false}else{let x=(lo-o)/d,y=(hi-o)/d;if(x>y)[x,y]=[y,x];t0=Math.max(t0,x);t1=Math.min(t1,y)}}
+        if(ok&&k.rund){const r=k.b.max.x,dx=C.x-A.x,dz=C.z-A.z,qa=dx*dx+dz*dz,qb=A.x*dx+A.z*dz,qc=A.x*A.x+A.z*A.z-r*r,D=qb*qb-qa*qc;if(qa<1e-9||D<0)ok=false;else{t0=Math.max(t0,(-qb-Math.sqrt(D))/qa);t1=Math.min(t1,(-qb+Math.sqrt(D))/qa)}}
+        if(ok&&t0<t1&&t0>.001)u=Math.min(u,t0)}
+      if(u<1){if(!G)G=g.clone();a.sub(c).multiplyScalar(Math.max(.02,u-.05)).add(c).applyMatrix4(F);G.attributes.position.setXYZ(i,a.x,a.y,a.z)}}if(G)q[0]=G}}
 const FLACH=[[.62,0],[.26,0],[.3,.95],[.95,0]].map((q,i)=>{const m=new T.MeshStandardMaterial({roughness:q[0],metalness:q[1],vertexColors:true});m.userData={stoff:i===3,metall:i===2};m.onBeforeCompile=flachShader;return m});
 const flach=m=>m.userData.fl===undefined||m.map||m.transparent||m.vertexColors||m.roughness<.15?null:FLACH[m.userData.fl];
 const _e=new T.Euler(),_q=new T.Quaternion();
@@ -121,6 +137,7 @@ function boot(b,x,z,ry){const s=new T.Shape();s.moveTo(-1.2,-.5);s.lineTo(.5,-.5
 const lager={};
 // e = Seitenflügel in Zellen, a = Tiefe des Außenbereichs in Zellen, n/nf = eigener Name und Schildfarbe. Ursprung ist immer die Mitte der ganzen Grundfläche
 function modell(t,s,v=0,f=0,e=0,a=0,n='',nf=0){const k=t+s+'.'+v+'.'+f+(e||a||n?'.'+e+'.'+a+'.'+n+'.'+nf:'');if(!lager[k]){const b=new Bau(),alt={};seed=101;TON=TOENE[f]||null;if(TON)for(const[n,c]of[['rot',TON.a],['blau',TON.d],['gelb',TON.w],['pink',TON.a]]){alt[n]=M[n];M[n]=mt(c,.65)}NAME=n?{n,f:nf}:null;try{b.auf(-e,0,-a);(v?MODELLV[t][v]:MODELL[t])(b,s);if(e)seitenfluegel(b,t,s,v,e);if(s>=6)feinschliff(b,t,s,a);if(NAME&&!NAME.da)schildPfosten(b,t);b.zu()}finally{Object.assign(M,alt);TON=null;NAME=null}const g=b.fertig();for(const o of b.extra||[])g.add(o);if(b.dreh){g.add(b.dreh.rad);g.userData.dreh=true}lager[k]=g}return lager[k]}
+const _bah={};function baumAmHaus(t,v,f,seiten){const o=modell(t,1,v,f);if(!seiten)return o;const k=[t,v,f,seiten].join();return _bah[k]||(_bah[k]=eingrenzen(o,[0,1,2,3].map(i=>seiten>>i&1?1.02:9),.28))}
 const modellB=b=>REGELN.BAUTEN[b.t].kat==='deko'?modell(b.t,1,b.v||0,b.f||0):modell(b.t,REGELN.istFeld(b.t)?b.s+forstStand(b,Welt.uhr?Welt.uhr():Date.now()):b.s,b.v||0,b.f||0,b.e||0,b.a?b.a.n:0,b.n||'',b.nf||0);
 // Fahrbahn: gemalte Markierung auf fotografiertem Asphalt, Gehweg aus Beton, Reifenspuren und abgeriebene Farbe
 function strassenShader(s){Object.assign(s.uniforms,NUTZ,{tA:{value:TX.asphalt},tAN:{value:TN.asphalt},tB:{value:TX.beton},tBN:{value:TN.beton}});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+GEB_VS).replace('#include <project_vertex>',GEB_VM);
