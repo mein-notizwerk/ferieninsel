@@ -24,7 +24,7 @@ const KREIS=Array.from({length:8},(_,i)=>[Math.cos(i*PI/4),Math.sin(i*PI/4)]);
 Object.assign(Welt,{
   // Was liegt an diesem Punkt? null = tiefes Wasser
   punkt(s,x,z,q){const st=this.steg.position.z;q.F=null;q.y0=0;q.steg=false;if(Math.abs(x-STEGX)<1.4&&z>st&&z<st+12.6){q.grund=.1;q.steg=true;return q}const d=this.sd(x,z);if(d>5.2)return null;q.grund=Math.max(-.5,this.hoehe(d));
-    const id=this.bel.get(Math.floor(x/Z)+','+Math.floor(z/Z));if(!id)return q;const b=s.bauten[id];if(!b||['weg','strasse','blumen','palme','baum','laterne'].includes(b.t))return q;const F=formVon(b),[w,t]=REGELN.massB(b),dx=x-(b.x+w/2)*Z,dz=z-(b.z+t/2)*Z,c=[1,0,-1,0][b.r],n=[0,1,0,-1][b.r],i=Math.floor((dx*c-dz*n-F.x0)/FZ),j=Math.floor((dx*n+dz*c-F.z0)/FZ);
+    const id=this.bel.get(Math.floor(x/Z)+','+Math.floor(z/Z));if(!id)return q;const b=s.bauten[id];if(!b||['weg','strasse','blumen','palme','baum','laterne'].includes(b.t))return q;const F=formVon(b),[w,t]=REGELN.massB(b),dx=x-(b.x+w/2)*Z,dz=z-(b.z+t/2)*Z,c=Math.cos(b.r*PI/2+(b.dw||0)*PI/180),n=Math.sin(b.r*PI/2+(b.dw||0)*PI/180),i=Math.floor((dx*c-dz*n-F.x0)/FZ),j=Math.floor((dx*n+dz*c-F.z0)/FZ);
     if(i<0||j<0||i>=F.nx||j>=F.nz)return q;q.F=F;q.n=j*F.nx+i;q.t=b.t;q.a=!!b.a;if(REGELN.BAUTEN[b.t].strand)q.y0=this.strandHoehe(b);return q},
   strandHoehe(b){const[w,d]=REGELN.mass(b.t,b.r),e=this.sd((b.x+w/2)*Z,(b.z+d/2)*Z);return e>1.2?this.hoehe(e):0},
   _q:{},_e:{},

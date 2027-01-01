@@ -48,8 +48,10 @@ const PFLANZEN={pflanze:1.05,kuebel:.6,gbaum:1.2,hecke:.6};
 function wandPlatz(q,m){const r=PFLANZEN[m.t],[a,c]=REGELN.masse(m),x=m.x+a/2,z=m.z+c/2,L=[9,9,9,9],E=.09,F=.24,setz=(i,d)=>{L[i]=Math.min(L[i],Math.max(.16,d))};
   if(q.garten){setz(2,z-.05);return L}setz(0,x-E);setz(1,q.W-x-E);setz(2,z-E);setz(3,q.D-z-E);
   for(const k in q.w){const p=REGELN.kante(q,k);if(!p)continue;const v=p[0]==='v',ort=v?p[1]:p[2],von=v?p[2]:p[1],quer=ort-(v?x:z),laengs=v?z:x,vor=von-laengs,nach=von+1-laengs;if(Math.abs(quer)>r+E||vor>r||nach<-r)continue;
-    if(Math.abs(quer)<F){if(vor>0)setz(v?3:1,vor-E);else if(nach<0)setz(v?2:0,-nach-E)}else setz((v?0:2)+(quer>0?1:0),Math.abs(quer)-E)}return L}
+    if(Math.abs(quer)<F){if(vor>0)setz(v?3:1,vor-E);else if(nach<0)setz(v?2:0,-nach-E)}else setz((v?0:2)+(quer>0?1:0),Math.abs(quer)-E)}
+  for(const f of q.f||[]){const v=f.o==='v',quer=f.p-(v?x:z),l=v?z:x;if(l<f.a-r||l>f.b+r||Math.abs(quer)>r+E)continue;setz((v?0:2)+(quer>0?1:0),Math.abs(quer)-E)}return L}
 const plager={};function moebelImRaum(m,q){const t=m.t,v=m.v||0,f=m.f||0,r=PFLANZEN[t],o=moebelModell(t,v,f);if(!r||!q)return o;const L=wandPlatz(q,m);if(L.every(d=>d>=r))return o;
+  if(m.w){const d=Math.min(...L),n=Math.round(Math.min(d,r+.3)*20)/20,k=[t,v,f,n,'w'].join();return plager[k]||(plager[k]=eingrenzen(o,[n,n,n,n]))}
   // Raumrichtungen in die Richtungen des gedrehten Möbels übersetzen
   const[a,b,c,d]=L,l=[[a,b,c,d],[d,c,a,b],[b,a,d,c],[c,d,b,a]][m.r||0].map(n=>Math.round(Math.min(n,r+.3)*20)/20),k=[t,v,f,...l].join();return plager[k]||(plager[k]=eingrenzen(o,l))}
 const mlager={};function moebelModell(t,v=0,f=0){const k=t+v+'.'+f;if(!mlager[k]){const b=new Bau(),S=MSTIL[v],alt=seed;seed=61;MOEBELBAU[t](b,v,S,mt(f?REGELN.FARBEN[f][1]:S.st,.95));seed=alt;mlager[k]=b.fertig()}return mlager[k]}
