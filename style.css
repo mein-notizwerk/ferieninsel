@@ -184,3 +184,11 @@ textarea{font:600 17px/1.35 ui-rounded,-apple-system,sans-serif;color:#fff;backg
 .stelle i canvas{width:46px;height:36px;object-fit:contain}
 .zeile.werk .fertig{position:sticky;right:0;background:linear-gradient(#5dbb62,#2f8f45)!important;box-shadow:-10px 0 12px rgba(15,38,54,.8)}
 #leiste.bk .mwahl{overflow-x:auto;scrollbar-width:none;gap:6px}#leiste.bk .mwahl button{flex:1 0 auto;min-width:0;padding:0 12px;font-size:14px;white-space:nowrap}
+
+/* v25: Form, Material, Farbe im Baukasten */
+.bkzl{min-height:22px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:13px;padding:5px max(12px,env(safe-area-inset-right)) 3px max(12px,env(safe-area-inset-left))}.bkzl .bkinfo em{display:inline;margin-left:8px;opacity:.8}.bkzl .stoffe{display:inline-flex;vertical-align:middle;margin-left:4px}
+#leiste.bk .bkrt{flex:1;display:flex;min-width:0;gap:0;background:rgba(255,255,255,.1);border-radius:22px;overflow:hidden}#leiste.bk .bkrt.leer{background:none}#leiste.bk .bkrt button{flex:1;min-width:0;background:none;border-radius:22px;font-size:13px;padding:0 6px}#leiste.bk .bkrt .an{background:#f4fbff;color:#12384e}
+.wz.pl b{max-width:84px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tueren i{display:inline-block;width:14px;height:20px;border-radius:3px;margin-right:7px;vertical-align:middle;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.reiter{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.reiter::-webkit-scrollbar{display:none}
+@media (max-height:460px){#leiste.bk .bkzl{flex:0 1 38%;min-width:0;padding-bottom:0}#leiste.bk .bkzl+.zeile{width:auto;flex:1 1 55%;min-width:0}#leiste.bk .bkrt{max-width:330px;margin-left:auto}#leiste.bk .stoffband{flex:1 1 48%}.wz.pl{height:58px}.wz.pl canvas{height:32px}#leiste.bk .wzband{flex:1 1 40%}#leiste.bk .zeile:first-child{width:auto;flex:1 1 42%}#leiste.bk .filter{flex:1 1 42%;padding-top:3px}}
