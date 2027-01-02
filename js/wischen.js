@@ -1,5 +1,5 @@
 // Scrollen überall gleich: Finger (mit Ersatz, falls der Browser nicht selbst scrollt), Maus ziehen, Mausrad
-const Wischen=(()=>{const FELD='.band,.karten,.liste,.blatt,#editor,.voll';let g=null,lauf=0,zuletzt=0,sperr=0;
+const Wischen=(()=>{const FELD='.band,.kr,.karten,.liste,.blatt,#editor,.voll';let g=null,lauf=0,zuletzt=0,sperr=0;
   const kann=(e,x)=>x?e.scrollWidth-e.clientWidth>2:e.scrollHeight-e.clientHeight>2&&/auto|scroll/.test(getComputedStyle(e).overflowY);
   // Nächstes Feld nach oben, das in diese Richtung wirklich scrollen kann
   const suche=(e,x)=>{for(let f=e.closest(FELD);f;f=f.parentElement&&f.parentElement.closest(FELD))if(kann(f,x))return f;return null};

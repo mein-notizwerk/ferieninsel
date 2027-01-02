@@ -66,6 +66,42 @@ const BAUTEN = {
   palmenhaus: {name:'Palmenhaus',   kat:'spass', w:6,d:5, kosten:450000,  ab:14, nur:1, kap:160, preis:26, unterhalt:260, text:'Tropische Pflanzen unter riesigen Glaskuppeln.'},
   aquarium:   {name:'Großaquarium', kat:'spass', w:7,d:6, kosten:1200000, ab:18, nur:1, kap:240, preis:32, unterhalt:460, text:'Haie, Rochen und Korallen hinter meterhohem Glas.'},
   himmelsturm:{name:'Himmelsturm',  kat:'spass', w:5,d:5, kosten:3000000, ab:22, nur:1, kap:320, preis:38, unterhalt:700, text:'Das Wahrzeichen eurer Insel. Von oben seht ihr alles.'},
+  // Neu in Version 27: Freizeit, Sehenswertes, Dienste für die ganze Insel und weitere Werke
+  // reiz/weit = so viel Prozent mehr verdienen Gebäude in so vielen Feldern Umkreis; verk, brand, gesund, kultur = für so viele Betten (brand: Gebäude) reicht es
+  cafe:       {name:'Café',         kat:'essen', w:3,d:3, kosten:1400,  ab:3, kap:22, preis:11, unterhalt:14, ware:'eis', text:'Frischer Kaffee, Kuchen und Tische in der Sonne.'},
+  strandclub: {name:'Strandclub',   kat:'essen', w:4,d:4, kosten:24000, ab:9, kap:70, preis:22, unterhalt:110, ware:'cocktail', text:'Musik, Lichterketten und Liegeinseln. Abends ist es hier laut.'},
+  markthalle: {name:'Markthalle',   kat:'essen', w:5,d:4, kosten:60000, ab:12, kap:110, preis:21, unterhalt:150, ware:'pizza', text:'Obst, Fisch und warme Küche an vielen kleinen Ständen.'},
+  volley:     {name:'Volleyballfeld',kat:'spass', w:4,d:3, kosten:500,  ab:2, kap:14, preis:8,  unterhalt:5,  text:'Sand, Netz und zwei Mannschaften.'},
+  boote:      {name:'Bootsverleih', kat:'spass', w:4,d:3, kosten:2200,  ab:4, kap:18, preis:20, unterhalt:26, text:'Kajaks, Tretboote und Bretter zum Ausleihen.'},
+  reiten:     {name:'Reiterhof',    kat:'spass', w:5,d:5, kosten:8000,  ab:6, kap:26, preis:25, unterhalt:60, text:'Stall, Koppel und Ausritte für Groß und Klein.'},
+  klettern:   {name:'Kletterpark',  kat:'spass', w:5,d:4, kosten:12000, ab:7, kap:34, preis:25, unterhalt:60, text:'Seile, Brücken und Plattformen hoch zwischen Masten.'},
+  bowling:    {name:'Bowlingbahn',  kat:'spass', w:4,d:4, kosten:16000, ab:8, kap:36, preis:23, unterhalt:90, text:'Auch bei Regen und Sturm geöffnet.'},
+  kino:       {name:'Inselkino',    kat:'spass', w:4,d:4, kosten:26000, ab:9, kap:60, preis:20, unterhalt:110, kultur:50, text:'Große Leinwand und Popcorn, bei jedem Wetter.'},
+  kart:       {name:'Kartbahn',     kat:'spass', w:7,d:5, kosten:36000, ab:10, kap:44, preis:30, unterhalt:150, text:'Kurven, Reifenstapel und flotte Karts. Ziemlich laut.'},
+  wasserpark: {name:'Wasserpark',   kat:'spass', w:7,d:6, kosten:150000,ab:13, nur:2, kap:130, preis:27, unterhalt:300, text:'Rutschen, Strömungskanal und Wasserpilz.'},
+  achterbahn: {name:'Achterbahn',   kat:'spass', w:9,d:6, kosten:700000,ab:17, nur:1, kap:200, preis:32, unterhalt:520, text:'Ein Looping mit Meerblick. Bei Wind bleibt sie stehen.'},
+  denkmal:    {name:'Denkmal',      kat:'spass', tab:'sehen', w:2,d:2, kosten:900,   ab:3, nur:3, kap:6,  preis:3,  unterhalt:2,  reiz:3, weit:6, text:'Ein beliebter Treffpunkt. Rundherum wird mehr verdient.'},
+  aussicht:   {name:'Aussichtsturm',kat:'spass', tab:'sehen', w:2,d:2, kosten:2400,  ab:4, nur:3, kap:12, preis:9,  unterhalt:8,  reiz:4, weit:8, text:'Über die Treppe nach oben: Blick über Strand und Meer.'},
+  leuchtturm: {name:'Leuchtturm',   kat:'spass', tab:'sehen', w:3,d:3, kosten:7000,  ab:5, nur:2, kap:20, preis:12, unterhalt:20, reiz:5, weit:9, schutz:30, text:'Weist Schiffen den Weg und lockt Besucher an.'},
+  windmuehle: {name:'Alte Windmühle',kat:'spass',tab:'sehen', w:3,d:3, kosten:9500,  ab:6, nur:2, kap:18, preis:12, unterhalt:18, reiz:5, weit:9, kultur:20, text:'Mahlt noch wie früher. Zum Anschauen und Mitmachen.'},
+  japangarten:{name:'Japanischer Garten',kat:'spass',tab:'sehen',w:5,d:4,kosten:15000,ab:7, nur:2, kap:30, preis:13, unterhalt:30, reiz:7, weit:10, text:'Rotes Tor, Teich und geharkter Kies. Hier wird es ruhig.'},
+  museum:     {name:'Inselmuseum',  kat:'spass', tab:'sehen', w:5,d:4, kosten:30000, ab:8, nur:2, kap:55, preis:17, unterhalt:90, reiz:6, weit:10, kultur:110, text:'Schiffe, Muscheln und die Geschichte eurer Insel.'},
+  uhrturm:    {name:'Uhrturm',      kat:'spass', tab:'sehen', w:2,d:2, kosten:34000, ab:10, nur:1, kap:20, preis:10, unterhalt:20, reiz:8, weit:12, text:'Schlägt jede Stunde und ist von überall zu sehen.'},
+  theater:    {name:'Amphitheater', kat:'spass', tab:'sehen', w:6,d:5, kosten:85000, ab:11, nur:1, kap:120, preis:21, unterhalt:180, reiz:8, weit:12, kultur:200, text:'Steinerne Ränge, Konzerte und Theater unter freiem Himmel.'},
+  burg:       {name:'Burgruine',    kat:'spass', tab:'sehen', w:6,d:5, kosten:190000,ab:14, nur:1, kap:110, preis:20, unterhalt:140, reiz:10, weit:14, kultur:120, text:'Mauern, Türme und ein Burghof voller Geschichten.'},
+  sternwarte: {name:'Sternwarte',   kat:'spass', tab:'sehen', w:4,d:4, kosten:420000,ab:16, nur:1, kap:90, preis:25, unterhalt:220, reiz:9, weit:14, kultur:180, text:'Unter der Kuppel schaut ihr bis zu fernen Planeten.'},
+  apotheke:   {name:'Apotheke',     kat:'technik', tab:'dienst', w:3,d:2, kosten:1400,  ab:4, nur:3, gesund:45, unterhalt:8,  kurz:'Gesundheit', text:'Sonnencreme, Pflaster und guter Rat.'},
+  buswache:   {name:'Busbahnhof',   kat:'technik', tab:'dienst', w:5,d:3, kosten:4200,  ab:5, nur:3, verk:80, unterhalt:22, kurz:'Weniger Stau', text:'Kleine Elektrobusse bringen Gäste ans Ziel. Entlastet die Straßen.'},
+  feuerwache: {name:'Feuerwache',   kat:'technik', tab:'dienst', w:4,d:4, kosten:5200,  ab:5, nur:3, brand:28, schutz:20, unterhalt:24, kurz:'Feuerschutz', text:'Zwei Löschfahrzeuge und ein Schlauchturm schützen eure Gebäude.'},
+  inselwache: {name:'Inselwache',   kat:'technik', tab:'dienst', w:3,d:3, kosten:6500,  ab:6, nur:3, schutz:120, unterhalt:26, kurz:'Sicherheit', text:'Hilft bei verlorenen Schlüsseln und sorgt für ruhige Nächte.'},
+  bibliothek: {name:'Bibliothek',   kat:'technik', tab:'dienst', w:4,d:3, kosten:9000,  ab:7, nur:2, kultur:70, unterhalt:22, kurz:'Kultur', text:'Urlaubslektüre, Lesesessel und Vorlesestunden.'},
+  krankenhaus:{name:'Krankenhaus',  kat:'technik', tab:'dienst', w:7,d:5, kosten:130000,ab:12, nur:1, gesund:420, schutz:150, unterhalt:180, kurz:'Gesundheit', text:'Notaufnahme, Zimmer mit Meerblick und ein Landeplatz auf dem Dach.'},
+  kokoshain:  {name:'Kokoshain',    kat:'technik', tab:'werk', w:4,d:4, kosten:900,  ab:4, nur:3, unterhalt:1, kurz:'Kokosfasern', text:'Palmen voller Nüsse. Aus den Fasern wird Seil.'},
+  obsthain:   {name:'Obsthain',     kat:'technik', tab:'werk', w:4,d:4, kosten:600,  ab:3, nur:3, unterhalt:1, kurz:'Obst',        text:'Orangen und Zitronen in der Inselsonne.'},
+  saftpresse: {name:'Saftmanufaktur',kat:'technik',tab:'werk', w:4,d:4, kosten:1200, ab:3, nur:3, unterhalt:2, kurz:'Fruchtsaft',  text:'Presst Obst zu Saft. Cafés und Clubs brauchen ihn zur Eröffnung.'},
+  seilerei:   {name:'Seilerei',     kat:'technik', tab:'werk', w:5,d:3, kosten:1500, ab:4, nur:3, unterhalt:2, kurz:'Seile',       text:'Dreht Kokosfasern auf einer langen Bahn zu festen Seilen.'},
+  zementwerk: {name:'Zementwerk',   kat:'technik', tab:'werk', w:5,d:4, kosten:9000, ab:6, nur:3, unterhalt:9, kurz:'Zement',      text:'Brennt Stein und Lehm im Drehofen. Laut, also weg von Unterkünften.'},
+  lampenwerk: {name:'Lampenwerk',   kat:'technik', tab:'werk', w:4,d:4, kosten:12000,ab:7, nur:3, unterhalt:6, kurz:'Leuchten',    text:'Baut aus Glas, Messing und Elektrik Lampen für Bühne und Straße.'},
   eimer:   {name:'Abfalleimer', tab:'wege', kat:'deko', w:1,d:1, kosten:4,  ab:1, deko:0.2, rein:5, max:1, text:'Je mehr Gäste, desto mehr Eimer braucht ihr.'},
   strasse: {name:'Straße',       kat:'deko', tab:'wege', w:2,d:2, kosten:12, ab:1, deko:0.2, max:1, text:'Verbindet sich von selbst. Gebäude direkt an der Straße verdienen 10 % mehr.'},
   weg:     {name:'Weg', tab:'wege',         kat:'deko', w:1,d:1, kosten:3,  ab:1, deko:0.2, max:1, frei:1, text:'Pflasterweg. Einfach auf die Felder tippen.'},
@@ -96,6 +132,8 @@ const STOFFE = {
   latex:  {name:'Kautschuk',   eins:'Kautschuk',   roh:1, ab:4, von:'Kautschukplantage'},
   kupfer: {name:'Kupfererz',   eins:'Kupfererz',   roh:1, ab:5, von:'Kupfermine'},
   marmor: {name:'Marmorblöcke',eins:'Marmorblock', roh:1, ab:6, von:'Marmorbruch'},
+  obst:   {name:'Obst',        eins:'Kiste Obst',  roh:1, ab:3, von:'Obsthain'},
+  kokos:  {name:'Kokosfasern', eins:'Bündel Fasern',roh:1, ab:4, von:'Kokoshain'},
   axt:       {name:'Axt',        eins:'Axt',        wz:1, ab:1, von:'Werkzeugschmiede', tut:'Bäume fällen'},
   saege:     {name:'Säge',       eins:'Säge',       wz:1, ab:1, von:'Werkzeugschmiede', tut:'Bretter, Parkett und Fenster zuschneiden'},
   schaufel:  {name:'Schaufel',   eins:'Schaufel',   wz:1, ab:1, von:'Werkzeugschmiede', tut:'Pflanzen, Sand und Lehm schaufeln'},
@@ -108,6 +146,10 @@ const STOFFE = {
   parkett:{name:'Parkett',     eins:'Parkett',     ab:4, von:'Tischlerei'},
   stahl:  {name:'Stahl',       eins:'Stahl',       ab:5, von:'Stahlwerk'},
   fenster:{name:'Fenster',     eins:'Fenster',     ab:6, von:'Tischlerei'},
+  saft:   {name:'Fruchtsaft',  eins:'Kiste Saft',  ab:3, von:'Saftmanufaktur'},
+  seil:   {name:'Seile',       eins:'Seil',        ab:4, von:'Seilerei'},
+  zement: {name:'Zement',      eins:'Sack Zement', ab:6, von:'Zementwerk'},
+  leuchte:{name:'Leuchten',    eins:'Leuchte',     ab:7, von:'Lampenwerk'},
   stoff:  {name:'Stoff',       eins:'Stoff',       ab:2, von:'Weberei'},
   flecht: {name:'Flechtwerk',  eins:'Flechtwerk',  ab:2, von:'Weberei'},
   keramik:{name:'Keramik',     eins:'Keramik',     ab:3, von:'Töpferei'},
@@ -138,12 +180,16 @@ const REZEPTE = {
   farbe:  {in:{bluete:3},          n:4, min:5,  werk:'farbmuehle'},
   elektrik:{in:{kupfer:2,latex:1}, n:3, min:9,  werk:'elektro'},
   messing:{in:{kupfer:3,stamm:1},  n:3, min:11, werk:'elektro'},
-  platten:{in:{marmor:2},          n:3, min:10, werk:'steinmetz'}
+  platten:{in:{marmor:2},          n:3, min:10, werk:'steinmetz'},
+  saft:   {in:{obst:3},            n:4, min:5,  werk:'saftpresse'},
+  seil:   {in:{kokos:3},           n:3, min:6,  werk:'seilerei'},
+  zement: {in:{stein:3,lehm:1},    n:4, min:9,  werk:'zementwerk'},
+  leuchte:{in:{glas:1,messing:1,elektrik:1},n:2, min:12, werk:'lampenwerk'}
 };
 // Gruben füllen sich von selbst (Stück je Stunde), der Forst wächst und wird nach der Ernte neu bepflanzt
 const GRUBEN = {sandgrube:{r:'sand',h:40,wz:'schaufel'}, lehmgrube:{r:'lehm',h:40,wz:'schaufel'}, steinbruch:{r:'stein',h:36,wz:'spitzhacke'}, erzmine:{r:'erz',h:30,wz:'spitzhacke'}, kupfermine:{r:'kupfer',h:30,wz:'spitzhacke'}, marmorbruch:{r:'marmor',h:24,wz:'spitzhacke'}};
 // Felder und Plantagen: n Stück nach min Minuten, je = so viel schafft ein Werkzeugeinsatz, bleibt = muss nicht neu gepflanzt werden
-const FELDER = {forst:{r:'stamm',min:45,n:14,wz:'axt',je:3}, baumwollfeld:{r:'baumwolle',min:30,n:15,wz:'sichel',je:5}, bambushain:{r:'bambus',min:25,n:15,wz:'sichel',je:5}, faerbergarten:{r:'bluete',min:35,n:15,wz:'sichel',je:5}, kautschuk:{r:'latex',min:50,n:14,wz:'sichel',je:5,bleibt:1}};
+const FELDER = {forst:{r:'stamm',min:45,n:14,wz:'axt',je:3}, baumwollfeld:{r:'baumwolle',min:30,n:15,wz:'sichel',je:5}, bambushain:{r:'bambus',min:25,n:15,wz:'sichel',je:5}, faerbergarten:{r:'bluete',min:35,n:15,wz:'sichel',je:5}, kautschuk:{r:'latex',min:50,n:14,wz:'sichel',je:5,bleibt:1}, obsthain:{r:'obst',min:35,n:15,wz:'sichel',je:5,bleibt:1}, kokoshain:{r:'kokos',min:40,n:14,wz:'sichel',je:5,bleibt:1}};
 const HANDARBEIT = .25;   // Wer selbst mit anpackt, holt ein Viertel mehr heraus
 const FORST_MIN = 45, BAUM_MIN = 180, BAUM_STAMM = 3, FELS_STEIN = 3, SCHLAG = 5;   // so viel Sand, Lehm, Stein oder Erz schafft ein Schlag mit dem Werkzeug
 // Baumaterial für den Bau (Stufe 1); jeder Ausbau braucht mehr
@@ -156,7 +202,11 @@ const MATERIAL = {
   forst:{bretter:6}, sandgrube:{bretter:8}, lehmgrube:{bretter:8}, steinbruch:{bretter:10}, erzmine:{bretter:12,quader:6}, saegewerk:{bretter:6}, glashuette:{bretter:6,glas:4}, ziegelei:{bretter:6,ziegel:6}, steinmetz:{ziegel:8,quader:4}, tischlerei:{bretter:10,ziegel:4}, schmelze:{ziegel:14,quader:10}, lagerhaus:{bretter:12}, werkstatt:{bretter:6},
   baumwollfeld:{bretter:5}, bambushain:{bretter:5}, faerbergarten:{bretter:8}, kautschuk:{bretter:10}, kupfermine:{bretter:12,quader:6}, marmorbruch:{bretter:14,stahl:4}, weberei:{bretter:8}, toepferei:{bretter:8,ziegel:6}, farbmuehle:{bretter:10,ziegel:4}, elektro:{ziegel:14,quader:8,glas:6},
   diesel:{bretter:6}, akku:{ziegel:6,glas:6}, schilf:{bretter:3,sand:6},
-  eimer:{bretter:1}, strasse:{stein:1}, weg:{stein:1}, blumen:{schaufel:1}, palme:{schaufel:1}, baum:{schaufel:1}, bank:{bretter:2}, laterne:{bretter:2}, liege:{bretter:1}, brunnen:{ziegel:8}
+  eimer:{bretter:1}, strasse:{stein:1}, weg:{stein:1}, blumen:{schaufel:1}, palme:{schaufel:1}, baum:{schaufel:1}, bank:{bretter:2}, laterne:{bretter:2}, liege:{bretter:1}, brunnen:{ziegel:8},
+  cafe:{bretter:10,glas:6,saft:4}, strandclub:{bretter:20,seil:8,saft:20,leuchte:6}, markthalle:{stahl:16,zement:20,glas:24,saft:16}, volley:{bretter:4,sand:10}, boote:{bretter:14,seil:6}, reiten:{bretter:30,ziegel:16,seil:8}, klettern:{bretter:24,seil:24,stahl:8}, bowling:{ziegel:24,parkett:20,leuchte:4}, kino:{ziegel:26,polster:20,leuchte:8}, kart:{zement:30,stahl:12,latex:24}, wasserpark:{keramik:50,zement:40,glas:20,stahl:20}, achterbahn:{stahl:120,zement:60,elektrik:30,leuchte:20},
+  denkmal:{stein:20,ziegel:6}, aussicht:{bretter:24,quader:4}, leuchtturm:{ziegel:24,quader:10,glas:8}, windmuehle:{bretter:20,quader:12,stoff:10}, japangarten:{bretter:16,quader:14,farbe:8,bambus:16}, museum:{quader:30,zement:16,glas:20,leuchte:6}, uhrturm:{quader:24,zement:14,messing:10}, theater:{quader:60,zement:30,leuchte:16}, burg:{quader:110,zement:40,bretter:40}, sternwarte:{zement:50,stahl:50,glas:40,messing:30},
+  apotheke:{bretter:8,ziegel:8,glas:4}, buswache:{ziegel:14,quader:10,glas:8}, feuerwache:{ziegel:24,quader:8,glas:6}, inselwache:{ziegel:20,quader:8,glas:8}, bibliothek:{ziegel:18,bretter:24,glas:10}, krankenhaus:{zement:50,stahl:40,glas:50,elektrik:20},
+  kokoshain:{bretter:8}, obsthain:{bretter:8}, saftpresse:{bretter:10,ziegel:4}, seilerei:{bretter:14}, zementwerk:{ziegel:16,quader:14,stahl:4}, lampenwerk:{ziegel:16,quader:8,glas:10}
 };
 // Jede besondere Bauart braucht zusätzlich ihre eigenen Stoffe; die erste Bauart kommt ohne aus
 const STILSTOFF = {
@@ -165,7 +215,10 @@ const STILSTOFF = {
   minigolf:['','stoff,farbe','bambus','elektrik,farbe'], pool:['','keramik','platten,glas','latex,farbe'], tennis:['','farbe','latex,farbe','sand,stoff'], tauchen:['','quader,farbe','bambus,latex','stahl,elektrik'], riesenrad:['','glas,messing','messing,farbe','stoff,farbe'],
   solar:['','bretter','elektrik','elektrik,bambus'], windrad:['','bretter,stoff','stahl,elektrik','farbe'], diesel:['','ziegel'], akku:['','ziegel'], wasserwerk:['','ziegel'], recycling:['','farbe'], schilf:['','bambus'], klaerwerk:['','quader'], muellwerk:['','keramik,farbe'], flughafen:['','bambus,flecht'], rettung:['','farbe','bambus'],
   zuhause:['','stamm','quader,farbe'], verwaltung:['','glas'], cartstation:['','flecht'], klinik:['','bambus,flecht'], palmenhaus:['','platten'], aquarium:['','keramik,farbe'], himmelsturm:['','platten,keramik'],
-  weg:['','bretter','','keramik'], bank:['','','quader','stoff'], laterne:['','glas','bambus','stoff'], liege:['','flecht','flecht','stoff'], brunnen:['','keramik','platten','keramik'], eimer:['','','farbe','stahl']
+  weg:['','bretter','','keramik'], bank:['','','quader','stoff'], laterne:['','glas','bambus','stoff'], liege:['','flecht','flecht','stoff'], brunnen:['','keramik','platten','keramik'], eimer:['','','farbe','stahl'],
+  cafe:['','stoff,farbe'], strandclub:['','flecht,farbe'], markthalle:['','ziegel,messing'], volley:['','farbe'], boote:['','flecht,bambus'], reiten:['','quader'], klettern:['','bambus,farbe'], bowling:['','farbe'], kino:['','keramik,farbe'], kart:['','farbe'], wasserpark:['','farbe,keramik'], achterbahn:['','bretter,farbe'],
+  denkmal:['','platten'], aussicht:['','stahl,glas'], leuchtturm:['','farbe'], windmuehle:['','ziegel,farbe'], japangarten:['','platten'], museum:['','platten'], uhrturm:['','ziegel,farbe'], theater:['','platten'], burg:['','zement,ziegel'], sternwarte:['','ziegel,kupfer'],
+  apotheke:['','farbe'], buswache:['','bambus,flecht'], feuerwache:['','farbe'], inselwache:['','farbe'], bibliothek:['','glas,stahl'], krankenhaus:['','ziegel,farbe']
 };
 function stilMat(t,v,s=1) { const L=((STILSTOFF[t]||[])[v||0]||'').split(',').filter(Boolean), o={}; if (!L.length) return o; let g=0; for (const k in MATERIAL[t]) g+=MATERIAL[t][k]; const f=s===1?1:.7*Math.pow(s,1.2); for (const k of L) o[k]=Math.max(1,Math.ceil(g*.3*f/L.length)); return o; }
 // Umgestalten: Die neue Bauart kostet ihre Stoffe, zurück zur einfachen geht umsonst
@@ -382,12 +435,14 @@ const ABSCHNITT = 600000, WINDRAD = {an:4, voll:13, aus:25}, RAD_WIND = 15;
 const KABEL_KW = 45, QUELLE_M3 = 16, ENTSALZEN_KWH = 4;   // Seekabel und Inselquelle reichen für den Anfang
 // Bedarf auf Stufe 1: Strom in kW, Wasser in m³ pro Tag
 const BEDARF = {huette:[2,.6],haus:[5,1.2],hotel:[16,4],anlage:[48,11],eis:[3,.4],bar:[4,.8],restaurant:[12,3],spielplatz:[0,0],minigolf:[1,.4],pool:[12,6],tennis:[3,.5],tauchen:[5,1],riesenrad:[24,0],recycling:[4,.5],zuhause:[2,.6],verwaltung:[4,.4],cartstation:[3,.1],klinik:[6,1.2],saegewerk:[4,.1],glashuette:[7,.2],ziegelei:[3,.3],steinmetz:[5,.5],tischlerei:[4,.1],schmelze:[16,.5],werkstatt:[2,.1],palmenhaus:[20,14],aquarium:[45,18],himmelsturm:[40,4],brunnen:[1,.3],laterne:[.05,0],klaerwerk:[7,0],muellwerk:[0,1],flughafen:[30,5]};
+for (const [neu,wie,tausch] of [['cafe','eis'],['strandclub','bar'],['markthalle','restaurant'],['museum','verwaltung',{schreib:0,kueche:0,kuehl:0,tisch:0}],['bibliothek','verwaltung',{schreib:'regal',kueche:0,kuehl:0}],['inselwache','verwaltung'],['apotheke','klinik',{untersuch:0}],['krankenhaus','klinik'],['feuerwache','recycling'],['bowling','bar'],['kino','bar'],['saftpresse','tischlerei'],['seilerei','tischlerei'],['zementwerk','ziegelei'],['lampenwerk','schmelze']]) { const G=GRUND[wie]; GRUND[neu]=tausch?{...G,m:G.m.filter(m=>tausch[m[0]]!==0).map(m=>[tausch[m[0]]||m[0],...m.slice(1)])}:G; }
 for (const [neu,wie] of [['weberei','tischlerei'],['toepferei','ziegelei'],['farbmuehle','saegewerk'],['elektro','schmelze']]) GRUND[neu]=GRUND[wie];
 Object.assign(BEDARF,{weberei:[4,.3],toepferei:[4,.4],farbmuehle:[3,.4],elektro:[14,.3]});
-const DRAUSSEN = ['spielplatz','minigolf','pool','tennis','tauchen','riesenrad'];
+Object.assign(BEDARF,{cafe:[4,.9],strandclub:[14,3],markthalle:[18,4],volley:[0,.1],boote:[1,.3],reiten:[3,3],klettern:[2,.2],bowling:[14,.6],kino:[18,.6],kart:[20,.4],wasserpark:[34,20],achterbahn:[60,1],aussicht:[1,0],leuchtturm:[5,.2],windmuehle:[1,.1],japangarten:[2,2],museum:[12,.8],uhrturm:[1,0],theater:[16,1],burg:[6,1],sternwarte:[20,.6],apotheke:[3,.3],buswache:[12,.3],feuerwache:[5,.8],inselwache:[5,.4],bibliothek:[5,.3],krankenhaus:[36,9],saftpresse:[4,.8],seilerei:[3,.1],zementwerk:[16,.5],lampenwerk:[14,.3]});
+const DRAUSSEN = ['spielplatz','minigolf','pool','tennis','tauchen','riesenrad','volley','boote','reiten','klettern','kart','wasserpark','achterbahn','aussicht','japangarten','theater','burg'];
 // Preise für die Gäste: f = Einnahmen je Gast
 const PREISE = [{name:'Günstig',f:.87},{name:'Normal',f:1},{name:'Teuer',f:1.15}];
-const LAERM = {diesel:5,windrad:4,recycling:4,muellwerk:5,flughafen:7,saegewerk:3,steinbruch:4,erzmine:3,schmelze:4,kupfermine:3,marmorbruch:4,elektro:3};   // Abstand in Zellen, in dem Unterkünfte gestört werden
+const LAERM = {diesel:5,windrad:4,recycling:4,muellwerk:5,flughafen:7,saegewerk:3,steinbruch:4,erzmine:3,schmelze:4,kupfermine:3,marmorbruch:4,elektro:3,zementwerk:4,kart:4,strandclub:3,achterbahn:4};   // Abstand in Zellen, in dem Unterkünfte gestört werden
 const MUELL_MAX = 12, EIGENE_REINIGUNG = 6;
 // Wählbare Bauarten je Gebäude und Deko (b.v) und Farbwelten (b.f). Reine Optik: Preis und Wirkung bleiben gleich.
 const STILE = {
@@ -406,7 +461,11 @@ const STILE = {
   weg:['Pflaster','Holzsteg','Trittsteine','Terrakotta'], blumen:['Buntes Beet','Lavendel','Sonnenblumen','Steingarten'],
   palme:['Kokospalme','Zwillingspalme','Fächerpalme','Bananenstaude'], baum:['Kirschbaum','Laubbaum','Zypresse','Orangenbaum'],
   bank:['Holzbank','Weiße Bank','Steinbank','Hollywoodschaukel'], laterne:['Klassisch','Modern','Fackel','Lampions'],
-  liege:['Liege & Schirm','Strohschirm','Strandkorb','Hängematte'], brunnen:['Klassisch','Wasserspiel','Muschelbrunnen','Seerosenteich']
+  liege:['Liege & Schirm','Strohschirm','Strandkorb','Hängematte'], brunnen:['Klassisch','Wasserspiel','Muschelbrunnen','Seerosenteich'],
+  cafe:['Gartencafé','Pariser Café'], strandclub:['Weiße Lounge','Tropenclub'], markthalle:['Stahl und Glas','Backsteinhalle'], volley:['Strandfeld','Buntes Feld'], boote:['Bootshaus','Strohhütte'], reiten:['Holzstall','Steinhof'], klettern:['Holzmasten','Bambuswald'], bowling:['Modern','Fünfzigerjahre'], kino:['Modern','Art déco'], kart:['Rennstrecke','Bunte Bahn'], wasserpark:['Blaue Rutschen','Regenbogen'], achterbahn:['Stahlbahn','Holzbahn'],
+  denkmal:['Seefahrer','Marmordelfine'], aussicht:['Holzturm','Glasturm'], leuchtturm:['Rot-weiß','Blau-weiß'], windmuehle:['Holländisch','Griechisch'], japangarten:['Rotes Tor','Steingarten'], museum:['Modern','Säulenhalle'], uhrturm:['Naturstein','Backstein'], theater:['Sandstein','Marmor'], burg:['Ruine','Märchenburg'], sternwarte:['Weiße Kuppel','Kupferkuppel'],
+  apotheke:['Weißes Haus','Mintgrün'], buswache:['Glasdach','Strohdach'], feuerwache:['Backstein','Modern'], inselwache:['Weiß und Blau','Strandwache'], bibliothek:['Backstein','Glasbau'], krankenhaus:['Modern','Ziegelbau'],
+  kokoshain:['Palmenhain','Dichter Hain'], obsthain:['Orangen','Zitronen'], saftpresse:['Holzhaus','Weiße Manufaktur'], seilerei:['Holzbahn','Blaue Bahn'], zementwerk:['Beton','Blech'], lampenwerk:['Backsteinhalle','Blechhalle']
 };
 const FARBEN = [['Original',null],['Meerblau','#5b9dbd'],['Koralle','#e58a76'],['Sonnengelb','#ecc562'],['Mint','#8ccab4'],['Weiß','#f5f3ee'],['Terrakotta','#c9764f'],['Lavendel','#ab98cf'],['Rosa','#eab0c2'],['Oliv','#8d9a5e'],
   ['Creme','#ebdfc6'],['Sand','#d8c3a0'],['Hellgrau','#c3c7c8'],['Anthrazit','#3f464b'],['Schwarz','#1f2224'],['Himmelblau','#a9cfe0'],['Nachtblau','#27405e'],['Petrol','#1f6a70'],['Salbei','#a9b79a'],['Tannengrün','#2f5a44'],['Bordeaux','#7a2c3b'],['Senf','#c9962f'],['Taupe','#9c8b7c'],['Schokobraun','#5a3c2b'],['Aprikose','#f0b88e'],['Ziegelrot','#a8442f']];
@@ -535,6 +594,13 @@ const ZIELE = [
   {t:'Baut sechs Gebäude in einer besonderen Bauart', lohn:40000, f:s=>alle(s).filter(b=>b.v&&BAUTEN[b.t].kat!=='deko').length>=6},
   {t:'Spielt 100 Gäste-Duelle', lohn:400000, f:s=>(s.stat.duelle||0)>=100},
   {t:'Baut selbst ein Haus, in dem Gäste wohnen', lohn:1500, f:s=>bkBetten(s)>0}
+  ,{t:'Baut eine Sehenswürdigkeit', lohn:2000, f:s=>sehenswert(s).length>=1},
+  {t:'Alle Gästehäuser liegen an einem Weg', lohn:2500, f:s=>{const N=wegNetz(s);return alle(s).filter(b=>GAESTE_KAT.includes(BAUTEN[b.t].kat)).every(b=>erreicht(b,N))&&bkGruppen(s).every(g=>bkGruppeErreicht(g,N))}},
+  {t:'Baut eine Feuerwache', lohn:6000, f:s=>anzahl(s,'feuerwache')>=1},
+  {t:'Bietet 10 verschiedene Freizeitangebote', lohn:20000, f:s=>new Set(alle(s).filter(b=>BAUTEN[b.t].kat==='spass').map(b=>b.t)).size>=10},
+  {t:'Besitzt 5 Sehenswürdigkeiten', lohn:60000, f:s=>new Set(sehenswert(s).map(b=>b.t)).size>=5},
+  {t:'Haltet Verkehr, Feuerschutz, Gesundheit und Kultur bei 100 % mit 200 Gästen', lohn:150000, f:s=>{const w=werte(s);return wegeAn(s)&&w.gaeste>=200&&['verkehr','brand','gesund','kultur'].every(k=>w.fak[k]>=.999)}},
+  {t:'Baut die Achterbahn', lohn:400000, f:s=>anzahl(s,'achterbahn')>=1}
 ];
 const WARE = {eis:'Eis',cocktail:'Cocktail',pizza:'Pizza',handtuch:'Handtuch',spass:'Ein bisschen Spaß'};
 const DUELLE = ['Schiffe versenken','Bunte Karten','Vier in einer Reihe','Paare finden'];
@@ -638,7 +704,7 @@ function wandle4(s) {
 }
 
 function neu(now, name) {
-  const s = {v:4, rev:0, name:name||'Unsere Ferieninsel', geld:30000, eur:1, umsatz:0, land:{}, bauten:{}, nr:1, zeit:now, start:now, ziel:0, wunsch:null, wnr:1, stat:{wuensche:0,kosten:0}, lager:{bretter:24,axt:12,saege:12,schaufel:12,spitzhacke:12}};
+  const s = {v:4, rev:0, name:name||'Unsere Ferieninsel', geld:30000, eur:1, wege:0, umsatz:0, land:{}, bauten:{}, nr:1, zeit:now, start:now, ziel:0, wunsch:null, wnr:1, stat:{wuensche:0,kosten:0}, lager:{bretter:24,axt:12,saege:12,schaufel:12,spitzhacke:12}};
   START.forEach((q,j)=>[...q].forEach((c,i)=>{ if (c==='x') s.land[(i-7)+','+(j-6)]=1; }));
   const setze=(t,x,z,r)=>{ s.bauten['b'+s.nr++]={t,x,z,r:r||0,s:1,k:0,...(BAUTEN[t].raum?{m:[],wand:0,boden:0}:{})}; };
   setze('huette',-6,-4);
@@ -665,7 +731,7 @@ function wetter(s,now) { const n=Math.floor(now/ABSCHNITT); if (now-s.start<1800
 const windkraft = v => v<WINDRAD.an||v>=WINDRAD.aus?0:Math.min(1,(v**3-WINDRAD.an**3)/(WINDRAD.voll**3-WINDRAD.an**3));
 // Geschlossen oder verändert durch das Wetter
 function wetterFaktor(t,wt) {
-  const W=WETTER[wt]; if (t==='riesenrad'&&W.wind>=RAD_WIND) return 0;
+  const W=WETTER[wt]; if ((t==='riesenrad'||t==='achterbahn')&&W.wind>=RAD_WIND) return 0;
   if (t==='flughafen') return wt==='gewitter'||wt==='sturm'?0:1;
   if (DRAUSSEN.includes(t)) return wt==='gewitter'||wt==='sturm'?0:wt==='regen'?.6:wt==='sonnig'?1.1:1;
   if (t==='restaurant') return wt==='regen'||wt==='gewitter'||wt==='sturm'?1.15:1;
@@ -702,6 +768,39 @@ function versorgung(s,wt) {
 // Alle abgeleiteten Zahlen: Gäste, Sterne, Einnahmen je Gebäude
 const anStrasse = (b,S) => { const [w,d]=massB(b); for (let i=0;i<w;i++) if (S.has((b.x+i)+','+(b.z-1))||S.has((b.x+i)+','+(b.z+d))) return true; for (let i=0;i<d;i++) if (S.has((b.x-1)+','+(b.z+i))||S.has((b.x+w)+','+(b.z+i))) return true; return false; };
 const strassen = s => { const S=new Set(); for (const id in s.bauten) { const b=s.bauten[id]; if (b.t==='strasse') for (const i of [0,1]) for (const j of [0,1]) S.add((b.x+i)+','+(b.z+j)); } return S; };
+/* ---------- Version 27: Wege, Nachbarschaft und Dienste ----------
+   s.wege = ab diesem Zeitpunkt zählen Wege und die neuen Faktoren; alte Inseln haben drei Tage Zeit */
+const WEGE_FRIST = 3*864e5, wegeAn = s => s.wege!==undefined&&s.zeit>=s.wege, GAESTE_KAT = ['schlafen','essen','spass'];
+const brauchtWeg = t => GAESTE_KAT.includes(BAUTEN[t].kat)||BAUTEN[t].tab==='dienst';
+// Alle Straßen- und Wegfelder, die mit dem Anleger verbunden sind. Reicht keins bis dorthin, zählt das größte Wegenetz
+function wegNetz(s) {
+  const A=strassen(s); for (const id in s.bauten) { const b=s.bauten[id]; if (b.t==='weg') A.add(b.x+','+b.z); } const da=new Set(), N=new Set(), zs=(stegReihe(s)+1)*PZ-6; let gross=[], reicht=false;
+  for (const k0 of [...A].sort()) { if (da.has(k0)) continue; const L=[k0]; da.add(k0); let am=false; for (let i=0;i<L.length;i++) { const [x,z]=L[i].split(',').map(Number); if (Math.abs(x)<=5&&z>=zs) am=true; for (const q of [(x+1)+','+z,(x-1)+','+z,x+','+(z+1),x+','+(z-1)]) if (A.has(q)&&!da.has(q)) { da.add(q); L.push(q); } } if (am) { reicht=true; for (const k of L) N.add(k); } else if (L.length>gross.length) gross=L; }
+  if (!reicht) for (const k of gross) N.add(k); return N;
+}
+const erreicht = (b,N) => anStrasse(b,N);
+// Zusammenhängende Häuser aus dem Baukasten: Teile, die sich eine Ecke teilen
+const _bg=new WeakMap(), bkEcken = k => { const [o,x,z]=bkOrt(k); return (o==='p'?[[x,z]]:o==='h'?[[x,z],[x+1,z]]:o==='v'?[[x,z],[x,z+1]]:[[x,z],[x+1,z],[x,z+1],[x+1,z+1]]).map(c=>c.join()); };
+function bkGruppen(s) {
+  if (!s.bk) return []; const c=_bg.get(s.bk); if (c&&c.n===s.bk.n) return c.L; const T=s.bk.t, E=new Map(), L=[], da=new Set(); for (const k in T) for (const q of bkEcken(k)) { if (!E.has(q)) E.set(q,[]); E.get(q).push(k); }
+  for (const k0 in T) { if (da.has(k0)) continue; const K=[k0], ge=new Set(); da.add(k0); for (let i=0;i<K.length;i++) for (const q of bkEcken(K[i])) { if (ge.has(q)) continue; ge.add(q); for (const k of E.get(q)) if (!da.has(k)) { da.add(k); K.push(k); } }
+    const fuss_=new Set(); for (const k of K) { const [o,x,z,e]=bkOrt(k); if (e) continue; if (o==='h') { fuss_.add(x+','+z); fuss_.add(x+','+(z-1)); } else if (o==='v') { fuss_.add(x+','+z); fuss_.add((x-1)+','+z); } else if (o!=='p') fuss_.add(x+','+z); } L.push({K:new Set(K),fuss:fuss_}); }
+  _bg.set(s.bk,{n:s.bk.n,L}); return L;
+}
+const bkGruppeBei = (s,x,z) => { const E=new Set([[x,z],[x+1,z],[x,z+1],[x+1,z+1]].map(c=>c.join())); for (const g of bkGruppen(s)) for (const k of g.K) if (bkEcken(k).some(q=>E.has(q))) return g; return null; };
+const bkGruppeErreicht = (g,N) => { for (const c of g.fuss) { const [x,z]=c.split(',').map(Number); if (N.has(c)||N.has((x+1)+','+z)||N.has((x-1)+','+z)||N.has(x+','+(z+1))||N.has(x+','+(z-1))) return true; } return false; };
+// Betten in selbst gebauten Häusern, die an einem Weg liegen
+function bkBewohnt(s,N) { const H=bkHaeuser(s); if (!wegeAn(s)||!H.betten) return {betten:bkBetten(s),komfort:H.komfort,ohne:0}; const G=bkGruppen(s), gut=G.map(g=>bkGruppeErreicht(g,N)); let b=0, k=0, ohne=0; for (const r of H.raeume) { if (!r.ok||!r.betten) continue; const c=r.felder[0]+','+r.e, i=G.findIndex(g=>g.K.has('b,'+c)||r.felder.some(f=>g.K.has('b,'+f+','+r.e))); if (i<0||gut[i]) { b+=r.betten; k+=r.betten*r.komfort; } else ohne+=r.betten; } return {betten:Math.min(bkBettenMax(s),b),komfort:b?k/b:0,ohne}; }
+// Sehenswertes in der Nähe bringt mehr Einnahmen, höchstens LAGE_MAX Prozent
+const LAGE_MAX = 30, abstand = (b,q) => { const [w,d]=massB(b), [a,c]=massB(q); return Math.hypot(Math.max(q.x-b.x-w,b.x-q.x-a,0),Math.max(q.z-b.z-d,b.z-q.z-c,0)); };
+const sehenswert = s => alle(s).filter(b=>BAUTEN[b.t].reiz);
+const reizVon = b => Math.round(BAUTEN[b.t].reiz*(1+.25*(b.s-1))), lage = (s,b,L=sehenswert(s)) => Math.min(LAGE_MAX,L.reduce((n,q)=>n+(q!==b&&abstand(b,q)<=BAUTEN[q.t].weit?reizVon(q):0),0));
+// Verkehr, Feuerschutz, Gesundheit und Kultur: kann = dafür reicht es, soll = so viel wird gebraucht, ab = Insellevel
+function dienste(s,betten) {
+  const o={verkehr:{kann:14,soll:betten,ab:5},brand:{kann:10,soll:0,ab:5},gesund:{kann:30,soll:betten,ab:4},kultur:{kann:40,soll:betten,ab:7}}, l=level(s), an=wegeAn(s), N=an?wegNetz(s):null;
+  for (const b of alle(s)) { const B=BAUTEN[b.t], f=1+.5*(b.s-1); if (b.t==='strasse') o.verkehr.kann+=1.2; if (B.kat!=='deko') o.brand.soll++; if (an&&brauchtWeg(b.t)&&!erreicht(b,N)) continue; if (B.verk) o.verkehr.kann+=B.verk*f; for (const k of ['brand','gesund','kultur']) if (B[k]) o[k].kann+=B[k]*f; }
+  o.brand.soll+=bkGruppen(s).length; for (const k in o) { const q=o[k]; q.kann=Math.round(q.kann); q.wert=!an||l<q.ab?1:Math.min(1,q.kann/Math.max(1,q.soll)); } return o;
+}
 // Sauberkeit in Prozent: nähert sich mit der Zeit dem Wert, den Eimer und Recyclinghof schaffen
 function sauberZiel(s,wt) { let last=0, kann=EIGENE_REINIGUNG+kraft(s,'reinigung'); last+=bkBetten(s)*.6; for (const b of alle(s)) { const k=kenn(b); last+=(k.betten||0)*.6; kann+=k.rein; } return Math.max(15,100*Math.min(1,kann/Math.max(1,last))-(wt==='sturm'?20:0)-25*(1-entsorgung(s).muellQ)); }
 function sauberkeit(s,now) {
@@ -731,11 +830,11 @@ function liegenMiete(s,gaeste,sterne,wt,um) {
   return o;
 }
 const LAUNE_WETTER = {sonnig:1,wolkig:.85,windig:.75,regen:.5,gewitter:.35,sturm:.2};
-const GEWICHT = {zimmer:3,essen:2,spass:2,natur:1,sauber:2.5,umwelt:2,strom:1.5,wasser:1.5,sicher:1,ruhe:1.2,preis:1.5,wetter:1};
+const GEWICHT = {zimmer:3,essen:2,spass:2,natur:1,sauber:2.5,umwelt:2,strom:1.5,wasser:1.5,verkehr:1,brand:.8,gesund:1,kultur:1,sicher:1,ruhe:1.2,preis:1.5,wetter:1};
 function werte(s,wt) {
   wt=wt||'wolkig'; const netz=versorgung(s,wt);
-  const L=alle(s); let betten=0, still=0, schutz=kraft(s,'rettung'), kf=0, kEss=0, kSpass=0, deko=0; const arten=new Set(), kapT={}; const nBk=bkBetten(s), kBk=bkHaeuser(s).komfort; betten+=nBk; still+=nBk; kf+=nBk*(.3+kBk/100*1.3);
-  for (const b of L) { const t=BAUTEN[b.t], k=kenn(b);
+  const L=alle(s); let betten=0, still=0, schutz=kraft(s,'rettung'), kf=0, kEss=0, kSpass=0, deko=0; const arten=new Set(), kapT={}; const wAn=wegeAn(s), WN=wegNetz(s), BK=bkBewohnt(s,WN), nBk=BK.betten, kBk=BK.komfort, zuWeg=new Set(); if (wAn) for (const id in s.bauten) { const b=s.bauten[id]; if (brauchtWeg(b.t)&&!erreicht(b,WN)) zuWeg.add(b); } betten+=nBk; still+=nBk; kf+=nBk*(.3+kBk/100*1.3);
+  for (const b of L) { const t=BAUTEN[b.t], k=kenn(b); if (zuWeg.has(b)) continue;
     schutz+=k.schutz; if (k.betten){ betten+=k.betten; if (!laut(s,b)) still+=k.betten; kf+=k.betten*(Math.min(1,(b.s-1)/4)*.8+Math.max(0,b.s-5)*.05+komfort(b)/100*1.2); }
     if (t.kat==='essen') kEss+=k.kap; if (t.kat==='spass'){ kSpass+=k.kap; arten.add(b.t); }
     if (k.kap) kapT[b.t]=(kapT[b.t]||0)+k.kap; if (t.deko) deko+=t.deko; }
@@ -743,21 +842,21 @@ function werte(s,wt) {
   const teile = {komfort:betten?Math.min(2,kf/betten*(1+.06*hat(s,'wlan'))):0, essen:betten?Math.min(1,kEss/betten/1.2):0, spass:betten?Math.min(1.1,Math.min(1,kSpass/betten/1.3)*.5+Math.min(1,arten.size/5)*.6+(arten.size?kraft(s,'animation')+.077*hat(s,'musik'):0)):0, deko:Math.min(.9,Math.min(1,deko/(12+betten*.6))*.9+(deko?kraft(s,'gaertner'):0))};
   const P=s.preis===undefined?1:s.preis, rein=(s.sauber===undefined?100:s.sauber)/100, um=(s.umwelt===undefined?100:s.umwelt)/100, flug=wetterFaktor('flughafen',wt)*stufeVon(s,'flughafen'), sicher=betten<=10?1:Math.min(1,schutz/betten);
   const sterne=Math.max(0,Math.min(5,teile.komfort+teile.essen+teile.spass+teile.deko-(1-netz.strom)*.8-(1-netz.wasser)*.8-netz.diesel*.3-(1-rein)*.8-(1-um)*.7-(1-sicher)*.3)), auslastung=Math.max(.15,Math.min(1,.3+.7*sterne/5+(P===0?.15-.02*sterne:P===2?-.2+.04*sterne:0)+kraft(s,'rezeption')+.03*hat(s,'shuttle')+.04*hat(s,'kreuzfahrt')+.01*stufeVon(s,'cartstation')+((s.ruf===undefined?50:s.ruf)-50)/1000+(flug?.06+.02*flug:0))), gaeste=Math.round(betten*auslastung);
-  const f1=x=>Math.max(0,Math.min(1,x)), fak={zimmer:f1(teile.komfort/2),essen:f1(teile.essen),spass:f1(teile.spass/1.1),natur:f1(teile.deko/.9),sauber:rein,umwelt:um,strom:netz.strom,wasser:netz.wasser,sicher,
+  const DI=dienste(s,betten), SEH=sehenswert(s), f1=x=>Math.max(0,Math.min(1,x)), fak={verkehr:DI.verkehr.wert,brand:DI.brand.wert,gesund:DI.gesund.wert,kultur:DI.kultur.wert,zimmer:f1(teile.komfort/2),essen:f1(teile.essen),spass:f1(teile.spass/1.1),natur:f1(teile.deko/.9),sauber:rein,umwelt:um,strom:netz.strom,wasser:netz.wasser,sicher,
     ruhe:betten?still/betten*(1-netz.diesel*.3):1, preis:f1([1,.7,.35][P]+(sterne-2.5)*.1), wetter:f1(LAUNE_WETTER[wt]+.2*teile.essen)};
   let zs=0, zg=0; for (const k in GEWICHT) { zs+=fak[k]*GEWICHT[k]; zg+=GEWICHT[k]; } const zuf=zs/zg, laune=(.6+.65*zuf)*PREISE[P].f*(1+.04*hat(s,'spa')+.05*hat(s,'feuerwerk')+Object.keys(EXTRAS).reduce((n,x)=>n+(EXTRAS[x].plus||0)*hat(s,x),0));   // Zufriedene Gäste geben mehr aus
   let ein=0, aus=0, technik=netz.quellen.diesel*1.6, summe=0; const LM=liegenMiete(s,gaeste,sterne,wt,um); const rate={}, ST=strassen(s), knapp=.4+.6*Math.min(netz.strom,netz.wasser);
   for (const id in s.bauten) { const b=s.bauten[id], t=BAUTEN[b.t], k=kenn(b); let e=0;
-    if (k.betten) e=k.betten*auslastung*k.preis*(1+komfort(b)/100*.6)*(1+.04*hat(s,'fruehstueck'))*(flug?1.05+.03*flug:1);
+    if (zuWeg.has(b)) e=0; else if (k.betten) e=k.betten*auslastung*k.preis*(1+komfort(b)/100*.6)*(1+.04*hat(s,'fruehstueck'))*(flug?1.05+.03*flug:1);
     else if (k.kap) { const q=t.kat==='essen'?1+kraft(s,'koch'):1; e=Math.min(k.kap*q, gaeste*k.kap/kapT[b.t])*k.preis*q*(1+komfort(b)/(t.kat==='spass'?400:1000)); }   // selbst eingerichtet: bis 10 % mehr, gute Ausrüstung bis 25 %
-    if (b.t==='liege') e=LM.rate[id]||0; if (e&&anStrasse(b,ST)) e*=1.1; if (b.t==='tauchen'||b.t==='pool') e*=.5+.5*um; e*=wetterFaktor(b.t,wt)*(BEDARF[b.t]?knapp:1)*laune;
+    if (b.t==='liege') e=LM.rate[id]||0; if (e&&anStrasse(b,ST)) e*=1.1; if (e&&b.t!=='liege') e*=1+lage(s,b,SEH)/100; if (b.t==='tauchen'||b.t==='pool') e*=.5+.5*um; e*=wetterFaktor(b.t,wt)*(BEDARF[b.t]?knapp:1)*laune;
     ein+=e; if (t.kat==='technik') { technik+=k.unterhalt; rate[id]=0; } else { aus+=k.unterhalt; summe+=rate[id]=Math.max(0,e-k.unterhalt); } }
   if (nBk) { const e=nBk*auslastung*BKPREIS*(1+kBk/100*1.2)*(1+.04*hat(s,'fruehstueck'))*(flug?1.05+.03*flug:1)*knapp*laune, u=nBk*4; ein+=e; aus+=u; summe+=rate.bk=Math.max(0,e-u); }
   technik*=1-kraft(s,'technik'); const lo=loehne(s); technik=(technik+lo)*(1-.04*stufeVon(s,'verwaltung'));
   aus+=technik; if (summe>0) { const f=Math.max(0,1-technik/summe); for (const id in rate) rate[id]*=f; }
   // Je größer die Insel, desto langsamer wachsen die Einnahmen
   { let g=0; for (const id in rate) g+=rate[id]; if (g>BREMSE) { const f=Math.pow(g/BREMSE,-.35); for (const id in rate) rate[id]*=f; if (ein>aus) ein=aus+(ein-aus)*f; } }   // Technik und Löhne tragen alle gemeinsam
-  return {betten,gaeste,sterne,teile,auslastung,ein,aus,gewinn:ein-aus,rate,netz,wetter:wt,fak,zuf,preis:P,lohn:lo,liegen:LM,entsorgung:entsorgung(s)};
+  return {betten,gaeste,sterne,teile,auslastung,ein,aus,gewinn:ein-aus,rate,netz,wetter:wt,fak,zuf,preis:P,lohn:lo,liegen:LM,dienste:DI,wege:wAn,ohneWeg:Object.keys(s.bauten).filter(id=>zuWeg.has(s.bauten[id])),bkOhneWeg:BK.ohne,entsorgung:entsorgung(s)};
 }
 const level = s => { let l=1; while (l<LEVEL.length && s.umsatz>=LEVEL[l]) l++; return l; };
 // Inselpunkte für einen Ausbau
@@ -768,7 +867,7 @@ const moebelpreis = (b,t) => Math.max(1,Math.round(MOEBEL[t].kosten*(b&&BAUTEN[b
 // Geschosse, Anbauten und Betten hängen an der Stufe. e = Seitenflügel in Zellen (je 3 m mehr Innenraum)
 const GESCHOSSE = {huette:s=>s>=3?2:1, haus:s=>s>=6?3:s>=2?2:1, hotel:s=>Math.min(6,1+s), anlage:s=>1+Math.min(3,Math.ceil(s/2)), zuhause:s=>s>=5?3:s>=2?2:1, restaurant:s=>s>=3?2:1, tauchen:s=>s>=3?2:1, verwaltung:s=>s>=3?2:1, klinik:s=>s>=3?2:1};
 const geschosse = b => GESCHOSSE[b.t]?GESCHOSSE[b.t](b.s):1;
-const GERLAUBT = {huette:'wbk',haus:'wbk',hotel:'wbkg',anlage:'wbkg',zuhause:'wbko',eis:'gbk',bar:'gbk',restaurant:'gbk',tauchen:'ab',verwaltung:'obk',cartstation:'tbo',klinik:'pbo',rettung:'pba',wasserwerk:'tbo',klaerwerk:'tbo',muellwerk:'tbok',recycling:'tbok',saegewerk:'tbok',glashuette:'tbok',ziegelei:'tbok',steinmetz:'tbok',tischlerei:'tbok',schmelze:'tbok',weberei:'tbok',toepferei:'tbok',farbmuehle:'tbok',elektro:'tbok',lagerhaus:'tbok',werkstatt:'tbok',flughafen:'ogbk'};
+const GERLAUBT = {huette:'wbk',haus:'wbk',hotel:'wbkg',anlage:'wbkg',zuhause:'wbko',eis:'gbk',bar:'gbk',restaurant:'gbk',tauchen:'ab',verwaltung:'obk',cartstation:'tbo',klinik:'pbo',rettung:'pba',wasserwerk:'tbo',klaerwerk:'tbo',muellwerk:'tbok',recycling:'tbok',saegewerk:'tbok',glashuette:'tbok',ziegelei:'tbok',steinmetz:'tbok',tischlerei:'tbok',schmelze:'tbok',weberei:'tbok',toepferei:'tbok',farbmuehle:'tbok',elektro:'tbok',lagerhaus:'tbok',werkstatt:'tbok',flughafen:'ogbk',cafe:'gbk',strandclub:'gbk',markthalle:'gbk',museum:'obga',bibliothek:'obw',inselwache:'obk',apotheke:'pbo',krankenhaus:'pbow',feuerwache:'tbok',bowling:'gab',kino:'gbo',saftpresse:'tbok',seilerei:'tbok',zementwerk:'tbok',lampenwerk:'tbok'};
 // Passt dieses Möbel zu diesem Gebäude? Eine Tauchschule bekommt Ausrüstung, ein Hotel Betten
 const passt = (b,t,et) => { const g=MOEBEL[t].g; if (!b) return g!=='x'; return et===-1?g.includes('x'):g==='*'||[...GERLAUBT[b.t]||''].some(c=>g.includes(c)); };
 const GBODEN = ['Rasen','Holzdeck','Pflaster','Sand','Kies'];
@@ -1009,7 +1108,7 @@ function kassen(s, now) {
     for (const id in k) if (r[id]) k[id]=Math.max(k[id],Math.min(r[id]*kasseMin(s),k[id]+r[id]*dt)); t=e; }
   return k;
 }
-function abrechnen(s, now) { if (now<=s.zeit) return; const k=kassen(s,now); for (const id in k) if (id==='bk') s.bk.k=k.bk; else s.bauten[id].k=k[id]; { const u=umwelt(s,now); s.sauber=sauberkeit(s,now); s.umwelt=u; } s.zeit=now;
+function abrechnen(s, now) { if (now<=s.zeit) return; const k=kassen(s,now); for (const id in k) if (id==='bk') s.bk.k=k.bk; else s.bauten[id].k=k[id]; { const u=umwelt(s,now); s.sauber=sauberkeit(s,now); s.umwelt=u; } s.zeit=now; if (s.wege===undefined) s.wege=now+WEGE_FRIST;
   const M=s.muell=s.muell||[], soll=Math.min(MUELL_MAX,Math.floor((100-s.sauber)/6)); s.mnr=s.mnr||1; while (M.length<soll) M.push(s.mnr++); while (M.length>soll+3) M.shift(); }
 const kasse = (s,id,now) => Math.floor(kassen(s,now)[id]||0);
 
@@ -1025,7 +1124,7 @@ const nein = f => ({ok:false,fehler:f}), PUNKT = 4/EURO, KASSENPUNKT = .013;
 const ausbauMaterial = (b,rabatt=0) => { const M=material(b.t,b.s+1,b.v); for (const k in M) M[k]=Math.ceil(M[k]*(1-rabatt/100)-1e-9); return M; };
 const anbauMaterial = b => { const n=b.a?b.a.n:ANBAU_START; return {bretter:24*n,quader:16*n,parkett:8*n}; };
 // Einkauf auf dem Festland: Preis in Euro je Bund, Kiste oder Palette (Werkzeug: je Einsatz)
-const IMPORT_MAX = 200, IMPORT_DAUER = 300000, WERT = {stamm:35,sand:20,lehm:20,stein:30,erz:60,axt:5,saege:6,schaufel:4,spitzhacke:6,sichel:4,bretter:60,glas:90,ziegel:75,quader:110,parkett:140,stahl:320,fenster:380,baumwolle:25,bambus:25,bluete:30,latex:45,kupfer:80,marmor:120,stoff:70,flecht:65,keramik:95,farbe:85,polster:160,elektrik:220,messing:240,platten:260};
+const IMPORT_MAX = 200, IMPORT_DAUER = 300000, WERT = {stamm:35,sand:20,lehm:20,stein:30,erz:60,axt:5,saege:6,schaufel:4,spitzhacke:6,sichel:4,bretter:60,glas:90,ziegel:75,quader:110,parkett:140,stahl:320,fenster:380,baumwolle:25,bambus:25,bluete:30,latex:45,kupfer:80,marmor:120,stoff:70,flecht:65,keramik:95,farbe:85,polster:160,elektrik:220,messing:240,platten:260,obst:25,kokos:30,saft:75,seil:85,zement:120,leuchte:420};
 const importPreis = (s,k) => WERT[k];
 const schlaege = n => Math.max(1,Math.ceil(n/SCHLAG));
 /* ---------- Lager, Abbau und Werke ---------- */
@@ -1071,7 +1170,7 @@ function bodenZahl(q,boden,L) { let n=0; const eins=(x,z)=>{ if (zellStil(q,x,z)
 // Der nächste sinnvolle Schritt in der Baustoffkette, solange er noch nie getan wurde
 function tipp(s) {
   const l=level(s), da=t=>anzahl(s,t)>0, st=s.stat;
-  for (const [a,ok,t] of [[1,da('werkstatt'),'Baut eine Werkzeugschmiede (Bauen → Werke)'],[1,da('saegewerk'),'Baut ein Sägewerk (Bauen → Werke)'],[1,(st.baum||0)>0||da('forst'),'Tippt auf einen Baum und fällt ihn'],[1,(st.her||0)>0||(st.saegt||0)>0,'Tippt auf das Sägewerk und sägt Bretter'],[2,da('sandgrube'),'Baut eine Sandgrube für Glas'],[2,da('glashuette'),'Baut eine Glashütte'],[2,da('forst'),'Legt einen Forst an, damit Holz nachwächst'],[3,da('lehmgrube'),'Baut eine Lehmgrube für Ziegel'],[3,da('ziegelei'),'Baut eine Ziegelei'],[3,da('lagerhaus'),'Baut ein Lagerhaus'],[2,da('weberei'),'Baut eine Weberei für Stoff und Flechtwerk'],[2,da('baumwollfeld'),'Legt ein Baumwollfeld an'],[2,da('bambushain'),'Pflanzt einen Bambushain'],[3,da('toepferei'),'Baut eine Töpferei für Keramik'],[3,da('faerbergarten'),'Legt einen Färbergarten an'],[3,da('farbmuehle'),'Baut eine Farbmühle'],[4,da('kautschuk'),'Legt eine Kautschukplantage an'],[4,da('steinbruch'),'Eröffnet einen Steinbruch'],[4,da('steinmetz'),'Baut einen Steinmetz'],[4,da('tischlerei'),'Baut eine Tischlerei für Parkett'],[5,da('erzmine'),'Baut eine Erzmine'],[5,da('schmelze'),'Baut ein Stahlwerk'],[5,da('kupfermine'),'Baut eine Kupfermine'],[5,da('elektro'),'Baut eine Metallwerkstatt für Elektrik'],[6,da('marmorbruch'),'Eröffnet einen Marmorbruch']]) if (l>=a&&!ok) return t; return null;
+  for (const [a,ok,t] of [[1,da('werkstatt'),'Baut eine Werkzeugschmiede (Bauen → Werke)'],[1,da('saegewerk'),'Baut ein Sägewerk (Bauen → Werke)'],[1,(st.baum||0)>0||da('forst'),'Tippt auf einen Baum und fällt ihn'],[1,(st.her||0)>0||(st.saegt||0)>0,'Tippt auf das Sägewerk und sägt Bretter'],[2,da('sandgrube'),'Baut eine Sandgrube für Glas'],[2,da('glashuette'),'Baut eine Glashütte'],[2,da('forst'),'Legt einen Forst an, damit Holz nachwächst'],[3,da('lehmgrube'),'Baut eine Lehmgrube für Ziegel'],[3,da('ziegelei'),'Baut eine Ziegelei'],[3,da('lagerhaus'),'Baut ein Lagerhaus'],[2,da('weberei'),'Baut eine Weberei für Stoff und Flechtwerk'],[2,da('baumwollfeld'),'Legt ein Baumwollfeld an'],[2,da('bambushain'),'Pflanzt einen Bambushain'],[3,da('toepferei'),'Baut eine Töpferei für Keramik'],[3,da('faerbergarten'),'Legt einen Färbergarten an'],[3,da('farbmuehle'),'Baut eine Farbmühle'],[4,da('kautschuk'),'Legt eine Kautschukplantage an'],[4,da('steinbruch'),'Eröffnet einen Steinbruch'],[4,da('steinmetz'),'Baut einen Steinmetz'],[4,da('tischlerei'),'Baut eine Tischlerei für Parkett'],[5,da('erzmine'),'Baut eine Erzmine'],[5,da('schmelze'),'Baut ein Stahlwerk'],[5,da('kupfermine'),'Baut eine Kupfermine'],[5,da('elektro'),'Baut eine Metallwerkstatt für Elektrik'],[6,da('marmorbruch'),'Eröffnet einen Marmorbruch'],[3,da('obsthain'),'Legt einen Obsthain an'],[3,da('saftpresse'),'Baut eine Saftmanufaktur'],[4,da('kokoshain'),'Pflanzt einen Kokoshain'],[4,da('seilerei'),'Baut eine Seilerei für Seile'],[6,da('zementwerk'),'Baut ein Zementwerk'],[7,da('lampenwerk'),'Baut ein Lampenwerk']]) if (l>=a&&!ok) return t; return null;
 }
 /* Eingelagerte Möbel und Bauteile: s.depot = {m:{'Möbel.Stil.Farbe':Anzahl}, t:{Bauteil:Anzahl}}. iw = Zimmerwand (1 m), ig = Glaswand (1 m), sonst Art+Stoff aus dem Baukasten */
 const DEPOT_MAX = 400, depotVon = s => s.depot||{m:{},t:{}}, mSchl = m => m.t+'.'+(m.v||0)+'.'+(m.f||0)+(m.s?'.s':''), tSchl = v => (/[0-3]/.test(v[0])?'0':/[4-7]/.test(v[0])?'4':'äëïÿ'.includes(v[0])?'ä':v[0])+v[1];
@@ -1088,7 +1187,7 @@ function haengtNoch(s,b,et,e) { const H=eigenerGrund(b,et), n=innen(b,et); H.m=H
 function bkHaengt(s,e) { for (let i=s.bk.m.length-1;i>=0;i--) { const m=s.bk.m[i]; if (!MOEBEL[m.t].wand||bkMoebelOk(s,m,i,null)) continue; depotRein(s,'m',mSchl(m)); s.bk.m.splice(i,1); s.bk.n++; e.text='Was an der Wand hing, liegt jetzt im Lager'; } }
 /* ---------- Schritte rückgängig machen ----------
    s.undo = [{id, et, …Unterschiede}]: je Schritt nur, was sich geändert hat */
-const UNDO_MAX = 30, UNDO_ZIMMER = ['moebel','moebelStil','moebelWeg','moebelSchieb','wand','fwand','fwandWeg','raum','zimmerstil','autoRaum'], UNDO_BK = ['bk','bkWeg','bkMoebel','bkMoebelWeg','bkMoebelStil','bkMoebelSchieb','bkFrei','bkFreiWeg','bkAuto'];
+const UNDO_MAX = 30, UNDO_ZIMMER = ['moebel','moebelStil','moebelWeg','moebelSchieb','wand','fwand','fwandWeg','raum','zimmerstil','autoRaum'], UNDO_BK = ['bk','bkWeg','bkMoebel','bkMoebelWeg','bkMoebelStil','bkMoebelSchieb','bkFrei','bkFreiWeg','bkAuto','bkVersetzen','bkTeilSchieb'];
 const unterschied = (a,b,leer) => { const o={}; for (const k in a) if (a[k]!==b[k]) o[k]=a[k]; for (const k in b) if (a[k]===undefined) o[k]=leer; return o; };
 function listenUnterschied(a,b) { const A=a.map(q=>JSON.stringify(q)), B=b.map(q=>JSON.stringify(q)); let i=0, j=0; while (i<A.length&&i<B.length&&A[i]===B[i]) i++; while (j<A.length-i&&j<B.length-i&&A[A.length-1-j]===B[B.length-1-j]) j++; return [i,B.length-i-j,a.slice(i,a.length-j).map(q=>({...q}))]; }
 function standBild(s,a) {
@@ -1142,7 +1241,7 @@ const BKART = {
   e:{n:'Fachwerk verputzt',ort:'hv',st:'stab',mal:2,plus:{farbe:1},ab:3,zu:1,traegt:1,voll:1},
   u:{n:'Bodentiefes Fenster',ort:'hv',st:'wand',weg:2,plus:{glas:2},ab:3,zu:1,traegt:1},
   a:{n:'Fensterband',ort:'hv',st:'wand',weg:1,plus:{glas:1},ab:3,zu:1,traegt:1},
-  m:{n:'Lamellenwand',ort:'hv',st:'stab',mal:2,ab:2},
+  m:{n:'Lamellenwand',ort:'hv',st:'stab',mal:2,ab:2,halb:1},
   j:{n:'Glasgeländer',ort:'hv',st:'stab',plus:{glas:1},ab:4,nied:1},
   o:{n:'Bogen',ort:'hv',st:'wand',traegt:1,tuer:1,tor:[.3,1.7]},
   n:{n:'Halbe Wand',ort:'hv',st:'wand',weg:1,nied:1},
@@ -1150,7 +1249,7 @@ const BKART = {
   N:{n:'Wand mit Regal',ort:'hv',st:'wand',plus:{bretter:1},ab:3,zu:1,traegt:1},
   B:{n:'Glasbausteine',ort:'hv',st:'wand',weg:1,plus:{glas:2},ab:4,zu:1,traegt:1},
   V:{n:'Grüne Wand',ort:'hv',st:'wand',plus:{bambus:1},ab:5,zu:1,traegt:1},
-  Q:{n:'Gittersteine',ort:'hv',st:'wand',ab:3,traegt:1},
+  Q:{n:'Gittersteine',ort:'hv',st:'wand',ab:3,traegt:1,halb:1},
   S:{n:'Sprossenfenster',ort:'hv',st:'wand',weg:1,plus:{glas:1,bretter:1},ab:3,zu:1,traegt:1},
   L:{n:'Fenster mit Läden',ort:'hv',st:'wand',weg:1,plus:{glas:1,bretter:1},ab:2,zu:1,traegt:1},
   R:{n:'Rundfenster',ort:'hv',st:'wand',weg:1,plus:{glas:1},ab:4,zu:1,traegt:1},
@@ -1262,11 +1361,16 @@ const _bh=new WeakMap(), KEIN_HAUS={raeume:[],offen:0,betten:0,komfort:0};
 function bkHaeuser(s) {
   if (!s.bk) return KEIN_HAUS; const c=_bh.get(s.bk); if (c&&c.n===s.bk.n) return c; const T=s.bk.t, F=[new Set(),new Set(),new Set()], D=new Map(), R=[]; let offen=0;
   for (const k in T) { const [o,x,z,e]=bkOrt(k); if (o==='b') F[e].add(x+','+z); if (o==='b'||o==='d'&&!BKART[T[k][0]].offen) D.set(x+','+z,Math.max(D.get(x+','+z)||0,e)); if (o==='t') { const d=TREPPE_R[bkDreh(T[k][0])]; F[e+1].add(x+','+z); F[e+1].add((x+d[0])+','+(z+d[1])); } }
-  for (let e=0;e<3;e++) { const da=new Set(); for (const k0 of [...F[e]].sort()) { if (da.has(k0)) continue; const L=[k0]; da.add(k0); let zu=true, dach=true, tuer=false;
-      for (let i=0;i<L.length;i++) { const [x,z]=L[i].split(',').map(Number); if ((D.get(L[i])||0)<=e) dach=false; if (e&&treppeUnter(T,x,z,e-1)) tuer=true;
-        for (const [k,a,b] of [['h,'+x+','+z,x,z-1],['h,'+x+','+(z+1),x,z+1],['v,'+x+','+z,x-1,z],['v,'+(x+1)+','+z,x+1,z]]) { const v=T[k+','+e], n=a+','+b; if (v&&BKART[v[0]].tuer) tuer=true; if (v&&BKART[v[0]].zu) continue; if (!F[e].has(n)) zu=false; else if (!da.has(n)) { da.add(n); L.push(n); } } }
-      const M=new Set(L), n={}; let betten=0, kf=0; for (const m of s.bk.m) { if (m.e!==e) continue; const f=fuss(m); if (!M.has(Math.floor((f[0]+f[2])/2/ZELLE)+','+Math.floor((f[1]+f[3])/2/ZELLE))) continue; betten+=MOEBEL[m.t].B||0; n[m.t]=(n[m.t]||0)+1; kf+=MOEBEL[m.t].k/n[m.t]; }
-      const ok=zu&&dach&&tuer; if (!ok) offen++; R.push({e,felder:L,ok,zu,dach,tuer,betten,komfort:Math.min(100,Math.round(kf))}); } }
+  // Freie Wände (auch aus Glas) zählen mit, sobald sie mehr als die Hälfte einer Feldkante schließen
+  const FW=[new Map(),new Map(),new Map()]; for (const q of s.bk.f||[]) { const i=Math.round(q.p/ZELLE); for (let j=Math.floor((q.a+.01)/ZELLE);j*ZELLE<q.b-.01;j++) { const k=q.o==='h'?'h,'+j+','+i:'v,'+i+','+j, w=FW[q.e].get(k)||{l:0,tuer:false}; w.l+=Math.min(q.b,(j+1)*ZELLE)-Math.max(q.a,j*ZELLE); if (q.t!==undefined&&Math.floor((q.t+FW_TUER/2)/ZELLE)===j) w.tuer=true; FW[q.e].set(k,w); } }
+  // Ein Raum ab Feld k0. gen = genau: freie Wände, Lamellen, Gittersteine und offene Durchgänge nach draußen zählen auch
+  const flute=(e,k0,da,gen)=>{ const L=[k0]; da.add(k0); let dachL=0, tuer=false; const auf=[];
+    for (let i=0;i<L.length;i++) { const [x,z]=L[i].split(',').map(Number); if ((D.get(L[i])||0)<=e) dachL++; if (e&&treppeUnter(T,x,z,e-1)) tuer=true;
+      for (const [k,a,b] of [['h,'+x+','+z,x,z-1],['h,'+x+','+(z+1),x,z+1],['v,'+x+','+z,x-1,z],['v,'+(x+1)+','+z,x+1,z]]) { const v=T[k+','+e], n=a+','+b, A=v&&BKART[v[0]], w=gen&&FW[e].get(k); if (A&&A.tuer) tuer=true; if (A&&(A.zu||gen&&A.halb)) continue; if (w&&w.l>=1.2) { if (w.tuer) tuer=true; continue; } if (!F[e].has(n)) { if (!(gen&&A&&A.tuer)) auf.push(k+','+e); } else if (!da.has(n)) { da.add(n); L.push(n); } } }
+    return {L,zu:!auf.length,dach:!dachL,tuer,ok:!auf.length&&!dachL&&tuer,auf,dachL}; };
+  for (let e=0;e<3;e++) { const da=new Set(); for (const k0 of [...F[e]].sort()) { if (da.has(k0)) continue; const q0=flute(e,k0,da,false); let Q=[q0]; if (!q0.ok) { const d2=new Set(), L2=[]; for (const k of q0.L) if (!d2.has(k)) L2.push(flute(e,k,d2,true)); if (L2.length===1||L2.some(q=>q.ok)) Q=L2; }
+      for (const q of Q) { const L=q.L, M=new Set(L), n={}; let betten=0, kf=0; for (const m of s.bk.m) { if (m.e!==e) continue; const f=fuss(m); if (!M.has(Math.floor((f[0]+f[2])/2/ZELLE)+','+Math.floor((f[1]+f[3])/2/ZELLE))) continue; betten+=MOEBEL[m.t].B||0; n[m.t]=(n[m.t]||0)+1; kf+=MOEBEL[m.t].k/n[m.t]; }
+        if (!q.ok) offen++; R.push({e,felder:L,ok:q.ok,zu:q.zu,dach:q.dach,tuer:q.tuer,auf:q.auf,dachL:q.dachL,betten,komfort:Math.min(100,Math.round(kf))}); } } }
   const H={n:s.bk.n,raeume:R,offen,betten:0,komfort:0}; let kf=0; for (const r of R) if (r.ok) { H.betten+=r.betten; kf+=r.betten*r.komfort; } H.komfort=H.betten?kf/H.betten:0; _bh.set(s.bk,H); return H;
 }
 /* ----- Räume im Selbstgebauten automatisch einrichten ----- */
@@ -1346,6 +1450,45 @@ function bkAbbauen(s,a,e,vor) {
   if (!n) return nein(grund||'Hier steht nichts'); e.n=n; if (a.d) e.text=n===1?'Liegt jetzt im Lager':n+' Teile liegen jetzt im Lager'; if (grund) e.text=grund; return null;
 }
 
+/* ----- Ganze Häuser versetzen und einzelne Teile verschieben: kostet nichts, das Material bleibt verbaut ----- */
+const BKQUER = {x:'q',q:'x',h:'c',c:'h',ê:'î',î:'ê',ø:'å',å:'ø',ä:'ë',ë:'ï',ï:'ÿ',ÿ:'ä'};
+// Ein Teil in einem Feld von w × d Feldern um ein Viertel drehen
+const bkViertel = ([o,a,b,e],v,d) => { const q=v.slice(1); return o==='h'?[['v',d-b,a,e],v]:o==='v'?[['h',d-1-b,a,e],v]:o==='p'?[['p',d-b,a,e],v]:o==='t'?[['t',d-1-b,a,e],(+v[0]>3?4:0)+(+v[0]+1)%4+q]:[[o,d-1-b,a,e],o==='d'&&BKQUER[v[0]]?BKQUER[v[0]]+q:v]; };
+// Wohin käme das Haus g, um dx,dz Felder verschoben und r Viertel gedreht? Möbel und freie Wände kommen mit
+function bkVersatz(s,g,dx,dz,r) {
+  const T=s.bk.t, K=[...g.K], zellen=new Set(); let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9; for (const k of K) { const [o,x,z]=bkOrt(k); for (const c of bkEcken(k)) { const [a,b]=c.split(',').map(Number); x0=Math.min(x0,a); z0=Math.min(z0,b); x1=Math.max(x1,a); z1=Math.max(z1,b); } if (o==='h') zellen.add(x+','+(z-1)); if (o==='v') zellen.add((x-1)+','+z); if (o!=='p') zellen.add(x+','+z); if (o==='t') { const d=TREPPE_R[bkDreh(T[k][0])]; zellen.add((x+d[0])+','+(z+d[1])); } }
+  const innen_=new Set(K.filter(k=>k[0]==='b'||k[0]==='d').map(k=>{ const [,x,z]=bkOrt(k); return x+','+z; })), feld=(x,z)=>Math.floor(x/ZELLE)+','+Math.floor(z/ZELLE), drin=innen_.size?innen_:zellen; let w=x1-x0, d=z1-z0;
+  let L=K.map(k=>{ const [o,x,z,e]=bkOrt(k); return [[o,x-x0,z-z0,e],T[k]]; }), M=[], F=[];
+  s.bk.m.forEach((m,i)=>{ const [a,c]=masse(m); if (drin.has(feld(m.x+a/2,m.z+c/2))) M.push([i,{...m,x:m.x-x0*ZELLE,z:m.z-z0*ZELLE}]); });
+  (s.bk.f||[]).forEach((q,i)=>{ const v=q.o==='v'; let hier=false; for (let a=q.a+.1;a<q.b;a+=.5) for (const n of [-.3,0,.3]) if (drin.has(v?feld(q.p+n,a):feld(a,q.p+n))) hier=true; if (hier) F.push([i,{...q,p:q.p-(v?x0:z0)*ZELLE,a:q.a-(v?z0:x0)*ZELLE,b:q.b-(v?z0:x0)*ZELLE,...(q.t===undefined?{}:{t:q.t-(v?z0:x0)*ZELLE})}]); });
+  for (let n=0;n<r;n++) { const D=d*ZELLE; L=L.map(([k,v])=>bkViertel(k,v,d)); M=M.map(([i,m])=>[i,{...m,x:D-m.z-masse(m)[1],z:m.x,r:(m.r+3)%4}]); F=F.map(([i,q])=>[i,q.o==='h'?{...q,o:'v',p:D-q.p}:{...q,o:'h',p:q.p,a:D-q.b,b:D-q.a,...(q.t===undefined?{}:{t:D-q.t-FW_TUER})}]); [w,d]=[d,w]; }
+  const X=x0+dx, Y=z0+dz, t={}; for (const [[o,a,b,e],v] of L) t[[o,a+X,b+Y,e].join()]=v;
+  return {K,t,x0:X,z0:Y,w,d,m:M.map(([i,m])=>[i,{...m,x:r2(m.x+X*ZELLE),z:r2(m.z+Y*ZELLE)}]),f:F.map(([i,q])=>{ const v=q.o==='v', P0=(v?X:Y)*ZELLE, A=(v?Y:X)*ZELLE; return [i,{...q,p:r2(q.p+P0),a:r2(q.a+A),b:r2(q.b+A),...(q.t===undefined?{}:{t:r2(q.t+A)})}]; })};
+}
+const BK_FOLGE = {b:0,p:1,h:2,v:2,t:3,d:4}, bkFolge = (a,b) => { const p=bkOrt(a), q=bkOrt(b); return p[3]-q[3]||BK_FOLGE[p[0]]-BK_FOLGE[q[0]]||(a<b?-1:1); };
+// Liefert {bk} = der fertige neue Stand oder {fehler, rot:[Orte]}
+function bkVersatzPruefen(s,V) {
+  const T={...s.bk.t}, vorher=s.bk.t, rot=[]; for (const k of V.K) delete T[k]; const mi=new Map(V.m), fi=new Map(V.f), rest={...s.bk,t:T,m:s.bk.m.filter((m,i)=>!mi.has(i)),f:(s.bk.f||[]).filter((q,i)=>!fi.has(i)),n:s.bk.n+1}, h={...s,bk:rest}, bel=belegung(s); let fehler=null;
+  const alteMoebel=rest.m.length; for (const k of Object.keys(V.t).sort(bkFolge)) { const x=!bkOrtOk(k)?'Hier ist kein Platz':T[k]?'Hier steht schon etwas':bkHindernis(h,k,V.t[k],bel); if (x) { fehler=fehler||x; rot.push(k); } else T[k]=V.t[k]; } if (fehler) return {fehler,rot};
+  const m=s.bk.m.map((q,i)=>mi.get(i)||q), f=(s.bk.f||[]).map((q,i)=>fi.get(i)||q), B={...s.bk,t:T,m,n:s.bk.n+1}; if (f.length) B.f=f; const H={...s,bk:B};
+  for (const k in T) if (!haelt(T,k)&&(V.t[k]||haelt(vorher,k))) return {fehler:'Ein anderes Haus würde den Halt verlieren',rot};
+  for (const [i,q] of V.f) if (!bkFwOk(q)||bkFwHindernis({...H,bk:{...B,m:[]}},q,i,bel)) return {fehler:'Eine freie Wand passt hier nicht hin',rot};
+  for (let i=0;i<m.length;i++) { if (mi.has(i)?!bkMoebelOk(H,m[i],i,bel):bkMoebelOk(s,m[i],i,bel)&&!bkMoebelOk(H,m[i],i,bel)) return {fehler:mi.has(i)?MOEBEL[m[i].t].name+' passt hier nicht hin':'Da steht ein Möbel im Weg',rot}; }
+  return bkOk(B)?{bk:B,rot}:{fehler:'Hier ist kein Platz',rot};
+}
+// Ein einzelnes Teil an eine andere Stelle; steht dort schon eine Wand, tauschen beide den Platz. v = gedrehte Form
+function bkTeilZug(s,von,nach,v) {
+  const T0=s.bk&&s.bk.t, alt=T0&&eigen(T0,von)&&T0[von]; if (!alt) return {fehler:'Hier steht nichts'}; if (!bkOrtOk(nach)) return {fehler:'Hier ist kein Platz'}; v=v===undefined?alt:v;
+  if (!bkTeilOk(nach,v)) return {fehler:'Das Teil passt hier nicht hin'}; const gleich=von[0]==='d'?BKQUER[v[0]]!==undefined&&BKQUER[alt[0]]!==undefined&&bkStamm(v[0])===bkStamm(alt[0]):von[0]==='t'?(+v[0]>3)===(+alt[0]>3):false; if (v!==alt&&!(gleich&&v.slice(1)===alt.slice(1))) return {fehler:'Das Teil passt hier nicht hin'}; if (von===nach&&v===alt) return {fehler:'Das steht schon da'};
+  const T={...T0}, B={...s.bk,t:T,n:s.bk.n+1}, h={...s,bk:B}, bel=belegung(s), da=von!==nach&&T[nach]; delete T[von]; if (da) { if (!'hv'.includes(von[0])) return {fehler:'Hier steht schon etwas'}; delete T[nach]; } const offen=[];
+  if (nach[0]==='t') { const [,x,z,g]=bkOrt(nach), d=TREPPE_R[bkDreh(v[0])]; for (const q of [x+','+z,(x+d[0])+','+(z+d[1])]) { const b='b,'+q+','+(g+1); if (T[b]) { offen.push(T[b]); delete T[b]; } } }
+  let x=bkHindernis(h,nach,v,bel); if (x) return {fehler:x}; T[nach]=v; if (da) { x=bkHindernis(h,von,da,bel); if (x) return {fehler:x}; T[von]=da; } B.n++;
+  for (const k in T) if (!haelt(T,k)&&haelt(T0,k)) return {fehler:'Darüber steht noch etwas, das dieses Teil braucht'};
+  for (let i=0;i<B.m.length;i++) { const m=B.m[i]; if (!MOEBEL[m.t].wand&&bkMoebelOk(s,m,i,bel)&&!bkMoebelOk(h,m,i,bel)) return {fehler:'Da steht ein Möbel im Weg'}; } if ((B.f||[]).some((q,i)=>!bkFwBoden(h,q)||bkFwBoden(s,q)&&!bkFwHindernis(s,q,i,bel)&&bkFwHindernis(h,q,i,bel))) return {fehler:'Da steht eine freie Wand im Weg'};
+  return {bk:B,offen,tausch:!!da};
+}
+const bkStamm = a => ({q:'x',c:'h',î:'ê',å:'ø',ë:'ä',ï:'ä',ÿ:'ä'}[a]||a);
+
 function apply(s, a, now) {
   if (!a||typeof a!=='object') return nein('Unbekannte Aktion'); let v=null; try { v=standBild(s,a); } catch (f) { v=null; }
   const e=tun(s,a,now); if (e.ok&&v) merken(s,v,a); return e;
@@ -1378,6 +1521,8 @@ function tun(s, a, now) {
   case 'mangelWeg': { const L=(s.maengel||[]).filter(q=>q.k!==a.k); if (!/^[a-z0-9]{6,12}$/.test(a.k)) return nein('Nicht gefunden'); s.maengel=L; s.maengelWeg=[...(s.maengelWeg||[]).filter(k=>k!==a.k),a.k].slice(-300); break; }
   case 'schild': { if (!b||T.kat==='deko') return nein('Hier passt kein Schild hin'); const n=String(a.n||'').replace(/[<>&"]/g,'').trim().slice(0,NAME_MAX); if (!ganz(a.f)||!SCHILDER[a.f]) return nein('Ungültige Farbe'); if (n) { b.n=n; b.nf=a.f; } else { delete b.n; delete b.nf; } e.id=a.id; break; }
   case 'bk': { const F0=bkBauen(s,a,e,vor); if (F0) return F0; break; }
+  case 'bkVersetzen': { if (!s.bk||![a.x,a.z,a.dx,a.dz].every(ganz)||![0,1,2,3].includes(a.r)) return nein('Hier steht kein Haus'); const g=bkGruppeBei(s,a.x,a.z); if (!g) return nein('Hier steht kein Haus'); if (!a.dx&&!a.dz&&!a.r) return nein('Das Haus steht schon da'); const x=bkVersatzPruefen(s,bkVersatz(s,g,a.dx,a.dz,a.r)); if (x.fehler) return nein(x.fehler); vor(); x.bk.k=s.bk.k; s.bk=x.bk; e.text='Haus versetzt'; break; }
+  case 'bkTeilSchieb': { const x=bkTeilZug(s,a.von,a.nach,a.v); if (x.fehler) return nein(x.fehler); vor(); x.bk.k=s.bk.k; s.bk=x.bk; for (const v of x.offen) zurueck(s,bkMaterial(v)); bkHaengt(s,e); e.tausch=x.tausch; break; }
   case 'bkWeg': { const F0=bkAbbauen(s,a,e,vor); if (F0) return F0; break; }
   case 'bkMoebel': { const v=a.v||0, f=a.f||0, m={t:a.t,x:r2(+a.x),z:r2(+a.z),e:a.e,r:a.r,v,f,...mitW(a.w)}; if (!eigen(MOEBEL,a.t)||!mStilOk(v,f)||!winkelOk(a.t,a.w)) return nein('Dieses Möbel gibt es nicht'); if (!a.d&&level(s)<moebelAb(a.t)) return nein('Erst ab Insellevel '+moebelAb(a.t)); if (!a.d&&!mStilFrei(s,v,f)) return nein(GESPERRT); if (s.bk&&s.bk.m.length>=BK_MOEBEL) return nein('Hier steht schon genug'); if (!bkMoebelOk(s,m,-1,belegung(s))) return nein(MOEBEL[a.t].wand?'Das muss an eine geschlossene Wand':'Hier passt das nicht hin'); if (a.d) { if (!depotRaus(s,'m',mSchl({t:a.t,v,f,s:a.s}))) return nein('Davon liegt nichts mehr im Lager'); vor(); if (a.s) m.s=1; bkNeu(s).m.push(m); s.bk.n++; break; } const k=moebelpreis(null,a.t); if (s.geld<k) return arm(k); const M=moebelMat([a.t],v), F0=fehltMat(M); if (F0) return F0; vor(); zahle(k); if (bekannt(M)) stoffWeg(s,M); bkNeu(s).m.push(m); s.bk.n++; break; }
   case 'bkMoebelWeg': { const m=s.bk&&ganz(a.i)&&s.bk.m[a.i]; if (!m||m.t!==a.t) return nein('Möbel nicht gefunden'); vor(); if (a.d) { depotRein(s,'m',mSchl(m)); e.text=MOEBEL[m.t].name+' liegt jetzt im Lager'; } else if (!m.s) { s.geld+=Math.floor(moebelpreis(null,m.t)/2); moebelZurueck(s,m.t); } s.bk.m.splice(a.i,1); s.bk.n++; break; }
@@ -1519,7 +1664,7 @@ function gueltig(s) {
     if (s.import!==undefined&&!(s.import&&Number.isFinite(s.import.bis)&&s.import.m&&Object.keys(s.import.m).length&&Object.keys(s.import.m).every(k=>eigen(STOFFE,k)&&ganz(s.import.m[k])&&s.import.m[k]>0))) return false;
     if (s.natur!==undefined) { if (!s.natur||typeof s.natur!=='object') return false; for (const k in s.natur) if (!/^-?\d{1,3},-?\d{1,3}$/.test(k)||!Number.isFinite(s.natur[k])) return false; }
     if (s.fracht!==undefined&&!(Array.isArray(s.fracht)&&s.fracht.length===3&&s.fracht.every(q=>q&&Number.isInteger(q.nr)&&FRACHT_ORTE[q.ort]&&Number.isFinite(q.ab)&&Number.isFinite(q.lohn)&&q.m&&Object.keys(q.m).every(k=>eigen(REZEPTE,k)&&ganz(q.m[k])&&q.m[k]>0)))) return false;
-    if ((s.umwelt!==undefined&&!(s.umwelt>=0&&s.umwelt<=100))||(s.sauber!==undefined&&!(s.sauber>=0&&s.sauber<=100))||(s.preis!==undefined&&!(ganz(s.preis)&&PREISE[s.preis]))||(s.mnr!==undefined&&!Number.isInteger(s.mnr))||(s.muell!==undefined&&!(Array.isArray(s.muell)&&s.muell.length<=20&&s.muell.every(n=>Number.isInteger(n))))) return false;
+    if ((s.wege!==undefined&&!Number.isFinite(s.wege))||(s.umwelt!==undefined&&!(s.umwelt>=0&&s.umwelt<=100))||(s.sauber!==undefined&&!(s.sauber>=0&&s.sauber<=100))||(s.preis!==undefined&&!(ganz(s.preis)&&PREISE[s.preis]))||(s.mnr!==undefined&&!Number.isInteger(s.mnr))||(s.muell!==undefined&&!(Array.isArray(s.muell)&&s.muell.length<=20&&s.muell.every(n=>Number.isInteger(n))))) return false;
     if (s.team!==undefined) { if (!s.team||typeof s.team!=='object') return false; for (const k in s.team) { const q=s.team[k]; if (!eigen(PERSONAL,k)||!q||!ganz(q.n)||q.n<0||q.n>PERSONAL[k].max||!ganz(q.st)||q.st<1||q.st>SCHULUNG_MAX) return false; } }
     if (s.extra!==undefined) { if (!s.extra||typeof s.extra!=='object') return false; for (const k in s.extra) if (!eigen(EXTRAS,k)||s.extra[k]!==1) return false; }
     if (s.depot!==undefined&&!depotOk(s.depot)) return false; if (s.undo!==undefined&&!(Array.isArray(s.undo)&&s.undo.length<=UNDO_MAX&&s.undo.every(u=>u&&typeof u==='object'&&(u.id==='bk'||/^b\d+$/.test(u.id))&&Number.isFinite(u.g)&&[u.m,u.f].every(l=>Array.isArray(l)&&l.length===3&&Array.isArray(l[2])&&l[2].every(q=>q&&typeof q==='object'))&&['l','dm','dt'].every(k=>u[k]&&Object.values(u[k]).every(Number.isSafeInteger))&&Object.keys(u.l).every(k=>eigen(STOFFE,k))&&Object.keys(u.dm).every(mSchlOk)&&Object.keys(u.dt).every(tSchlOk)))) return false; if (s.eur!==1||s.bk!==undefined&&!bkOk(s.bk)) return false; if (s.ruf!==undefined&&!(s.ruf>=0&&s.ruf<=100)) return false; if (s.fnr!==undefined&&!Number.isInteger(s.fnr)) return false; if (s.feed!==undefined&&!(Array.isArray(s.feed)&&s.feed.length<=FEED_MAX&&s.feed.every(feedOk))) return false;
@@ -1528,6 +1673,6 @@ function gueltig(s) {
     werte(s); return true;
   } catch (e) { return false; }
 }
-const API={farbZ,farbN,bkDreh,TUEREN,dreht,masse,ecken,kreuzt,imWeg,winkelOk,FW_TUER,FW_MAX,fwOk,fwRein,fwRecht,fwStuecke,fwHindernis,depotVon,mAus,mSchl,tSchl,undoDa,MIETE,mieteVon,LIEGE_WETTER,bkFwOk,bkFwHindernis,bkFwMat,bkRaumBei,bkRaumQ,bkRaumName,bkAutoPlan,BKPLAN,BKSTIL,bkStilAb,bkImStil,bkPlanTeile,bkWert,BKH,BK_MAX,BK_STAPEL,BKSTOFF,BKART,TREPPE_R,bkOrt,bkTeilOk,bkAb,bkMaterial,bkHindernis,bkGrund,bkIndex,bkHaeuser,bkBetten,bkBettenMax,bkMoebelOk,treppeUnter,FELDER,istFeld,HANDARBEIT,STILSTOFF,stilMat,umbauMat,MOEBELSTOFF,MSTILSTOFF,mstilMat,moebelMat,soweit,DUELLE,duellLieb,STOFFE,REZEPTE,GRUBEN,MATERIAL,material,lagerMax,lagerVon,stoffFehlt,stoffText,grubeMax,grubeDa,grubeTakt,forstMenge,forstReif,forstAxt,forstSchaufel,FORST_MIN,BAUM_MIN,BAUM_STAMM,FELS_STEIN,SCHLAG,werkPlatz,werkDauer,werkFertig,rezepteVon,wh,wildArt,wildDichte,baumReif,fracht,FRACHT_ORTE,BODENSTOFF,bodenMaterial,wandMaterial,bodenZahl,WANDSTOFF,tipp,GERLAUBT,MAXHAUS,WUCHS,waechst,wachse,massB,GESCHOSSE,geschosse,passt,GBODEN,cm,r2,fuss,frei,schicht,wandHinter,treppe,treppenFelder,treppenRechteck,raeume,mitteFeld,AUTO,autoArten,autoPlan,bettenSoll,bettenDa,bettenAnteil,sitzeDa,FLUEGEL,halter,anbaupreis,ANBAU_MAX,ANBAU_START,strandplan,STRANDTEIL,kaufpreis,ausbaupreis,WERT,RABATT_MAX,NAME_MAX,SCHILDER,ruf,gutscheinpreis,FRIST,FEED_ABSTAND,wandle4,AB,stilAb,moebelAb,stilFrei,mStilFrei,neuAb,entsorgung,umweltTeile,umweltZiel,umwelt,MUELLBOOT,GRUBE_M3,PERSONAL,EXTRAS,SCHULUNG_MAX,team,kraft,lohn,loehne,einstellpreis,schulpreis,kopfzahl,hat,kasseMin,ZELLE,PZ,PMAX,SICHTBAR,BAUTEN,MOEBEL,WAENDE,BOEDEN,BODENNAMEN,MUSTER,STILE,FARBEN,FARBIG,MSTILE,ZSTILE,paket,WETTER,ABSCHNITT,WINDRAD,RAD_WIND,BEDARF,KABEL_KW,QUELLE_M3,ENTSALZEN_KWH,wetter,wetterFaktor,windkraft,versorgung,kassen,PREISE,GEWICHT,LAERM,laut,sauberkeit,sauberZiel,LEVEL,ZIELE,WARE,neu,apply,werte,kenn,komfort,level,stufenpunkte,maxStufe,ausbauMaterial,anbauMaterial,importPreis,IMPORT_MAX,IMPORT_DAUER,schlaege,landpreis,flaeche,SCHRITTE,GEWERK,FIRMEN,ANREIZE,PLAN_MIN,PLAN_MAX,STELLEN_MAX,standort,stegReihe,fahrrinne,stellen,planbar,planOrdnen,vermessung,schrittpreis,schrittdauer,beschaeftigt,sichtLand,wandle,GRUND,innen,zellStil,kante,raumVon,raumName,masse,wandpreis,moebelpreis,moebelFrei,platzFrei,strandfeld,stufeVon,belegung,mass,parzelle,kasse,gueltig,strassen,anStrasse,alle,eigen};
+const API={BKQUER,bkStamm,bkViertel,bkGruppen,bkGruppeBei,bkGruppeErreicht,bkVersatz,bkVersatzPruefen,bkTeilZug,bkFolge,wegNetz,erreicht,brauchtWeg,wegeAn,WEGE_FRIST,lage,LAGE_MAX,sehenswert,reizVon,abstand,dienste,bkBewohnt,GAESTE_KAT,farbZ,farbN,bkDreh,TUEREN,dreht,masse,ecken,kreuzt,imWeg,winkelOk,FW_TUER,FW_MAX,fwOk,fwRein,fwRecht,fwStuecke,fwHindernis,depotVon,mAus,mSchl,tSchl,undoDa,MIETE,mieteVon,LIEGE_WETTER,bkFwOk,bkFwHindernis,bkFwMat,bkRaumBei,bkRaumQ,bkRaumName,bkAutoPlan,BKPLAN,BKSTIL,bkStilAb,bkImStil,bkPlanTeile,bkWert,BKH,BK_MAX,BK_STAPEL,BKSTOFF,BKART,TREPPE_R,bkOrt,bkTeilOk,bkAb,bkMaterial,bkHindernis,bkGrund,bkIndex,bkHaeuser,bkBetten,bkBettenMax,bkMoebelOk,treppeUnter,FELDER,istFeld,HANDARBEIT,STILSTOFF,stilMat,umbauMat,MOEBELSTOFF,MSTILSTOFF,mstilMat,moebelMat,soweit,DUELLE,duellLieb,STOFFE,REZEPTE,GRUBEN,MATERIAL,material,lagerMax,lagerVon,stoffFehlt,stoffText,grubeMax,grubeDa,grubeTakt,forstMenge,forstReif,forstAxt,forstSchaufel,FORST_MIN,BAUM_MIN,BAUM_STAMM,FELS_STEIN,SCHLAG,werkPlatz,werkDauer,werkFertig,rezepteVon,wh,wildArt,wildDichte,baumReif,fracht,FRACHT_ORTE,BODENSTOFF,bodenMaterial,wandMaterial,bodenZahl,WANDSTOFF,tipp,GERLAUBT,MAXHAUS,WUCHS,waechst,wachse,massB,GESCHOSSE,geschosse,passt,GBODEN,cm,r2,fuss,frei,schicht,wandHinter,treppe,treppenFelder,treppenRechteck,raeume,mitteFeld,AUTO,autoArten,autoPlan,bettenSoll,bettenDa,bettenAnteil,sitzeDa,FLUEGEL,halter,anbaupreis,ANBAU_MAX,ANBAU_START,strandplan,STRANDTEIL,kaufpreis,ausbaupreis,WERT,RABATT_MAX,NAME_MAX,SCHILDER,ruf,gutscheinpreis,FRIST,FEED_ABSTAND,wandle4,AB,stilAb,moebelAb,stilFrei,mStilFrei,neuAb,entsorgung,umweltTeile,umweltZiel,umwelt,MUELLBOOT,GRUBE_M3,PERSONAL,EXTRAS,SCHULUNG_MAX,team,kraft,lohn,loehne,einstellpreis,schulpreis,kopfzahl,hat,kasseMin,ZELLE,PZ,PMAX,SICHTBAR,BAUTEN,MOEBEL,WAENDE,BOEDEN,BODENNAMEN,MUSTER,STILE,FARBEN,FARBIG,MSTILE,ZSTILE,paket,WETTER,ABSCHNITT,WINDRAD,RAD_WIND,BEDARF,KABEL_KW,QUELLE_M3,ENTSALZEN_KWH,wetter,wetterFaktor,windkraft,versorgung,kassen,PREISE,GEWICHT,LAERM,laut,sauberkeit,sauberZiel,LEVEL,ZIELE,WARE,neu,apply,werte,kenn,komfort,level,stufenpunkte,maxStufe,ausbauMaterial,anbauMaterial,importPreis,IMPORT_MAX,IMPORT_DAUER,schlaege,landpreis,flaeche,SCHRITTE,GEWERK,FIRMEN,ANREIZE,PLAN_MIN,PLAN_MAX,STELLEN_MAX,standort,stegReihe,fahrrinne,stellen,planbar,planOrdnen,vermessung,schrittpreis,schrittdauer,beschaeftigt,sichtLand,wandle,GRUND,innen,zellStil,kante,raumVon,raumName,masse,wandpreis,moebelpreis,moebelFrei,platzFrei,strandfeld,stufeVon,belegung,mass,parzelle,kasse,gueltig,strassen,anStrasse,alle,eigen};
 if (typeof module!=='undefined'&&module.exports) module.exports=API; else w.REGELN=API;
 })(typeof window!=='undefined'?window:globalThis);
