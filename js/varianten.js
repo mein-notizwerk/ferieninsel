@@ -19,7 +19,7 @@ const glasband=(b,w,h,x,y,z,ry=0,n=Math.max(1,Math.round(w/1.3)))=>{b.auf(x,y,z,
 function schiffsrumpf(b,l,w,h,m){const s=new T.Shape();s.moveTo(-l/2,-w/2);s.lineTo(l*.22,-w/2);s.quadraticCurveTo(l*.42,-w*.36,l/2,0);s.quadraticCurveTo(l*.42,w*.36,l*.22,w/2);s.lineTo(-l/2,w/2);b.g(m,new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:8}),0,0,0,-PI/2);b.g(M.holzd,new T.ExtrudeGeometry(s,{depth:.14,bevelEnabled:false,curveSegments:8}),0,h*.62,0,-PI/2,0,0,1.03,1.05,1)}
 function mast(b,x,h,w,y,m=M.kissen,flagge){b.c(M.holzd,.07,.1,h,x,y+h/2,0,8);for(const[k,q]of[[.42,1],[.78,.72]]){const S=new T.PlaneGeometry(w*q,h*.32,8,4),p=S.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.cos(p.getX(i)/(w*q)*PI)*.32);S.computeVertexNormals();b.g(segelM(),S,x+.1,y+h*k,0,0,PI/2);b.c(M.holzd,.04,.04,w*q+.2,x+.08,y+h*k+h*.17,0,6,PI/2)}if(flagge)b.b(flagge,.6,.34,.02,x+.32,y+h-.1,0)}
 let _sm;const segelM=()=>_sm||(_sm=new T.MeshStandardMaterial({color:col('#f1ead9'),roughness:.95,side:T.DoubleSide}));
-const fels=(b,x,y,z,s=1,c='#a39c90')=>b.g(tmat('beton',c,.8,.95),felsG(5),x,y,z,x*2,z,.3,s*1.1,s*.8,s);
+const fels=(b,x,y,z,s=1,c='#a39c90')=>b.g(tmat('fels',c,.9,.95),felsG(5),x,y,z,x*2,z,.3,s*1.1,s*.8,s);
 const laterneK=(b,x,y,z,m=M.rot)=>{b.g(m,ball(.17,10,8),x,y,z,0,0,0,1,1.15,1);b.c(M.gold,.07,.07,.05,x,y+.2,z,8);b.c(M.gold,.07,.07,.05,x,y-.2,z,8)};
 /* ---------- Bauarten ---------- */
 const MODELLV={

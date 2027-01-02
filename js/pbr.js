@@ -1,6 +1,6 @@
 // Fotorealistische Grundlagen: Foto-Texturen laden, Relief und Gebrauchsspuren im Shader, weiche Schatten, fotografierter Himmel
 // Texturen und Himmel: Poly Haven (CC0), umgerechnet mit ../texturen-backen.swift
-const FOTOS=['putz','bretter','holz','altholz','dachziegel','schiefer','stroh','ziegelwand','beton','rinde','palmrinde','gras','gras2','sand','pflaster','asphalt','erde','stoff','fein','marmor'];
+const FOTOS=['putz','bretter','holz','altholz','dachziegel','schiefer','stroh','ziegelwand','beton','rinde','palmrinde','gras','gras2','sand','pflaster','asphalt','erde','stoff','fein','marmor','fels'];
 // Fortschritt des Vorladens: LADEN.n von LADEN.von Dateien da, LADEN.fehlt = nicht bekommen
 const LADEN={n:0,von:0,fehlt:0,auf:null};
 // Bis zu drei Versuche je Datei, damit ein kurzer Funkaussetzer nichts kaputt macht

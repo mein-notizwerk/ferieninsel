@@ -1486,7 +1486,7 @@ function tun(s, a, now) {
   while (ZIELE[s.ziel]&&ZIELE[s.ziel].f(s)) { s.geld+=ZIELE[s.ziel].lohn; (e.ziele=e.ziele||[]).push(s.ziel); s.ziel++; }
   s.rev++; return e;
 }
-const SICHTBAR = 36;
+const SICHTBAR = 56;
 const moebelOk = (m,W,D) => !!m&&eigen(MOEBEL,m.t)&&mStilOk(m.v||0,m.f||0)&&[0,1,2,3].includes(m.r)&&winkelOk(m.t,m.w)&&cm(m.x)&&cm(m.z)&&(R=>R[0]>=-.02&&R[1]>=-.02&&R[2]<=W+.02&&R[3]<=D+.02)(fuss(m));
 function innenOk(b) {
   const P=eigen(GRUND,b.t)&&GRUND[b.t]; if (b.e!==undefined&&!(ganz(b.e)&&b.e>=0&&b.e<=(WUCHS[b.t]||[]).length)) return false;

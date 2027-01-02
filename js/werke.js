@@ -1,6 +1,6 @@
 // Rohstoffbetriebe, Werke und Wahrzeichen als Modelle, dazu die Haufen und Stapel aus Material
 /* ---------- Material im Freien ---------- */
-const felsM=(c='#a8a296')=>tmat('beton',c,.7,.95), lehmM=()=>tmat('erde','#c98a62',1.3,1);
+const felsM=(c='#a8a296')=>tmat('fels',c,.9,.95), lehmM=()=>tmat('erde','#c98a62',1.3,1);
 // Weich geschütteter Haufen
 const _sg={};function schuett(b,m,x,z,r,h,y=.04){const g=_sg.g||(_sg.g=(()=>{const P=[];for(let i=0;i<=12;i++){const u=1-i/12;P.push(new T.Vector2(Math.max(.001,u),Math.pow(Math.cos(u*PI/2),1.25)))}const q=new T.LatheGeometry(P,26),p=q.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i),Q=p.getZ(i),k=1+.09*Math.sin(X*7+Q*4)*Math.cos(Q*6-X*3);p.setXYZ(i,X*k,p.getY(i)*(.95+.05*k),Q*k)}q.computeVertexNormals();return q})());b.g(m,g,x,y,z,0,x*3+z,0,r,h,r)}
 function stammStapel(b,x,z,ry,n=3,L=2.6,r=.17){b.auf(x,.04,z,ry);const hz=tmat('holz','#dcbf92',.5,.9);for(let k=0;k<n;k++)for(let i=0;i<n-k;i++){const X=(i-(n-k-1)/2)*r*2.05,y=r+k*r*1.78,dz=((i*7+k*5)%3-1)*.07;b.c(M.rinde,r,r*1.06,L,X,y,dz,12,PI/2);for(const q of[-1,1])b.c(hz,r*.86,r*.86,.02,X,y,dz+q*(L/2+.006),12,PI/2)}b.zu()}
